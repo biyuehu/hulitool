@@ -12,10 +12,6 @@
         <strong v-if="dataDoc.origin.doc">
           文档:<a target="_blank" :href="dataDoc.origin.doc">{{ dataDoc.origin.doc }}</a><br>
         </strong>
-        <h5 v-if="dataDoc.origin.stat">
-          <span class="mdui-text-color-green">总计调用次数:{{ dataStat.total }}</span>
-          <span class="mdui-text-color-brown"> 今日调用次数:{{ dataStat.day }}</span>
-        </h5>
       </div>
       <router-view />
       <br>
@@ -24,30 +20,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, watch } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { type statType, tips } from '@/function'
-import { getStat as fetchStat } from '@/http'
 import type { DocRouteMeta } from '@/router/docRoutes'
 
 const route = useRoute()
 const dataDoc = computed(() => route.meta as unknown as DocRouteMeta)
-const dataStat = reactive<statType>({ total: 0, day: 0 })
-
-const loadStat = (stat: string): void => {
-  fetchStat(stat, false).catch((err) => tips(`错误：${err}`, 'red'))
-  fetchStat(stat, true)
-    .then((res) => {
-      if (res) dataStat.day = dataStat.total = res.count
-    })
-    .catch((err) => tips(`错误：${err}`, 'red'))
-}
-
-watch(
-  () => (dataDoc.value.origin ? dataDoc.value.origin.stat : void 0),
-  (stat) => {
-    if (stat) loadStat(stat)
-  },
-  { immediate: true },
-)
 </script>

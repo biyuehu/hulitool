@@ -21,10 +21,6 @@ export interface obj {
   [keyname: string]: any
 }
 
-export interface statType {
-  total: number
-  day: number
-}
 
 export interface resType extends obj {
   code: number

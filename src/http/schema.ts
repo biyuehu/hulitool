@@ -40,14 +40,8 @@ export const MotdSchema = z.object({
   version: z.string(),
 })
 
-export const ViewSchema = z.object({
-  count: z.number(),
-  slug: z.string(),
-})
-
 export type HitokotoData = z.infer<typeof HitokotoSchema>
 export type SeimgItem = z.infer<typeof SeimgItemSchema>
 export type SeimgData = z.infer<typeof SeimgSchema>
 export type McskinData = z.infer<typeof McskinSchema>
 export type MotdData = z.infer<typeof MotdSchema>
-export type ViewData = z.infer<typeof ViewSchema>

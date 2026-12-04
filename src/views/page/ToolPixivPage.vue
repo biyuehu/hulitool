@@ -103,7 +103,6 @@
       <a target="_blank" class="mdui-text-color-theme" style="text-decoration: none;" href="https://github.com/biyuehu"
         >Himeno</a
       >
-      | Api Calls {{ stat }} times
     </div>
     <div
       class="mdui-tooltip"
@@ -124,18 +123,12 @@
 <script setup lang="ts">
 import mdui from 'mdui'
 import { ref } from 'vue'
-import { ToolPixivPage, tips } from '@/function'
-import { getSeimg, getStat, type SeimgItem } from '@/http'
+import { ToolPixivPage } from '@/function'
+import { getSeimg, type SeimgItem } from '@/http'
 
-const stat = ref<number>(NaN),
-  keyword = ref<string>(''),
+const keyword = ref<string>(''),
   progress = ref<boolean>(false),
   resultData = ref<SeimgItem[]>([])
-getStat('seimg_ialapi', true)
-  .then((res) => {
-    if (res) stat.value = res.count
-  })
-  .catch((err) => tips(`错误：${err}`, 'red'))
 
 const getImgsData = () => {
   progress.value = true

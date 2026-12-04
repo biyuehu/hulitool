@@ -9,8 +9,6 @@ import {
   MotdSchema,
   type SeimgData,
   SeimgSchema,
-  type ViewData,
-  ViewSchema,
 } from './schema'
 
 export * from './schema'
@@ -44,9 +42,3 @@ export const getMcmotd = (data: obj): Promise<MotdData> =>
 export const getMcskin = (data: obj): Promise<McskinData> =>
   fetchJson(`${API_BASE}utils/mcskin/${encodeURIComponent(String(data.name ?? ''))}`, McskinSchema, {})
 
-export const getStat = async (id: string, isQuery: boolean): Promise<ViewData | undefined> => {
-  const url = `${API_BASE}utils/v2iew/${encodeURIComponent(id)}`
-  if (isQuery) return fetchJson(url, ViewSchema, {})
-  const res = await fetch(url, { method: 'POST' })
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`)
-}

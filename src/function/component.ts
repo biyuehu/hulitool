@@ -105,7 +105,7 @@ export class NeteaseCom {
     const regex = /\[(\d{2}):(\d{2})\.(\d{2,3})\](.*)/g
     const lyricList: lrcType[] = []
     while ((result = regex.exec(content)) !== null) {
-      const time = result[1] + ':' + result[2] + '.' + result[3]
+      const time = `${result[1]}:${result[2]}.${result[3]}`
       const lyric = result[4]
       lyricList.push({ time, lyric })
     }
@@ -198,13 +198,13 @@ export class LockUnicodeCom {
     key = key.charCodeAt(0).toString(16)
     switch (key.length) {
       case 1:
-        key = '000' + key
+        key = `000${key}`
         break
       case 2:
-        key = '00' + key
+        key = `00${key}`
         break
       case 3:
-        key = '0' + key
+        key = `0${key}`
         break
     }
     return key
@@ -216,11 +216,10 @@ export class LockUnicodeCom {
     const codeArr: string[] = code.split('')
     let result = ''
     codeArr.forEach((key: string) => {
-      if (type == 1) {
-        result +=
-          ASCLL.includes(key) && !all ? key : ('&#' + key.charCodeAt(0).toString(decimal ? 10 : 16)).toUpperCase()
+      if (type === 1) {
+        result += ASCLL.includes(key) && !all ? key : `&#${key.charCodeAt(0).toString(decimal ? 10 : 16)}`.toUpperCase()
       } else {
-        result += ASCLL.includes(key) && !all ? key : '\\u' + this.handlerKey(key)
+        result += ASCLL.includes(key) && !all ? key : `\\u${this.handlerKey(key)}`
       }
     })
     return result
@@ -298,7 +297,7 @@ export class LockTextCom {
 
 export class LockHashCom {
   public static handle: CodeHandleTypeFunc<LockHashType> = (code, type, key = '') => {
-    code = key.length > 0 ? (<obj>CryptoJS)['Hmac' + type](code, key).toString() : CryptoJS[type](code).toString()
+    code = key.length > 0 ? (<obj>CryptoJS)[`Hmac${type}`](code, key).toString() : CryptoJS[type](code).toString()
     return code
   }
 }
@@ -513,19 +512,19 @@ export class ToolColorCom {
       : null
   }
   public static rgbToHex = (r: number, g: number, b: number): string => {
-    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)
+    return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`
   }
 }
 
 export class ToolTimeCom {
   public static encode = (timestamp: number): string => {
     const date = new Date(timestamp * 1000) //时间戳为10位需*1000，时间戳为13位的话不需乘1000
-    const Y = date.getFullYear() + '-'
-    const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-'
-    const D = (date.getDate() < 10 ? '0' + date.getDate() : date.getDate()) + ' '
-    const h = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':'
-    const m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes()) + ':'
-    const s = date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds()
+    const Y = `${date.getFullYear()}-`
+    const M = `${date.getMonth() + 1 < 10 ? `0${date.getMonth() + 1}` : date.getMonth() + 1}-`
+    const D = `${date.getDate() < 10 ? `0${date.getDate()}` : date.getDate()} `
+    const h = `${date.getHours() < 10 ? `0${date.getHours()}` : date.getHours()}:`
+    const m = `${date.getMinutes() < 10 ? `0${date.getMinutes()}` : date.getMinutes()}:`
+    const s = date.getSeconds() < 10 ? `0${date.getSeconds()}` : date.getSeconds()
     return Y + M + D + h + m + s
   }
 

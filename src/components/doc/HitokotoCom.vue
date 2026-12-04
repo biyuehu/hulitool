@@ -17,5 +17,5 @@ import { inject, ref } from 'vue'
 import { obj, type resType } from '@/function'
 
 const dataRes = ref(<resType | object>inject('dataRes')),
-  getData = ref(<Function>inject('getData'))
+  getData = ref(inject<() => void>('getData', () => {}))
 </script>

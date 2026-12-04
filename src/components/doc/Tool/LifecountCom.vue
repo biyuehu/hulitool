@@ -198,13 +198,13 @@ const setTimer = () => {
 }
 
 const clearAllTimer = () => {
-  timerId.forEach((id) => clearInterval(Number(id)))
+  for (const id of timerId) clearInterval(Number(id))
   timerId = []
 }
 
 if (typeof proxy!.$route.query.s === 'string') {
   try {
-    const date = new Date(parseInt(Base64.decode(proxy!.$route.query.s)))
+    const date = new Date(parseInt(Base64.decode(proxy!.$route.query.s), 10))
     birthDate.value = date
     dateHandler()
   } catch {}

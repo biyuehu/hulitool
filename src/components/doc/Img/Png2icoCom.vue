@@ -19,7 +19,8 @@ const file = ref<File>()
 const imageData = ref('')
 const onFileChange = (e: Event) => {
   const target = e.target as HTMLInputElement
-  file.value = target.files![0]
+  if (!target.files?.length) return
+  file.value = target.files[0]
   convert()
 }
 

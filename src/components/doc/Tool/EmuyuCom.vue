@@ -148,7 +148,7 @@ const click = () => {
 let timerId: number
 const setAutoTime = () => {
   clearInterval(timerId)
-  if (autoTime.value == 0) autoTime.value = null
+  if (autoTime.value === 0) autoTime.value = null
   if (autoTime.value) timerId = Number(setInterval(() => click(), autoTime.value * 1000))
 }
 setAutoTime()

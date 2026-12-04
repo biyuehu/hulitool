@@ -39,6 +39,6 @@ import { inject, ref } from 'vue'
 import { obj, type resType, tips } from '@/function'
 
 const dataRes = ref(<resType | object>inject('dataRes')),
-  getData = ref(<Function>inject('getData'))
+  getData = ref(inject<(...args: unknown[]) => void>('getData', () => {}))
 const name = ref('')
 </script>

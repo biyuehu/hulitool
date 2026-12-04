@@ -1,18 +1,17 @@
 <template>
   <div class="mdui-text-center mdui-center">
-    <div class="mdui-text-valign" v-if="(<obj>dataRes).msg">
-      <h2><strong>{{ (<obj>dataRes).msg }}</strong></h2>
-      <h4
-        v-if="(<obj>dataRes).from && (<obj>dataRes).from !== ' '"
-        class="mdui-text-right mdui-text-color-{{ dataOther.color }}"
-      >
-        ——{{ (<obj>dataRes).from }}
+    <div class="mdui-text-valign" v-if="data">
+      <h2>
+        <strong>{{ data.msg }}</strong>
+      </h2>
+      <h4 v-if="data.from && data.from !== ' '" class="mdui-text-right">——{{ data.from }}</h4>
+      <h4 class="mdui-text-right">
+        <small>类型:{{ data.type }}</small>
       </h4>
-      <h4 class="mdui-text-right mdui-text-color-"><small>类型:{{ (<obj>dataRes).type }}</small></h4>
     </div>
     <button
       type="button"
-      @click="getData()"
+      @click="load()"
       class="mdui-btn mdui-btn-raised mdui-btn-dense mdui-color-theme-accent mdui-ripple"
     >
       再来一句
@@ -21,9 +20,14 @@
 </template>
 
 <script setup lang="ts">
-import { inject, ref } from 'vue'
-import type { obj, resType } from '@/function'
+import { ref } from 'vue'
+import { tips } from '@/function'
+import { getHitokoto, type HitokotoData } from '@/http'
 
-const dataRes = ref(<resType | object>inject('dataRes')),
-  getData = ref(inject<() => void>('getData', () => {}))
+const data = ref<HitokotoData | null>(null)
+const load = () =>
+  getHitokoto()
+    .then((res) => (data.value = res))
+    .catch((err) => tips(`错误：${err}`, 'red'))
+load()
 </script>

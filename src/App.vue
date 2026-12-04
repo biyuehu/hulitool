@@ -40,9 +40,8 @@ import {
 import { useRoute } from 'vue-router'
 import HeaderCom from '@/components/HeaderCom.vue'
 import SettingsCom from '@/components/SettingsCom.vue'
-import { App, type docType } from '@/function'
+import { App } from '@/function'
 
-import DocData from '@/json/DocData.json'
 import { useMainStore } from '@/store'
 
 const router = useRoute()
@@ -50,8 +49,7 @@ const denpendPage = ref<boolean>(false)
 watch(
   router,
   () => {
-    const Doc = App.getDoc(<docType[]>DocData, <string>router.params.pageType)
-    if (typeof Doc === 'object' && Doc.page) denpendPage.value = true
+    if (router.meta.page) denpendPage.value = true
   },
   { deep: true },
 )

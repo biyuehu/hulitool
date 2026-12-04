@@ -34,14 +34,7 @@
 
     <!-- 左边栏 -->
     <div class="mdui-drawer mdui-shadow-6" id="main-drawer">
-      <div class="mdui-list" mdui-collapse="{accordion: true}" v-for="item in NavData" :key="(item as navType).name">
-        <router-link v-if="item.path" :to="item.path" class="mdui-list-item mdui-ripple">
-          <i class="mdui-list-item-icon mdui-icon material-icons" :class="item.color">
-            <i v-if="item.icon.length < 20" style="font-style: normal;">{{ item.icon }}</i>
-            <span v-else v-html="item.icon"></span>
-          </i>
-          <div class="mdui-list-item-content">{{ item.name }}</div>
-        </router-link>
+      <div class="mdui-list" mdui-collapse="{accordion: true}" v-for="item in staticNavItems" :key="item.name">
         <div v-if="item.content" class="mdui-collapse-item">
           <div class="mdui-collapse-item-header mdui-list-item mdui-ripple">
             <i class="mdui-list-item-icon mdui-icon material-icons" :class="item.color">
@@ -58,24 +51,41 @@
               :to="item2.path"
               class="mdui-list-item mdui-ripple"
             >
-              <i
-                v-if="(item2 as navContentType).icon"
-                class="mdui-list-item-icon mdui-icon material-icons"
-                :class="(item2 as navContentType).color"
-              >
-                <i v-if="(item2 as navContentType).icon!.length < 20" style="font-style: normal;">{{
-                  (item2 as navContentType).icon
-                }}</i>
-                <span v-else v-html="(item2 as navContentType).icon"></span>
+              <i v-if="item2.icon" class="mdui-list-item-icon mdui-icon material-icons" :class="item2.color">
+                <i v-if="item2.icon.length < 20" style="font-style: normal;">{{ item2.icon }}</i>
+                <span v-else v-html="item2.icon"></span>
               </i>
-              <span v-show="false">{{
-                docTemp = <docType>DocData.find((dataDoc) => `/doc/${dataDoc.type}` === item2.path)
-              }}</span>
-              <span v-if="docTemp && !docTemp.origin && docTemp && docTemp.descr">
-                <div class="mdui-list-item-title">{{ item2.name }}</div>
-                <div class="mdui-list-item-text">{{ docTemp.descr }}</div>
+              <div class="mdui-list-item-content">{{ item2.name }}</div>
+            </router-link>
+          </div>
+        </div>
+      </div>
+      <div class="mdui-list" mdui-collapse="{accordion: true}" v-for="group in docGroups" :key="group.name">
+        <div class="mdui-collapse-item">
+          <div class="mdui-collapse-item-header mdui-list-item mdui-ripple">
+            <i class="mdui-list-item-icon mdui-icon material-icons">
+              <i v-if="group.icon.length < 20" style="font-style: normal;">{{ group.icon }}</i>
+              <span v-else v-html="group.icon"></span>
+            </i>
+            <div class="mdui-list-item-content">{{ group.name }}</div>
+            <i class="mdui-collapse-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
+          </div>
+          <div class="mdui-collapse-item-body mdui-list">
+            <router-link
+              v-for="item in group.items"
+              :key="item.path"
+              :to="`/${item.meta.page ? 'page' : 'doc'}/${item.path}`"
+              class="mdui-list-item mdui-ripple"
+            >
+              <i v-if="item.meta.icon" class="mdui-list-item-icon mdui-icon material-icons">
+                <i v-if="item.meta.icon.length < 20" style="font-style: normal;">{{ item.meta.icon }}</i>
+                <span v-else v-html="item.meta.icon"></span>
+              </i>
+              <span v-if="!item.meta.origin && item.meta.descr">
+                <div class="mdui-list-item-title">{{ item.meta.name }}</div>
+                <div class="mdui-list-item-text">{{ item.meta.descr }}</div>
               </span>
-              <div v-else class="mdui-list-item-content">{{ item2.name }}</div>
+              <div v-else class="mdui-list-item-content">{{ item.meta.name }}</div>
             </router-link>
           </div>
         </div>
@@ -85,10 +95,5 @@
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
-import type { docType, navContentType, navType, obj } from '@/function'
-import DocData from '@/json/DocData.json'
-import NavData from '@/json/NavData.json'
-
-let docTemp = reactive<obj>({})
+import { docGroups, staticNavItems } from '@/router/docRoutes'
 </script>

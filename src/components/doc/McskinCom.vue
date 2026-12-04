@@ -9,7 +9,7 @@
       <div class="mdui-col">
         <button
           type="button"
-          @click="(name && getData({ name })) || tips(1)"
+          @click="name ? load() : tips(1)"
           class="mdui-btn mdui-btn-block mdui-btn-dense mdui-color-theme-accent mdui-ripple"
         >
           让我查查！
@@ -17,7 +17,7 @@
       </div>
     </div>
     <br>
-    <div v-if="(<obj>dataRes).skin" class="mdui-card mdui-hoverable">
+    <div v-if="data" class="mdui-card mdui-hoverable">
       <div class="mdui-card-header mdui-row">
         <div class="mdui-card-header-title">
           <h4>查询结果</h4>
@@ -25,27 +25,24 @@
       </div>
       <div class="mdui-card-content">
         <div>
-          <span>皮肤: <img :src="(<obj>dataRes).skin"><br></span>
-          <span
-            >披风:
-            <span v-if="(<obj>dataRes).cape">
-              <img :src="(<obj>dataRes).cape">
-            </span>
+          <span>皮肤: <img :src="data.skin"><br></span>
+          <span>
+            披风:
+            <span v-if="data.cape"><img :src="data.cape"></span>
             <span v-else>无</span><br>
           </span>
         </div>
       </div>
-      <br>
-      <div class="mdui-card-header-subtitle"></div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { inject, ref } from 'vue'
-import { type obj, type resType, tips } from '@/function'
+import { ref } from 'vue'
+import { tips } from '@/function'
+import { getMcskin, type McskinData } from '@/http'
 
-const dataRes = ref(<resType | object>inject('dataRes')),
-  getData = ref(inject<(...args: unknown[]) => void>('getData', () => {}))
+const data = ref<McskinData | null>(null)
 const name = ref('')
+const load = () => getMcskin({ name: name.value }).then((res) => (data.value = res)).catch((err) => tips(`错误：${err}`, 'red'))
 </script>

@@ -1,0 +1,269 @@
+import type { RouteRecordRaw } from 'vue-router'
+
+export interface DocOrigin {
+  from?: string
+  doc?: string
+  stat?: string
+}
+
+export interface DocRouteMeta {
+  name: string
+  descr?: string
+  origin?: DocOrigin
+  icon?: string
+  page?: boolean
+}
+
+export interface DocGroup {
+  name: string
+  icon: string
+  items: (RouteRecordRaw & { meta: DocRouteMeta })[]
+}
+
+export const staticNavItems: {
+  name: string
+  icon: string
+  color?: string
+  path?: string
+  content?: { path: string; icon?: string; name: string; color?: string }[]
+}[] = [
+  { path: '/', icon: 'home', name: '主页', color: 'mdui-text-color-cyan-a200' },
+  {
+    icon: 'cloud_circle',
+    name: '在线接口',
+    color: 'mdui-text-color-purple-a700',
+    content: [
+      { path: '/doc/seimg', icon: 'collections', name: '随机色图', color: 'mdui-text-color-teal-a400' },
+      { path: '/doc/hitokoto', icon: 'announcement', name: '糊狸一言', color: 'mdui-text-color-lime-a700' },
+      {
+        path: '/doc/netease',
+        icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1415"><path d="M0 0m184.32 0l655.36 0q184.32 0 184.32 184.32l0 655.36q0 184.32-184.32 184.32l-655.36 0q-184.32 0-184.32-184.32l0-655.36q0-184.32 184.32-184.32Z" fill="#EA3E3C" p-id="1416"></path><path d="M527.616 849.43872a373.6064 373.6064 0 0 1-162.54976-39.00416c-112.36352-55.16288-180.00896-176.29184-172.55424-308.67456 7.41376-130.34496 85.10464-237.4656 202.752-279.552a35.85024 35.85024 0 0 1 24.15616 67.51232c-107.66336 38.49216-150.81472 136.86784-155.29984 216.13568-5.86752 103.51616 46.08 197.79584 132.34176 240.13824 124.69248 60.30336 216.91392 22.35392 260.82304-5.64224 59.8016-38.16448 97.86368-100.01408 96.95232-157.55264-1.024-63.72352-24.064-120.99584-63.27296-157.14304a145.408 145.408 0 0 0-65.5872-35.28704q2.82624 9.76896 5.64224 19.32288c13.38368 45.63968 24.94464 85.05344 25.6 114.40128a134.26688 134.26688 0 0 1-37.69344 97.76128 139.1104 139.1104 0 0 1-100.6592 40.45824 140.10368 140.10368 0 0 1-100.47488-42.24 169.12384 169.12384 0 0 1-46.2848-122.76736c1.19808-85.12512 80.11776-153.28256 162.816-175.104a324.80256 324.80256 0 0 1-6.71744-67.05152 92.0576 92.0576 0 0 1 69.18144-91.81184c46.21312-12.53376 104.448 5.19168 124.66176 37.888a35.84 35.84 0 0 1-11.70432 49.31584 35.84 35.84 0 0 1-49.26464-11.65312 62.34112 62.34112 0 0 0-48.45568-5.21216c-4.32128 1.71008-12.35968 4.90496-12.76928 23.10144a270.87872 270.87872 0 0 0 6.73792 58.51136 217.4976 217.4976 0 0 1 133.56032 57.6512c53.57568 49.38752 85.0432 125.46048 86.35392 208.71168 1.29024 81.85856-49.7664 167.86432-130.048 219.136a310.14912 310.14912 0 0 1-168.2432 48.65024z m23.6544-457.55392c-56.77056 15.6672-107.4688 63.03744-108.07296 106.42432a98.304 98.304 0 0 0 25.6512 71.43424 68.0448 68.0448 0 0 0 49.36704 20.87936 67.24608 67.24608 0 0 0 49.44896-18.944 63.19104 63.19104 0 0 0 17.23392-46.08c-0.4096-19.79392-11.7248-58.368-22.67136-95.6928-3.61472-12.42112-7.35232-25.14944-10.9568-38.02112z" fill="#FFFFFF" p-id="1417"></path></svg>',
+        name: '网易云下载',
+      },
+      {
+        path: '/doc/tieba',
+        icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3206"><path d="M846.1 98.5H177.9c-43.7 0-79.4 35.7-79.4 79.4v668.2c0 43.7 35.7 79.4 79.4 79.4h668.2c43.7 0 79.4-35.7 79.4-79.4V177.9c0-43.7-35.7-79.4-79.4-79.4z m-620.7 187c0-34.2 16.8-51.2 50.6-51.2h130.5c34.2 0 51.2 17.1 51.2 51.2v386.7c0 15.9-8.2 23.9-24.6 23.9-15.9 0-23.9-8-23.9-23.9V306.7c0-15.9-8-23.9-23.9-23.9h-88.1c-15.9 0-23.9 8-23.9 23.9v365.5c0 15.9-8 23.9-23.9 23.9-15.9 0-23.9-8-23.9-23.9V285.5zM252 808.2c-7.7 7.3-14.8 10.9-21.2 10.9-15.5-2.3-24.6-9.3-27.3-21.2 0.4-8.2 3.2-15.5 8.2-21.9 36.9-30.1 62.4-59.4 76.5-88.1 16.8-36 25.3-75.8 25.3-119.6v-235c0.4-15.5 8.4-23.5 23.9-23.9 14.6 0.5 22.5 8.4 23.9 23.9v235c0 40.5-8.2 81.3-24.6 122.3-14.1 38.8-42.3 77.9-84.7 117.6z m210.5-26.7c0 14.1-8 21.2-23.9 21.2-9.1 0-16.2-5.2-21.2-15.7-20.5-37.3-41.9-66.7-64.2-88.1v-13c2.3-10.9 9.3-17.3 21.2-19.1 10 0 17.3 3.7 21.9 10.9 22.3 21.4 44.4 52.6 66.3 93.6v10.2z m334.1-442.7H655.1v127.8h106.6c28.2 0 42.4 13.4 42.4 40.3v261.7c0 26.4-14.1 39.6-42.4 39.6H534.9c-26.9 0-40.3-13.2-40.3-39.6V506.9c0-26.9 13.4-40.3 40.3-40.3h71.7V229.5c0-16.4 8-24.6 23.9-24.6 16.4 0 24.6 8.2 24.6 24.6v60.8h141.4c15.9 0 23.9 8.2 23.9 24.6 0.1 15.9-7.9 23.9-23.8 23.9z m0 0M545.1 530.8v213.8c0 10.5 4.5 15.7 13.7 15.7h179c10.5 0 15.7-5.2 15.7-15.7V530.8c0-10.5-5.2-15.7-15.7-15.7h-179c-9.1 0-13.7 5.2-13.7 15.7z m0 0" p-id="3207"></path></svg>',
+        name: '查看贴吧动态',
+        color: 'mdui-text-color-blue-a400',
+      },
+      {
+        path: '/doc/mcmotd',
+        icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2727"><path d="M170.666667 85.333333h682.666666a85.333333 85.333333 0 0 1 85.333334 85.333334v682.666666a85.333333 85.333333 0 0 1-85.333334 85.333334H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333334V170.666667a85.333333 85.333333 0 0 1 85.333334-85.333334m85.333333 170.666667v170.666667h170.666667v85.333333H341.333333v256h85.333334v-85.333333h170.666666v85.333333h85.333334v-256h-85.333334v-85.333333h170.666667V256h-170.666667v170.666667h-170.666666V256H256z" fill="" p-id="2728"></path></svg>',
+        name: 'MCMOTD',
+        color: 'mdui-text-color-green-a400',
+      },
+      {
+        path: '/doc/mcskin',
+        icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1415"><path d="M870 126H663.8c-17.4 0-32.9 11.9-37 29.3C614.3 208.1 567 246 512 246s-102.3-37.9-114.8-90.7c-4.1-17.4-19.5-29.3-37-29.3H154c-24.3 0-44 19.7-44 44v252c0 24.3 19.7 44 44 44h75v388c0 24.3 19.7 44 44 44h478c24.3 0 44-19.7 44-44V466h75c24.3 0 44-19.7 44-44V170c0-24.3-19.7-44-44-44z m-28 268H723v432H301V394H182V198h153.3c28.2 71.2 97.5 120 176.7 120s148.5-48.8 176.7-120H842v196z" p-id="1416"></path></svg>',
+        name: 'MC皮肤查询',
+        color: 'mdui-text-color-grey-400',
+      },
+      {
+        path: '/doc/bili',
+        icon: '<svg class="icon" style="width: 1.1025390625em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1129 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1622"><path d="M234.909 9.656a80.468 80.468 0 0 1 68.398 0 167.374 167.374 0 0 1 41.843 30.578l160.937 140.82h115.07l160.936-140.82a168.983 168.983 0 0 1 41.843-30.578A80.468 80.468 0 0 1 930.96 76.445a80.468 80.468 0 0 1-17.703 53.914 449.818 449.818 0 0 1-35.406 32.187 232.553 232.553 0 0 1-22.531 18.508h100.585a170.593 170.593 0 0 1 118.289 53.109 171.397 171.397 0 0 1 53.914 118.288v462.693a325.897 325.897 0 0 1-4.024 70.007 178.64 178.64 0 0 1-80.468 112.656 173.007 173.007 0 0 1-92.539 25.75h-738.7a341.186 341.186 0 0 1-72.421-4.024A177.835 177.835 0 0 1 28.91 939.065a172.202 172.202 0 0 1-27.36-92.539V388.662a360.498 360.498 0 0 1 0-66.789A177.03 177.03 0 0 1 162.487 178.64h105.414c-16.899-12.07-31.383-26.555-46.672-39.43a80.468 80.468 0 0 1-25.75-65.984 80.468 80.468 0 0 1 39.43-63.57M216.4 321.873a80.468 80.468 0 0 0-63.57 57.937 108.632 108.632 0 0 0 0 30.578v380.615a80.468 80.468 0 0 0 55.523 80.469 106.218 106.218 0 0 0 34.601 5.632h654.208a80.468 80.468 0 0 0 76.444-47.476 112.656 112.656 0 0 0 8.047-53.109v-354.06a135.187 135.187 0 0 0 0-38.625 80.468 80.468 0 0 0-52.304-54.719 129.554 129.554 0 0 0-49.89-7.242H254.22a268.764 268.764 0 0 0-37.82 0z m0 0" fill="#20B0E3" p-id="1623"></path><path d="M348.369 447.404a80.468 80.468 0 0 1 55.523 18.507 80.468 80.468 0 0 1 28.164 59.547v80.468a80.468 80.468 0 0 1-16.094 51.5 80.468 80.468 0 0 1-131.968-9.656 104.609 104.609 0 0 1-10.46-54.719v-80.468a80.468 80.468 0 0 1 70.007-67.593z m416.02 0a80.468 80.468 0 0 1 86.102 75.64v80.468a94.148 94.148 0 0 1-12.07 53.11 80.468 80.468 0 0 1-132.773 0 95.757 95.757 0 0 1-12.875-57.133V519.02a80.468 80.468 0 0 1 70.007-70.812z m0 0" fill="#20B0E3" p-id="1624"></path></svg>',
+        name: 'B站视频解析',
+      },
+      { path: '/doc/ipcard', icon: 'receipt', name: 'IP签名档', color: 'mdui-text-color-pink-a700' },
+      {
+        path: '/doc/sed',
+        icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1514"><path d="M701 568.7H587.6c-15.7 0-28.3-12.7-28.3-28.3 0-15.7 12.7-28.3 28.3-28.3H701c15.7 0 28.3 12.7 28.3 28.3 0.1 15.6-12.7 28.3-28.3 28.3zM814.4 738.8H341.9c-15.7 0-28.3-12.7-28.3-28.3 0-15.7 12.7-28.3 28.3-28.3h472.5c15.7 0 28.3 12.7 28.3 28.3 0 15.6-12.7 28.3-28.3 28.3zM776.6 474.3h-189c-15.7 0-28.3-12.7-28.3-28.3s12.7-28.3 28.3-28.3h189c15.7 0 28.3 12.7 28.3 28.3s-12.7 28.3-28.3 28.3zM398.6 587.6c-46.9 0-85-38.1-85-85s38.1-85 85-85 85 38.1 85 85-38.1 85-85 85z m0-113.3c-15.7 0-28.3 12.7-28.3 28.3 0 15.6 12.7 28.3 28.3 28.3s28.3-12.7 28.3-28.3c0.1-15.6-12.7-28.3-28.3-28.3zM871 852.2H266.3c-36.4 0-66.2-29.7-66.2-66.2V370.2c0-36.4 29.7-66.2 66.2-66.2H871c36.4 0 66.2 29.7 66.2 66.2v320.4c0 15.7-12.7 28.3-28.3 28.3-15.7 0-28.3-12.7-28.3-28.3V370.2c0-5.2-4.2-9.4-9.4-9.4H266.3c-5.2 0-9.4 4.2-9.4 9.4V786c0 5.2 4.2 9.4 9.4 9.4H871c15.7 0 28.3 12.7 28.3 28.3 0.2 15.7-12.6 28.5-28.3 28.5zM227.2 719.8H153c-36.4 0-66.2-29.7-66.2-66.2V238c0-36.4 29.7-66.2 66.2-66.2h604.7c36.4 0 66.2 29.7 66.2 66.2v93.8c0 15.7-12.7 28.3-28.3 28.3-15.7 0-28.3-12.7-28.3-28.3V238c0-5.2-4.2-9.4-9.4-9.4H153c-5.2 0-9.4 4.2-9.4 9.4v415.8c0 5.2 4.2 9.4 9.4 9.4h74.2c15.7 0 28.3 12.7 28.3 28.3 0 15.7-12.7 28.3-28.3 28.3z" p-id="1515"></path></svg>',
+        name: '社工查询集合',
+        color: 'mdui-text-color-green-800',
+      },
+      {
+        path: '/doc/qqget',
+        icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1541"><path d="M824.8 613.2c-16-51.4-34.4-94.6-62.7-165.3C766.5 262.2 689.3 112 511.5 112 331.7 112 256.2 265.2 261 447.9c-28.4 70.8-46.7 113.7-62.7 165.3-34 109.5-23 154.8-14.6 155.8 18 2.2 70.1-82.4 70.1-82.4 0 49 25.2 112.9 79.8 159-26.4 8.1-85.7 29.9-71.6 53.8 11.4 19.3 196.2 12.3 249.5 6.3 53.3 6 238.1 13 249.5-6.3 14.1-23.8-45.3-45.7-71.6-53.8 54.6-46.2 79.8-110.1 79.8-159 0 0 52.1 84.6 70.1 82.4 8.5-1.1 19.5-46.4-14.5-155.8z" p-id="1542"></path></svg>',
+        name: 'QQ昵称图片',
+        color: 'mdui-text-color-light-blue-a400',
+      },
+      { path: '/doc/translate', icon: 'g_translate', name: '中英互译', color: 'mdui-text-color-deep-purple-400' },
+      { path: '/doc/chat', icon: 'chat_bubble', name: 'ChatGPT', color: 'mdui-text-color-lime-500' },
+    ],
+  },
+  {
+    icon: 'code',
+    name: '代码处理',
+    color: 'mdui-text-color-orange-800',
+    content: [
+      { path: '/doc/code_html', name: 'HTML&XML' },
+      { path: '/doc/code_css', name: 'CSS' },
+      { path: '/doc/code_js', name: 'JS' },
+      { path: '/doc/code_json', name: 'JSON' },
+    ],
+  },
+  {
+    icon: 'lock_outline',
+    name: '编码加密',
+    color: 'mdui-text-color-cyan-700',
+    content: [
+      { path: '/doc/lock_unicode', name: 'Unicode' },
+      { path: '/doc/lock_base64', name: 'Base64' },
+      { path: '/doc/lock_html', name: 'HTML实体' },
+      { path: '/doc/lock_url', name: 'URL' },
+      { path: '/doc/lock_text', name: '文本转义' },
+      { path: '/doc/lock_hash', name: '哈希' },
+      { path: '/doc/lock_lock', name: '加密' },
+    ],
+  },
+  {
+    icon: 'image',
+    name: '图片工具',
+    color: 'mdui-text-color-pink-accent',
+    content: [
+      { path: '/doc/img_png2ico', name: 'ICO' },
+      { path: '/doc/img_base64', name: 'Base64&Img' },
+      { path: '/doc/img_qrcode', name: 'QR Code' },
+    ],
+  },
+  {
+    icon: 'extension',
+    name: '日常工具',
+    color: 'mdui-text-color-green-accent',
+    content: [
+      { path: '/doc/tool_lifecount', name: '人生小格' },
+      { path: '/doc/tool_emuyu', name: '电子木鱼' },
+      { path: '/doc/tool_tomato', name: '番茄时钟' },
+      { path: '/doc/tool_webpage', name: '网页制作器' },
+      { path: '/page/tool_pixiv', name: 'Pixiv搜图' },
+      { path: '/doc/tool_ua', name: 'UA标识解析' },
+      { path: '/doc/tool_color', name: '随机颜色' },
+      { path: '/doc/tool_time', name: '时间转换' },
+      { path: '/doc/tool_random', name: '随机数生成' },
+    ],
+  },
+]
+
+export const docGroups: DocGroup[] = [
+  {
+    name: '其他',
+    icon: 'extension',
+    items: [
+      {
+        path: 'seimg',
+        component: () => import('@/components/doc/SeimgCom.vue'),
+        meta: {
+          name: '随机色图',
+          origin: { from: 'IALAPI', doc: 'https://hotaru.icu/archives/221/', stat: 'seimg_ialapi' },
+        },
+      },
+      {
+        path: 'hitokoto',
+        component: () => import('@/components/doc/HitokotoCom.vue'),
+        meta: {
+          name: '糊狸一言',
+          origin: { from: 'IALAPI', doc: 'https://hotaru.icu/archives/129/', stat: 'hitokoto_ialapi' },
+        },
+      },
+      {
+        path: 'mcmotd',
+        component: () => import('@/components/doc/McmotdCom.vue'),
+        meta: {
+          name: 'MCMOTD',
+          descr: 'MCBE&JE服务器状态查询',
+          origin: { from: 'HULIAPI', doc: 'https://api.hotaru.icu/iluh/motdpe', stat: 'motdpe_inside' },
+        },
+      },
+      {
+        path: 'mcskin',
+        component: () => import('@/components/doc/McskinCom.vue'),
+        meta: {
+          name: 'MC皮肤查询',
+          descr: '获取MinecraftJava正版用户的皮肤与披风',
+          origin: { from: 'HULIAPI', doc: 'https://api.hotaru.icu/iluh/mcskin', stat: 'mcskin_inside' },
+        },
+      },
+      {
+        path: 'code_html',
+        component: () => import('@/components/doc/Code/HtmlCom.vue'),
+        meta: { name: 'HTML&XML', descr: '格式化 / 压缩' },
+      },
+      {
+        path: 'code_css',
+        component: () => import('@/components/doc/Code/CssCom.vue'),
+        meta: { name: 'CSS', descr: '格式化 / 压缩' },
+      },
+      {
+        path: 'code_js',
+        component: () => import('@/components/doc/Code/JsCom.vue'),
+        meta: { name: 'JS', descr: '运行 / 格式化 / 压缩 / 混淆' },
+      },
+      {
+        path: 'code_json',
+        component: () => import('@/components/doc/Code/JsonCom.vue'),
+        meta: { name: 'JSON', descr: '检验 / 格式化 / 压缩 / 编码' },
+      },
+      {
+        path: 'lock_unicode',
+        component: () => import('@/components/doc/Lock/UnicodeCom.vue'),
+        meta: { name: 'Unicode', descr: '万国码转换' },
+      },
+      {
+        path: 'lock_base64',
+        component: () => import('@/components/doc/Lock/Base64Com.vue'),
+        meta: { name: 'Base64', descr: 'Base64()' },
+      },
+      {
+        path: 'lock_html',
+        component: () => import('@/components/doc/Lock/HtmlCom.vue'),
+        meta: { name: 'HTML实体', descr: 'HTML实体转义' },
+      },
+      {
+        path: 'lock_url',
+        component: () => import('@/components/doc/Lock/UrlCom.vue'),
+        meta: { name: 'URL', descr: '地址链接编码' },
+      },
+      {
+        path: 'lock_text',
+        component: () => import('@/components/doc/Lock/TextCom.vue'),
+        meta: { name: '文本转义', descr: '经典的反斜杠' },
+      },
+      {
+        path: 'lock_hash',
+        component: () => import('@/components/doc/Lock/HashCom.vue'),
+        meta: { name: '哈希', descr: 'MD5 / SHA256...' },
+      },
+      {
+        path: 'lock_lock',
+        component: () => import('@/components/doc/Lock/LockCom.vue'),
+        meta: { name: '加密', descr: 'AES / DES...' },
+      },
+      {
+        path: 'img_png2ico',
+        component: () => import('@/components/doc/Img/Png2icoCom.vue'),
+        meta: { name: 'ICO', descr: 'PNG转ICO' },
+      },
+      {
+        path: 'img_base64',
+        component: () => import('@/components/doc/Img/Base64Com.vue'),
+        meta: { name: 'Base64&Img', descr: '图片转Base64' },
+      },
+      {
+        path: 'img_qrcode',
+        component: () => import('@/components/doc/Img/QrcodeCom.vue'),
+        meta: { name: 'QR Code', descr: '二维码生成' },
+      },
+      {
+        path: 'tool_lifecount',
+        component: () => import('@/components/doc/Tool/LifecountCom.vue'),
+        meta: { name: '人生小格' },
+      },
+      { path: 'tool_emuyu', component: () => import('@/components/doc/Tool/EmuyuCom.vue'), meta: { name: '电子木鱼' } },
+      {
+        path: 'tool_tomato',
+        component: () => import('@/components/doc/Tool/TomatoCom.vue'),
+        meta: { name: '番茄时钟' },
+      },
+      { path: 'tool_pixiv', component: () => import('@/views/page/ToolPixivPage.vue'), meta: { name: 'Pixiv搜图' } },
+      { path: 'tool_ua', component: () => import('@/components/doc/Tool/UaCom.vue'), meta: { name: 'UA标识解析' } },
+      { path: 'tool_color', component: () => import('@/components/doc/Tool/ColorCom.vue'), meta: { name: '随机颜色' } },
+      { path: 'tool_time', component: () => import('@/components/doc/Tool/TimeCom.vue'), meta: { name: '时间转换' } },
+      {
+        path: 'tool_random',
+        component: () => import('@/components/doc/Tool/RandomCom.vue'),
+        meta: { name: '随机数生成' },
+      },
+    ],
+  },
+]
+
+export const docRoutes: (RouteRecordRaw & { meta: DocRouteMeta })[] = docGroups.flatMap((g) => g.items)

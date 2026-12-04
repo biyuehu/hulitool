@@ -1,7 +1,5 @@
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
-import DocData from '@/json/DocData.json'
-
-const docModules = import.meta.glob('../components/doc/**/*.vue')
+import { type DocRouteMeta, docRoutes } from './docRoutes'
 
 const routes: RouteRecordRaw[] = [
   { path: '/', component: () => import('@/views/HomePage.vue') },
@@ -10,14 +8,14 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/doc',
     component: () => import('@/views/DocPage.vue'),
-    children: DocData.map((item) => ({
-      path: item.type,
-      component: docModules[`../components/doc/${item.component}.vue`],
-      meta: { keepAlive: false, docType: item.type },
-    })),
+    children: docRoutes.filter((r) => !(r.meta as unknown as DocRouteMeta).page),
   },
-  { path: '/page/:pageType', component: () => import('@/views/DependPage.vue'), meta: { keepAlive: false } },
-  { path: '/:pathMatch(.*)', component: () => import('@/views/Error404Page.vue'), meta: { keepAlive: false } },
+  {
+    path: '/page',
+    component: () => import('@/views/DependPage.vue'),
+    children: docRoutes.filter((r) => (r.meta as unknown as DocRouteMeta).page),
+  },
+  { path: '/:pathMatch(.*)', component: () => import('@/views/Error404Page.vue') },
 ]
 
 export default createRouter({

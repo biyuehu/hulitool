@@ -1,11 +1,8 @@
 import mdui from 'mdui'
 import { obj } from './interface';
 
-export const copyContent = (proxy: obj, content: string) => {
-    proxy.$copyText(content).then(
-        copyOnSuccess,
-        copyOnError
-    )
+export const copyContent = (_proxy: obj, content: string) => {
+    navigator.clipboard.writeText(content).then(copyOnSuccess, copyOnError);
 }
 
 export const copyOnSuccess = (): void => {

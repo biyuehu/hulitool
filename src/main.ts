@@ -11,8 +11,6 @@ import Router from "@/router";
 /* Pinia与持久化存储 */
 import { createPinia } from "pinia";
 import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
-/* 复制文本插件 */
-import VueClipboards from "vue-clipboard2";
 /* Mdui样式库 */
 import mdui from "mdui";
 import "../node_modules/mdui/dist/css/mdui.css";
@@ -33,7 +31,6 @@ app.config.globalProperties.$func = Func;
 app.config.globalProperties.$mdui = mdui;
 app.use(Router);
 app.use(pinia);
-app.use(VueClipboards);
 app.use(ElementPlus);
 
 /* Pinia装载插件 */

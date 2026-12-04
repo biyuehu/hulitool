@@ -1,22 +1,22 @@
 <template>
-    <div :style="`:root{--background-color2: red;}`">
-        <div class="mdui-textfield mdui-textfield-not-empty">
-            <label class="mdui-textfield-label">十六进制</label>
-            <textarea v-model="msg_before" rows="5" class="mdui-textfield-input"></textarea>
-        </div>
-
-        <div class="mdui-textfield mdui-textfield-not-empty">
-            <label class="mdui-textfield-label">RGB</label>
-            <textarea v-model="rgb.r" rows="1" type="number" class="mdui-textfield-input"></textarea>
-            <textarea v-model="rgb.g" rows="1" type="number" class="mdui-textfield-input"></textarea>
-            <textarea v-model="rgb.b" rows="1" type="number" class="mdui-textfield-input"></textarea>
-        </div>
+  <div :style="`:root{--background-color2: red;}`">
+    <div class="mdui-textfield mdui-textfield-not-empty">
+      <label class="mdui-textfield-label">十六进制</label>
+      <textarea v-model="msg_before" rows="5" class="mdui-textfield-input"></textarea>
     </div>
+
+    <div class="mdui-textfield mdui-textfield-not-empty">
+      <label class="mdui-textfield-label">RGB</label>
+      <textarea v-model="rgb.r" rows="1" type="number" class="mdui-textfield-input"></textarea>
+      <textarea v-model="rgb.g" rows="1" type="number" class="mdui-textfield-input"></textarea>
+      <textarea v-model="rgb.b" rows="1" type="number" class="mdui-textfield-input"></textarea>
+    </div>
+  </div>
 </template>
 
 <style>
 :root {
-    --background-color: var(--background-color2);
+  --background-color: var(--background-color2);
 }
 </style>
 

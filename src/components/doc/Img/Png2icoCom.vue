@@ -1,14 +1,25 @@
 <template>
-    <label mdui-tooltip="{content: '支持拖拽图片'}"
-        class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"><i
-            class="mdui-icon material-icons">file_upload</i>上传图片<input accept="image/*" type="file" style="display: none"
-            @change="onFileChange"></label>
-    <button @click="download" mdui-tooltip="{content: '将ICON下载到本地'}"
-        class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"><i
-            class="mdui-icon material-icons">file_download</i>下载图片</button>
-    <div v-if="imageData">
-        <img :src="imageData" />
-    </div>
+  <label
+    mdui-tooltip="{content: '支持拖拽图片'}"
+    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
+    ><i class="mdui-icon material-icons">file_upload</i>上传图片<input
+      accept="image/*"
+      type="file"
+      style="display: none;"
+      @change="onFileChange"
+    ></label
+  >
+  <button
+    type="button"
+    @click="download"
+    mdui-tooltip="{content: '将ICON下载到本地'}"
+    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
+  >
+    <i class="mdui-icon material-icons">file_download</i>下载图片
+  </button>
+  <div v-if="imageData">
+    <img :src="imageData">
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -40,9 +51,9 @@ const download = () => {
 
 <style scoped>
 img {
-    max-width: 90%;
-    height: 90%;
-    max-height: 250px;
-    /* max-height: 400px; */
+  max-width: 90%;
+  height: 90%;
+  max-height: 250px;
+  /* max-height: 400px; */
 }
 </style>

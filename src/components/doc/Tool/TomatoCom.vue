@@ -1,5 +1,5 @@
 <template>
-  <div style="margin-top: 20px">
+  <div style="margin-top: 20px;">
     <card class="mdui-card mdui-hoverable">
       <div class="mdui-card-header-title">
         <h4 class="mdui-text-color-theme-accent">
@@ -9,30 +9,21 @@
       <div class="mdui-card-content container">
         <div class="mdui-textfield">
           <label class="mdui-textfield-label">番茄时长（分钟）</label>
-          <input
-            class="mdui-textfield-input"
-            v-model="tomatoDuration"
-            maxlength="6"
-            type="number"
-          />
+          <input class="mdui-textfield-input" v-model="tomatoDuration" maxlength="6" type="number">
         </div>
         <div class="mdui-textfield">
           <label class="mdui-textfield-label">休息时长(分钟)</label>
-          <input
-            class="mdui-textfield-input"
-            v-model="restDuration"
-            maxlength="6"
-            type="number"
-          />
+          <input class="mdui-textfield-input" v-model="restDuration" maxlength="6" type="number">
         </div>
-        <label style="margin-left: 10px" class="mdui-checkbox">
-          <input type="checkbox" v-model="autoTomato" />
+        <label style="margin-left: 10px;" class="mdui-checkbox">
+          <input type="checkbox" v-model="autoTomato">
           <i class="mdui-checkbox-icon"></i>
           自动开始下一个番茄
         </label>
       </div>
       <div>
         <button
+          type="button"
           @click="startTomato"
           v-if="!state"
           class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
@@ -40,6 +31,7 @@
           <i class="mdui-icon material-icons">access_alarm</i>开始专注
         </button>
         <button
+          type="button"
           @click="stopTomato()"
           v-else
           class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
@@ -60,11 +52,7 @@
         <div>
           <span>状态：{{ STATE[state] }}</span>
         </div>
-        <h1
-          class="time"
-          v-if="state"
-          :style="{ color: state === 1 ? 'orange' : 'lightgreen' }"
-        >
+        <h1 class="time" v-if="state" :style="{ color: state === 1 ? 'orange' : 'lightgreen' }">
           <strong></strong>{{ displayTime }}
         </h1>
       </div>
@@ -84,16 +72,12 @@
         <i> 番茄工作法极大地提高了工作的效率，还会有意想不到的成就感。</i>
 
         <h5>番茄工作法流程</h5>
-        <li>
-          每天开始的时候规划这一天要完成的几项任务，将任务逐项写在列表里（或记在软件的清单里）
-        </li>
+        <li>每天开始的时候规划这一天要完成的几项任务，将任务逐项写在列表里（或记在软件的清单里）</li>
         <li>设定你的番茄钟（定时器、软件、闹钟等），时间是25分钟。</li>
         <li>开始完成第一项任务，直到番茄钟响铃或提醒（25分钟到）。</li>
         <li>停止工作，并在列表里该项任务后画个X。</li>
         <li>休息3~5分钟，活动、喝水、方便等等。</li>
-        <li>
-          开始下一个番茄钟，继续该任务。一直循环下去，直到完成该任务，并在列表里将该任务划掉。
-        </li>
+        <li>开始下一个番茄钟，继续该任务。一直循环下去，直到完成该任务，并在列表里将该任务划掉。</li>
         <li>每四个番茄钟后，休息25分钟。</li>
 
         <h5 class="mdui-text-color-red">注意事项</h5>

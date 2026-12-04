@@ -1,31 +1,32 @@
 <template>
-    <!-- <div class="mdui-container-fluid"> -->
-    <div>
-        <div v-if="progress" class="mdui-progress mdui-toolbar">
-            <div class="mdui-progress-indeterminate"></div>
-        </div>
-        <div class="mdui-m-b-2 mdui-m-t-5 mdui-container" v-if="dataDoc">
-            <span class="mdui-typo">
-                <h3>{{ (dataDoc as docType).name }}<small v-if="(dataDoc as docType).descr"><br>{{ (dataDoc as
-                    docType).descr }}</small></h3>
-            </span>
-            <div v-if="(<docType>dataDoc).origin">
-                <strong v-if="(dataDoc as docType).origin!.from">来源:{{ (dataDoc as docType).origin!.from
-                }}<br></strong>
-                <strong v-if="(dataDoc as docType).origin!.doc">文档:<a target="_blank"
-                        :href="(dataDoc as docType).origin!.doc">{{
-                            (dataDoc as docType).origin!.doc
-                        }}</a><br>
-                </strong>
-                <h5 v-if="(dataDoc as docType).origin!.stat && dataStat">
-                    <span class="mdui-text-color-green">总计调用次数:{{ dataStat.total }}</span>
-                    <span class="mdui-text-color-brown"> 今日调用次数:{{ dataStat.day }}</span>
-                </h5>
-            </div>
-            <router-view />
-            <br>
-        </div>
+  <!-- <div class="mdui-container-fluid"> -->
+  <div>
+    <div v-if="progress" class="mdui-progress mdui-toolbar">
+      <div class="mdui-progress-indeterminate"></div>
     </div>
+    <div class="mdui-m-b-2 mdui-m-t-5 mdui-container" v-if="dataDoc">
+      <span class="mdui-typo">
+        <h3>
+          {{ (dataDoc as docType).name
+          }}<small v-if="(dataDoc as docType).descr"><br>{{ (dataDoc as docType).descr }}</small>
+        </h3>
+      </span>
+      <div v-if="(<docType>dataDoc).origin">
+        <strong v-if="(dataDoc as docType).origin!.from">来源:{{ (dataDoc as docType).origin!.from }}<br></strong>
+        <strong v-if="(dataDoc as docType).origin!.doc"
+          >文档:<a target="_blank" :href="(dataDoc as docType).origin!.doc">{{
+            (dataDoc as docType).origin!.doc
+          }}</a><br>
+        </strong>
+        <h5 v-if="(dataDoc as docType).origin!.stat && dataStat">
+          <span class="mdui-text-color-green">总计调用次数:{{ dataStat.total }}</span>
+          <span class="mdui-text-color-brown"> 今日调用次数:{{ dataStat.day }}</span>
+        </h5>
+      </div>
+      <router-view />
+      <br>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -41,7 +42,9 @@ import {
 import { useRoute } from 'vue-router'
 import { type docType, type obj, type resType, type statType, tips } from '@/function'
 import { getStat as fetchStat, getHitokoto, getMcmotd, getMcskin, getSeimg } from '@/http'
+
 const http = { getHitokoto, getMcmotd, getMcskin, getSeimg }
+
 import DocData from '@/json/DocData.json'
 
 const { proxy } = <ComponentInternalInstance>getCurrentInstance()
@@ -58,7 +61,8 @@ const progressView = (): boolean => (progress.value = !progress.value)
 /* 根据文档数据设置对应的Stat */
 const getStat = (): void => {
   fetchStat((<docType>dataDoc).origin!.stat, false).then(() => {})
-  fetchStat((<docType>dataDoc).origin!.stat, true).then((res) => {
+  fetchStat((<docType>dataDoc).origin!.stat, true)
+    .then((res) => {
       if (res) dataStat.day = dataStat.total = res.count
     })
     .catch((err) => tips(`错误：${err}`, 'red'))

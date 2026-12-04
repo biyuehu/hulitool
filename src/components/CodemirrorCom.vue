@@ -1,8 +1,13 @@
-
 <template>
-    <codemirror v-model="code" :placeholder="options.tips ?? 'Code gose here...'"
-        :style="options.style ?? { height: '400px' }" :autofocus="true" :indent-with-tab="true"
-        :tabSize="options.tabsize ?? 4" :extensions="extensions" />
+  <codemirror
+    v-model="code"
+    :placeholder="options.tips ?? 'Code gose here...'"
+    :style="options.style ?? { height: '400px' }"
+    :autofocus="true"
+    :indent-with-tab="true"
+    :tabSize="options.tabsize ?? 4"
+    :extensions="extensions"
+  />
 </template>
 
 <script setup lang="ts">
@@ -32,4 +37,3 @@ for (const path in modules) {
   })
 }
 </script>
-

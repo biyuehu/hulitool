@@ -34,20 +34,18 @@ export const getSeimg = (params: { limit?: number; tag?: string; r18?: number })
   return fetchJson(`${API_BASE}seimg${qs ? `?${qs}` : ''}`, SeimgSchema, {})
 }
 
-export const getMcmotd = (data: obj): Promise<MotdData> => {
-  const host = encodeURIComponent(String(data.host ?? ''))
-  return fetchJson(
-    `${API_BASE}utils/${data.type === 'be' ? 'motdbe' : 'motd'}/${host}${data.port ? `/${data.port}` : ''}`,
+export const getMcmotd = (data: obj): Promise<MotdData> =>
+  fetchJson(
+    `${API_BASE}utils/${data.type === 'be' ? 'motdbe' : 'motd'}/${encodeURIComponent(String(data.host ?? ''))}${data.port ? `/${data.port}` : ''}`,
     MotdSchema,
     {},
   )
-}
 
 export const getMcskin = (data: obj): Promise<McskinData> =>
   fetchJson(`${API_BASE}utils/mcskin/${encodeURIComponent(String(data.name ?? ''))}`, McskinSchema, {})
 
 export const getStat = async (id: string, isQuery: boolean): Promise<ViewData | undefined> => {
-  const url = `${API_BASE}utils/view/${encodeURIComponent(id)}`
+  const url = `${API_BASE}utils/v2iew/${encodeURIComponent(id)}`
   if (isQuery) return fetchJson(url, ViewSchema, {})
   const res = await fetch(url, { method: 'POST' })
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`)

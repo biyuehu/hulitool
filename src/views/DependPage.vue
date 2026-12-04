@@ -1,5 +1,5 @@
 <template>
-    <component :is="Component" v-if="Component"></component>
+  <component :is="Component" v-if="Component"></component>
 </template>
 
 <script setup lang="ts">

@@ -3,34 +3,24 @@
     <div class="bg">
       <div class="count">您的功德是：{{ emuyu }}</div>
       <div class="container">
-        <div class="text" :class="{ 'text-move': isAnimation.text }">
-          功德+1
-        </div>
-        <img
-          id="muyu"
-          class="muyu"
-          :class="{ 'muyu-click': isAnimation.muyu }"
-          @click="click"
-          src="@/assets/emuyu.png"
-        />
+        <div class="text" :class="{ 'text-move': isAnimation.text }">功德+1</div>
+        <img id="muyu" class="muyu" :class="{ 'muyu-click': isAnimation.muyu }" @click="click" src="@/assets/emuyu.png">
       </div>
     </div>
     <div>
       <input
-        style="margin-bottom: 10px"
+        style="margin-bottom: 10px;"
         class="mdui-textfield-input"
         v-model="autoTime"
         type="text"
         placeholder="自动点击间隔时间(0关闭) 单位:秒"
-      />
-      <button
-        @click="setAutoTime"
-        class="mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-ripple"
       >
+      <button type="button" @click="setAutoTime" class="mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-ripple">
         <i class="mdui-icon material-icons">timer</i>设置自动时间
       </button>
       <button
-        style="margin-left: 10px"
+        type="button"
+        style="margin-left: 10px;"
         @click="emuyu = 0"
         class="mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-ripple"
       >

@@ -1,8 +1,8 @@
 <template>
-  <div style="margin-top: 20px">
+  <div style="margin-top: 20px;">
     <card class="mdui-card mdui-hoverable mdui-textfield picker">
       <el-date-picker
-        style="width: 95%"
+        style="width: 95%;"
         v-model="birthDate"
         :default-value="new Date(2010, 9, 1)"
         type="date"
@@ -11,10 +11,7 @@
       />
     </card>
 
-    <card
-      v-if="birthDate && dateHandle"
-      class="mdui-card mdui-hoverable mdui-textfield"
-    >
+    <card v-if="birthDate && dateHandle" class="mdui-card mdui-hoverable mdui-textfield">
       <div class="mdui-card-header-title">
         <h4 class="mdui-text-color-theme-accent">
           <strong>已经过去了</strong>
@@ -46,10 +43,7 @@
       </div>
     </card>
 
-    <card
-      v-if="birthDate && dateHandle"
-      class="mdui-card mdui-hoverable mdui-textfield"
-    >
+    <card v-if="birthDate && dateHandle" class="mdui-card mdui-hoverable mdui-textfield">
       <div class="mdui-card-header-title">
         <h4 class="mdui-text-color-theme-accent">
           <strong>剩下的时间</strong>
@@ -106,6 +100,7 @@
       <div class="mdui-card-content">
         <div class="code">{{ share() }}</div>
         <button
+          type="button"
           @click="copyContent(proxy!, share())"
           class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
         >
@@ -121,27 +116,20 @@
       <div class="mdui-card-content">
         <div><b>假设我们的寿命是80岁,分为400个方块。</b></div>
         <div><span class="block past"></span> 你已经走过的生命</div>
+        <div><span class="block sleep"></span> 如果你平均每天休息 8 小时，这是你余下生命里睡眠占用的时间</div>
         <div>
-          <span class="block sleep"></span> 如果你平均每天休息 8
-          小时，这是你余下生命里睡眠占用的时间
-        </div>
-        <div>
-          <span class="block work"></span> 如果你 65 岁退休，退休前平均每天工作
-          8 小时，这是你余下生命里工作占用的时间
+          <span class="block work"></span> 如果你 65 岁退休，退休前平均每天工作 8 小时，这是你余下生命里工作占用的时间
         </div>
         <div><span class="block retired"></span> 65 岁，你退休了</div>
         <div>
-          <span class="block baby"></span> 如果你 28
-          岁生孩子，孩子18岁出门上大学，这 18 年里你平均每天能花 5
+          <span class="block baby"></span> 如果你 28 岁生孩子，孩子18岁出门上大学，这 18 年里你平均每天能花 5
           个小时陪伴孩子，这里是你余下生命里所用去的时间
         </div>
         <div>
-          <span class="block parents"></span> 如果你每个月能看望父母一天，在他们
-          80 岁前，这是你的余生里还能陪伴他们的时光
+          <span class="block parents"></span> 如果你每个月能看望父母一天，在他们 80
+          岁前，这是你的余生里还能陪伴他们的时光
         </div>
-        <div>
-          <span class="block surplus"></span> 除了以上之外，你剩下的所有日子
-        </div>
+        <div><span class="block surplus"></span> 除了以上之外，你剩下的所有日子</div>
       </div>
     </card>
   </div>

@@ -9,9 +9,7 @@
   </div>
   <div
     v-else
-    :style="`--background-image: url(${
-      settings.background ? settings.background : '/background.png'
-    });`"
+    :style="`--background-image: url(${settings.background ? settings.background : '/background.png'});`"
     :class="`bg mdui-theme-primary-${settings.theme.primary} mdui-theme-accent-${settings.theme.accent} `"
   >
     <HeaderCom />

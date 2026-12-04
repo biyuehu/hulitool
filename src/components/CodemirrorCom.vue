@@ -5,7 +5,7 @@
     :style="options.style ?? { height: '400px' }"
     :autofocus="true"
     :indent-with-tab="true"
-    :tabSize="options.tabsize ?? 4"
+    :tabSize="options.tabsize ?? 2"
     :extensions="extensions"
   />
 </template>

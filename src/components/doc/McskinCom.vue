@@ -38,11 +38,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { inject, ref } from 'vue'
 import { tips } from '@/function'
 import { getMcskin, type McskinData } from '@/http'
 
+const setProgress = inject<(v: boolean) => void>('setProgress', () => {})
 const data = ref<McskinData | null>(null)
 const name = ref('')
-const load = () => getMcskin({ name: name.value }).then((res) => (data.value = res)).catch((err) => tips(`错误：${err}`, 'red'))
+const load = () => {
+  setProgress(true)
+  getMcskin({ name: name.value })
+    .then((res) => (data.value = res))
+    .catch((err) => tips(`错误：${err}`, 'red'))
+    .finally(() => setProgress(false))
+}
 </script>

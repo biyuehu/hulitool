@@ -64,15 +64,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { inject, ref } from 'vue'
 import { tips } from '@/function'
 import { getMcmotd, type MotdData } from '@/http'
 
+const setProgress = inject<(v: boolean) => void>('setProgress', () => {})
 const data = ref<MotdData | null>(null)
-const load = () =>
+const load = () => {
+  setProgress(true)
   getMcmotd({ host: ip.value, port: port.value ? port.value : type.value === 'be' ? 19132 : 25565, type: type.value })
     .then((res) => (data.value = res))
     .catch((err) => tips(`错误：${err}`, 'red'))
+    .finally(() => setProgress(false))
+}
 const type = ref('be'),
   ip = ref(''),
   port = ref()

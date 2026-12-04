@@ -24,14 +24,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { inject, ref } from 'vue'
 import { tips } from '@/function'
 import { getSeimg, type SeimgData } from '@/http'
 
+const setProgress = inject<(v: boolean) => void>('setProgress', () => {})
 const data = ref<SeimgData>([])
-const load = () =>
+const load = () => {
+  setProgress(true)
   getSeimg({})
     .then((res) => (data.value = res))
     .catch((err) => tips(`错误：${err}`, 'red'))
+    .finally(() => setProgress(false))
+}
 load()
 </script>

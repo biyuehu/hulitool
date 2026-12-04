@@ -1,29 +1,29 @@
 import axios from "axios";
 import { obj } from "../function";
 
-const API_IAL: string = "https://hotaru.icu/api/";
-const API_HULIAPI: string = "https://api.hotaru.icu/api/";
+const API_BASE: string = "https://i.arimuraromi.com/api/";
 
 export const getHitokoto = () => {
-  return axios.get(`${API_IAL}hitokoto/v2/`);
+  return axios.get(`${API_BASE}hitokoto`);
 };
 
 export const getSeimg = () => {
-  return axios.get(`${API_IAL}seimg/v2/`);
+  return axios.get(`${API_BASE}seimg`);
 };
 
 export const getMcmotd = (data: obj) => {
-  return axios.get(`${API_HULIAPI}${data.type === "be" ? "motdpe" : "motd"}`, {
-    params: data,
-  });
+  const endpoint = data.type === "be" ? "motdbe" : "motd";
+  const host = encodeURIComponent(String(data.host ?? ""));
+  const port = data.port ? `/${data.port}` : "";
+  return axios.get(`${API_BASE}utils/${endpoint}/${host}${port}`);
 };
 
 export const getMcskin = (data: obj) => {
-  return axios.get(`${API_HULIAPI}mcskin`, { params: data });
+  const name = encodeURIComponent(String(data.name ?? ""));
+  return axios.get(`${API_BASE}utils/mcskin/${name}`);
 };
 
 export const getStat = (id: string, type?: number) => {
-  const total: string = `${API_HULIAPI}stat?op=query&name=`,
-    day: string = `${API_HULIAPI}stat?op=queryday&name=`;
-  return axios.post(`${type ? day : total}${id}`);
+  const url = `${API_BASE}utils/view/${encodeURIComponent(id)}`;
+  return type ? axios.get(url) : axios.post(url);
 };

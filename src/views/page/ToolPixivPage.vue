@@ -173,14 +173,9 @@ const stat = ref<number>(NaN),
   progress = ref<boolean>(false),
   resultData = ref<seimgData[]>([]);
 axios
-  .get("https://api.hotaru.icu/api/stat", {
-    params: {
-      op: "query",
-      name: "seimg_ialapi",
-    },
-  })
+  .get("https://i.arimuraromi.com/api/utils/view/seimg_ialapi")
   .then((res) => {
-    stat.value = <number>(<resType>res.data).data;
+    stat.value = <number>(<obj>res.data).count;
   })
   .catch((err) => tips(`错误：${err}`, "red"));
 
@@ -188,7 +183,7 @@ const getImgsData = () => {
   progress.value = true;
   try {
     axios
-      .get("https://hotaru.icu/api/seimg/v2/", {
+      .get("https://i.arimuraromi.com/api/seimg", {
         params: {
           format: "json",
           r18: 2,

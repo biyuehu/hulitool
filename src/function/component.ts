@@ -484,7 +484,7 @@ export class ToolLifeCountCom {
 }
 
 export const ToolWebpageCom = (url: string, filename: string) => {
-  fetch(`https://hotaru.icu/api/agent/?url=${/* LockUrlCom.encode */ url}`)
+  fetch(`https://i.arimuraromi.com/api/utils/agent?url=${/* LockUrlCom.encode */ url}`)
     .then((res) => res.text())
     .then((text) => {
       let urlHandle = url.split("?")[0];

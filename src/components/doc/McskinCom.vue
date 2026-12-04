@@ -12,28 +12,20 @@
             </div>
         </div>
         <br>
-        <div v-if="(<resType>dataRes).code" class="mdui-card mdui-hoverable">
+        <div v-if="(<obj>dataRes).skin" class="mdui-card mdui-hoverable">
             <div class="mdui-card-header mdui-row">
                 <div class="mdui-card-header-title">
                     <h4>查询结果</h4>
                 </div>
             </div>
             <div class="mdui-card-content">
-                <div v-if="(<resType>dataRes).code === 500">
-                    <span>皮肤: <img :src="(<mcskinData>(<resType>dataRes).data).skin"><br></span>
-                    <span>披风: <span v-if="(<mcskinData>(<resType>dataRes).data).cape">
-                            <img :src="(<mcskinData>(<resType>dataRes).data).cape!">
+                <div>
+                    <span>皮肤: <img :src="(<obj>dataRes).skin"><br></span>
+                    <span>披风: <span v-if="(<obj>dataRes).cape">
+                            <img :src="(<obj>dataRes).cape">
                         </span>
                         <span v-else>无</span><br>
                     </span>
-                    <span>头颅: <span v-if="(<mcskinData>(<resType>dataRes).data).avatar">
-                            <img :src="(<mcskinData>(<resType>dataRes).data).avatar!">
-                        </span>
-                        <span v-else>无</span><br>
-                    </span>
-                </div>
-                <div v-else-if="(<resType>dataRes).code === 502">
-                    {{ tips('用户不存在！', 'red'), dataRes = {} }}
                 </div>
             </div>
             <br>

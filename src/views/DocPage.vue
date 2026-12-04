@@ -79,15 +79,15 @@ const getData = (dataReq?: obj | null, auto: boolean = true): boolean => {
     data: resType
   }
 
-  const Promise = (<obj>http)[(<docType>dataDoc).http!](dataReq)
+  const request = (<obj>http)[(<docType>dataDoc).http!](dataReq)
   /* 判断是多个请求还是单个 */
-  if (Array.isArray(Promise)) {
+  if (Array.isArray(request)) {
     const Res: resType[] = []
-    for (let init = 0; init < Promise.length; init++) {
-      Promise[init]
+    for (let init = 0; init < request.length; init++) {
+      request[init]
         .then((res: res2) => {
           Res[init] = res.data
-          if (init === Promise.length - 1) {
+          if (init === request.length - 1) {
             dataRes.value = Res
             progressView()
           }
@@ -95,10 +95,12 @@ const getData = (dataReq?: obj | null, auto: boolean = true): boolean => {
         .catch((err: string) => tips(`错误：${err}`, 'red'))
     }
   } else {
-    Promise.then((res: res2) => {
-      dataRes.value = res.data
-      progressView()
-    }).catch((err: string) => tips(`错误：${err}`, 'red'))
+    request
+      .then((res: res2) => {
+        dataRes.value = res.data
+        progressView()
+      })
+      .catch((err: string) => tips(`错误：${err}`, 'red'))
   }
   getStat()
 

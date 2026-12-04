@@ -22,7 +22,6 @@ import type {
   docType,
   LockHashType,
   LockLockType,
-  lrcType,
   obj,
 } from './interface'
 import { generateRandomString, tips } from './method'
@@ -96,20 +95,6 @@ export class ChatCom {
     for (const element of array) {
       yield element
     }
-  }
-}
-
-export class NeteaseCom {
-  public static parseLrc = (content: string): lrcType[] => {
-    let result
-    const regex = /\[(\d{2}):(\d{2})\.(\d{2,3})\](.*)/g
-    const lyricList: lrcType[] = []
-    while ((result = regex.exec(content)) !== null) {
-      const time = `${result[1]}:${result[2]}.${result[3]}`
-      const lyric = result[4]
-      lyricList.push({ time, lyric })
-    }
-    return lyricList
   }
 }
 
@@ -454,17 +439,15 @@ export const ToolWebpageCom = (url: string, filename: string) => {
       const pattern = /(href|src)="(\.\/|\.\.\/|\/\b|\w)(.*?)"/g
       const pattern2 = /^(\w+:\/\/)?([\w.-]+)(:\d+)?/
 
-      text = text.replace(pattern, (match: string, p1: string, p2: string, p3: string) => {
-        let result
-        match
+      text = text.replace(pattern, (_match: string, p1: string, p2: string, p3: string) => {
         if (p3.includes('//')) return `${p1}="${p2}${p3}"`
-        if (p2.substring(0, 2) === './') result = urlHandle + p2.substring(2)
-        else if (p2.substring(0, 3) === '../' || p2.substring(0, 1) !== '/') result = urlHandle + p2
-        else if (p2.substring(0, 1) === '/') result = pattern2.exec(urlHandle)![0] + p2
-        result += p3
-
-        result = `${p1}="${result}"`
-        return result
+        const base =
+          p2.substring(0, 2) === './'
+            ? urlHandle + p2.substring(2)
+            : p2.substring(0, 3) === '../' || p2.substring(0, 1) !== '/'
+              ? urlHandle + p2
+              : pattern2.exec(urlHandle)![0] + p2
+        return `${p1}="${base}${p3}"`
       })
 
       const blob = new Blob([text], { type: 'text/html;charset=utf-8' })
@@ -494,11 +477,9 @@ export const ToolUaCom = (userAgentStr: string = navigator.userAgent) => UAParse
 
 export class ToolColorCom {
   public static randomColor = (): string => {
-    var letters = '0123456789ABCDEF'
-    var color = '#'
-    for (var i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)]
-    }
+    const letters = '0123456789ABCDEF'
+    let color = '#'
+    for (let i = 0; i < 6; i++) color += letters[Math.floor(Math.random() * 16)]
     return color
   }
   public static hexToRgb = (hex: string) => {

@@ -6,6 +6,7 @@ body {
   background-color: var(--background-color);
 }
 
+/* biome-ignore lint/correctness/noUnknownTypeSelector: custom <card> tag used in LifecountCom and TomatoCom */
 card {
   display: block;
   margin-bottom: 20px;

@@ -50,22 +50,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import QrcodeVue from 'qrcode.vue';
-import { generateRandomString } from '@/function';
+import QrcodeVue from 'qrcode.vue'
+import { ref } from 'vue'
+import { generateRandomString } from '@/function'
 
-const content = ref<string>('解封、自由、人命'), size = ref<number>(200),
-margin = ref<number>(0), level = ref<'L' | 'M' | 'Q' | 'H'>('H'),
-background = ref<string>('#ffffff'), foreground = ref<string>('#000000'); 
+const content = ref<string>('解封、自由、人命'),
+  size = ref<number>(200),
+  margin = ref<number>(0),
+  level = ref<'L' | 'M' | 'Q' | 'H'>('H'),
+  background = ref<string>('#ffffff'),
+  foreground = ref<string>('#000000')
 
-const downLoadQRcode = ():void => {
-    const canvas = <HTMLCanvasElement>document.querySelector('canvas');
-    const url = canvas.toDataURL("image/png");
-    const aDom = document.createElement("a");
-    aDom.download = `qrcode_${generateRandomString(5)}`;
-    aDom.href = url;
-    document.body.appendChild(aDom);
-    aDom.click();
-    aDom.remove();
+const downLoadQRcode = (): void => {
+  const canvas = <HTMLCanvasElement>document.querySelector('canvas')
+  const url = canvas.toDataURL('image/png')
+  const aDom = document.createElement('a')
+  aDom.download = `qrcode_${generateRandomString(5)}`
+  aDom.href = url
+  document.body.appendChild(aDom)
+  aDom.click()
+  aDom.remove()
 }
 </script>

@@ -6,31 +6,30 @@
 </template>
 
 <script setup lang="ts">
-import { inject, ref } from 'vue';
-import { Codemirror } from "vue-codemirror";
-import { obj } from '@/function';
+import { inject, ref } from 'vue'
+import { Codemirror } from 'vue-codemirror'
+import type { obj } from '@/function'
 
-type langType = 'html' | 'css' | 'javascript' | 'json';
+type langType = 'html' | 'css' | 'javascript' | 'json'
 
 interface Options {
-    lang: langType
-    tips?: string,
-    style?: any,
-    tabsize?: number
+  lang: langType
+  tips?: string
+  style?: any
+  tabsize?: number
 }
 
-const code = ref<string | undefined>(inject('code'));
-const options = <Options>inject('options');
-const modules = import.meta.glob('../../node_modules/@codemirror/**/dist/index.js');
+const code = ref<string | undefined>(inject('code'))
+const options = <Options>inject('options')
+const modules = import.meta.glob('../../node_modules/@codemirror/**/dist/index.js')
 
-const extensions: any[] = [];
+const extensions: any[] = []
 for (const path in modules) {
-    modules[path]().then((mod: unknown) => {
-        if (path.match(`/@codemirror/lang-${options.lang}/dist/index.js`)) {
-            extensions[0] = [(<obj>mod)[options.lang]()]
-        }
-    })
+  modules[path]().then((mod: unknown) => {
+    if (path.match(`/@codemirror/lang-${options.lang}/dist/index.js`)) {
+      extensions[0] = [(<obj>mod)[options.lang]()]
+    }
+  })
 }
-
 </script>
 

@@ -8,14 +8,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, getCurrentInstance, ComponentInternalInstance } from 'vue';
-import { Codemirror } from "vue-codemirror";
-import { css } from '@codemirror/lang-css';
+import { css } from '@codemirror/lang-css'
 import { oneDark } from '@codemirror/theme-one-dark'
-import { tips, copyContent, CodeCssCom } from '@/function';
+import { type ComponentInternalInstance, getCurrentInstance, ref } from 'vue'
+import { Codemirror } from 'vue-codemirror'
+import { CodeCssCom, copyContent, tips } from '@/function'
 
-const code = ref<string>('');
-const extensions = [css(), oneDark];
-const { proxy } = <ComponentInternalInstance>getCurrentInstance();
+const code = ref<string>('')
+const extensions = [css(), oneDark]
+const { proxy } = <ComponentInternalInstance>getCurrentInstance()
 </script>
 

@@ -21,23 +21,24 @@
 </style>
 
 <script setup lang="ts">
-import { reactive, ref, watch } from 'vue';
-import { ToolColorCom, toolColorType } from '@/function';
-const msg_before = ref<string>(ToolColorCom.randomColor()),
-rgb = reactive(ToolColorCom.hexToRgb(msg_before.value) as toolColorType);
+import { reactive, ref, watch } from 'vue'
+import { ToolColorCom, type toolColorType } from '@/function'
 
-document.body.style.backgroundColor = msg_before.value;
+const msg_before = ref<string>(ToolColorCom.randomColor()),
+  rgb = reactive(ToolColorCom.hexToRgb(msg_before.value) as toolColorType)
+
+document.body.style.backgroundColor = msg_before.value
 watch(msg_before, () => {
-    document.body.style.backgroundColor = msg_before.value;
-    const rgb2 = ToolColorCom.hexToRgb(msg_before.value);
-    if (rgb2 !== null) {
-        rgb.r = rgb2.r;
-        rgb.g = rgb2.g;
-        rgb.b = rgb2.b;
-    }
-});
+  document.body.style.backgroundColor = msg_before.value
+  const rgb2 = ToolColorCom.hexToRgb(msg_before.value)
+  if (rgb2 !== null) {
+    rgb.r = rgb2.r
+    rgb.g = rgb2.g
+    rgb.b = rgb2.b
+  }
+})
 watch(rgb, () => {
-    document.body.style.backgroundColor = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
-    msg_before.value = ToolColorCom.rgbToHex(rgb.r, rgb.g, rgb.b);
+  document.body.style.backgroundColor = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`
+  msg_before.value = ToolColorCom.rgbToHex(rgb.r, rgb.g, rgb.b)
 })
 </script>

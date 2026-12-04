@@ -50,11 +50,11 @@
 </template>
 
 <script setup lang="ts">
-import data from "@/json/AboutData.json";
-import { copyContent } from "@/function";
-import { getCurrentInstance, ComponentInternalInstance } from "vue";
+import { type ComponentInternalInstance, getCurrentInstance } from 'vue'
+import { copyContent } from '@/function'
+import data from '@/json/AboutData.json'
 
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const { proxy } = getCurrentInstance() as ComponentInternalInstance
 </script>
 
 <style scoped>

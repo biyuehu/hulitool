@@ -56,15 +56,14 @@
 </template>
 
 <script setup lang="ts">
-import { inject } from 'vue';
-import ThemeData from '@/json/ThemeData.json';
-import { tips } from '@/function';
+import { inject } from 'vue'
+import { tips } from '@/function'
+import ThemeData from '@/json/ThemeData.json'
 
-const settings = inject('settings') as any;
-const mainStore = inject('mainStore') as any;
+const settings = inject('settings') as any
+const mainStore = inject('mainStore') as any
 const handle = (string: string) => {
-    return string.toLowerCase().replace(' ', '-')
-};
-const method = inject('settingsMethod') as any;
-
+  return string.toLowerCase().replace(' ', '-')
+}
+const method = inject('settingsMethod') as any
 </script>

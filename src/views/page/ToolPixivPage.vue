@@ -163,55 +163,51 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import mdui from "mdui";
-import axios from "axios";
-import { resType, seimgData, tips, ToolPixivPage, obj } from "@/function";
+import axios from 'axios'
+import mdui from 'mdui'
+import { ref } from 'vue'
+import { type obj, type resType, type seimgData, ToolPixivPage, tips } from '@/function'
 
 const stat = ref<number>(NaN),
-  keyword = ref<string>(""),
+  keyword = ref<string>(''),
   progress = ref<boolean>(false),
-  resultData = ref<seimgData[]>([]);
+  resultData = ref<seimgData[]>([])
 axios
-  .get("https://i.arimuraromi.com/api/utils/view/seimg_ialapi")
+  .get('https://i.arimuraromi.com/api/utils/view/seimg_ialapi')
   .then((res) => {
-    stat.value = <number>(<obj>res.data).count;
+    stat.value = <number>(<obj>res.data).count
   })
-  .catch((err) => tips(`错误：${err}`, "red"));
+  .catch((err) => tips(`错误：${err}`, 'red'))
 
 const getImgsData = () => {
-  progress.value = true;
+  progress.value = true
   try {
     axios
-      .get("https://i.arimuraromi.com/api/seimg", {
+      .get('https://i.arimuraromi.com/api/seimg', {
         params: {
-          format: "json",
+          format: 'json',
           r18: 2,
           tag: keyword.value,
         },
       })
       .then((res) => {
-        const data: resType = res.data;
+        const data: resType = res.data
         if (data.code === 500 && (<seimgData[]>data.data)[0].pid !== null) {
-          resultData.value.push((<seimgData[]>data.data)[0]);
-        } else if (
-          data.code === 500 &&
-          (<seimgData[]>data.data)[0].pid === null
-        ) {
-          showError(false);
+          resultData.value.push((<seimgData[]>data.data)[0])
+        } else if (data.code === 500 && (<seimgData[]>data.data)[0].pid === null) {
+          showError(false)
         } else {
-          ToolPixivPage.showMessage(`Error: ${data.message}`);
+          ToolPixivPage.showMessage(`Error: ${data.message}`)
         }
-        progress.value = false;
+        progress.value = false
       })
-      .catch((err) => tips(`错误：${err}`, "red"));
+      .catch((err) => tips(`错误：${err}`, 'red'))
   } catch (err) {
-    ToolPixivPage.showMessage(`Error: ${err}`);
+    ToolPixivPage.showMessage(`Error: ${err}`)
   }
-};
+}
 
-const showError = (state: boolean) =>
-  ToolPixivPage.showError(<Element>document.querySelector("#pixiv-div"), state);
+const showError = (state: boolean) => ToolPixivPage.showError(<Element>document.querySelector('#pixiv-div'), state)
 </script>
 
 <style scoped>

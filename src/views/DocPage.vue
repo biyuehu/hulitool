@@ -29,100 +29,115 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, provide, defineAsyncComponent, watch, getCurrentInstance, ComponentInternalInstance, ComponentPublicInstance } from 'vue';
-import { useRoute } from 'vue-router';
-import * as http from '@/http';
-import DocData from "@/json/DocData.json";
-import { docType, resType, obj, statType, DocPage, App, tips } from '@/function';
+import {
+  type ComponentInternalInstance,
+  type ComponentPublicInstance,
+  defineAsyncComponent,
+  getCurrentInstance,
+  provide,
+  reactive,
+  ref,
+  watch,
+} from 'vue'
+import { useRoute } from 'vue-router'
+import { App, DocPage, type docType, type obj, type resType, type statType, tips } from '@/function'
+import * as http from '@/http'
+import DocData from '@/json/DocData.json'
 
-const { proxy } = <ComponentInternalInstance>getCurrentInstance();
+const { proxy } = <ComponentInternalInstance>getCurrentInstance()
 const progress = ref<boolean>(false),
-    dataStat = reactive<statType>({ total: 0, day: 0 }),
-    Component = ref<obj>({}),
-    dataRes = ref<resType | resType[] | object | []>({});
-let dataDoc = reactive<docType | object>({});
+  dataStat = reactive<statType>({ total: 0, day: 0 }),
+  Component = ref<obj>({}),
+  dataRes = ref<resType | resType[] | object | []>({})
+let dataDoc = reactive<docType | object>({})
 /* 根据路由获取对应的Doc数据 */
-const router = useRoute();
+const router = useRoute()
 const getDoc = () => App.getDoc(<docType[]>DocData, <string>router.params.docType)
 
 /* 加载条 */
-const progressView = (): boolean => progress.value = !progress.value;
+const progressView = (): boolean => (progress.value = !progress.value)
 
 /* 根据文档数据设置对应的Stat */
 const getStat = (): void => {
-    http.getStat((<docType>dataDoc).origin!.stat).then((res) => {
-        dataStat.total = res.data.data;
-    });
-    http.getStat((<docType>dataDoc).origin!.stat, 1).then((res) => {
-        dataStat.day = res.data.data;
-    }).catch(err => tips(`错误：${err}`, 'red'));
+  http.getStat((<docType>dataDoc).origin!.stat).then((res) => {
+    dataStat.total = res.data.data
+  })
+  http
+    .getStat((<docType>dataDoc).origin!.stat, 1)
+    .then((res) => {
+      dataStat.day = res.data.data
+    })
+    .catch((err) => tips(`错误：${err}`, 'red'))
 }
 
 /* 请求具体的API获取数据 */
-const getData = (dataReq?: obj | null, auto: Boolean = true): boolean => {
-    if (!(<docType>dataDoc).http || !((<obj>http)[((<docType>dataDoc).http!)]) || !auto) return false;
+const getData = (dataReq?: obj | null, auto: boolean = true): boolean => {
+  if (!(<docType>dataDoc).http || !(<obj>http)[(<docType>dataDoc).http!] || !auto) return false
 
-    progressView();
-    interface res2 {
-        data: resType
+  progressView()
+  interface res2 {
+    data: resType
+  }
+
+  const Promise = (<obj>http)[(<docType>dataDoc).http!](dataReq)
+  /* 判断是多个请求还是单个 */
+  if (Array.isArray(Promise)) {
+    const Res: resType[] = []
+    for (let init = 0; init < Promise.length; init++) {
+      Promise[init]
+        .then((res: res2) => {
+          Res[init] = res.data
+          if (init === Promise.length - 1) {
+            dataRes.value = Res
+            progressView()
+          }
+        })
+        .catch((err: string) => tips(`错误：${err}`, 'red'))
     }
+  } else {
+    Promise.then((res: res2) => {
+      dataRes.value = res.data
+      progressView()
+    }).catch((err: string) => tips(`错误：${err}`, 'red'))
+  }
+  getStat()
 
-    const Promise = (<obj>http)[(<docType>dataDoc).http!](dataReq);
-    /* 判断是多个请求还是单个 */
-    if (Array.isArray(Promise)) {
-        const Res: resType[] = [];
-        for (let init = 0; init < Promise.length; init++) {
-            Promise[init].then((res: res2) => {
-                Res[init] = res.data;
-                if (init === Promise.length - 1) {
-                    dataRes.value = Res;
-                    progressView()
-                };
-            }).catch((err: string) => tips(`错误：${err}`, 'red'));
-        }
-    } else {
-        Promise.then((res: res2) => {
-            dataRes.value = res.data;
-            progressView();
-        }).catch((err: string) => tips(`错误：${err}`, 'red'))
-    };
-    getStat();
-
-    return true;
-};
-
+  return true
+}
 
 const main = (): void => {
-    dataRes.value = Component.value = dataDoc = {};
+  dataRes.value = Component.value = dataDoc = {}
 
-    /* 向子组件传值 */
-    provide('dataRes', dataRes);
-    provide('getData', getData);
+  /* 向子组件传值 */
+  provide('dataRes', dataRes)
+  provide('getData', getData)
 
-    let doc = getDoc();
-    if (!doc) {
-        (<ComponentPublicInstance>proxy).$router.push('/404')
-        return;
-    }
-    dataDoc = doc;
+  let doc = getDoc()
+  if (!doc) {
+    ;(<ComponentPublicInstance>proxy).$router.push('/404')
+    return
+  }
+  dataDoc = doc
 
-    DocPage.loadCom((<docType>dataDoc).component!).then(() => {
-        Component.value = defineAsyncComponent(() => DocPage.loadCom((<docType>dataDoc).component!));
-    }).catch((err) => {
-        console.log(err);
-        tips(`错误：${err}`, 'red');
-        (<ComponentPublicInstance>proxy).$router.push('/404');
-    });
+  DocPage.loadCom((<docType>dataDoc).component!)
+    .then(() => {
+      Component.value = defineAsyncComponent(() => DocPage.loadCom((<docType>dataDoc).component!))
+    })
+    .catch((err) => {
+      console.log(err)
+      tips(`错误：${err}`, 'red')
+      ;(<ComponentPublicInstance>proxy).$router.push('/404')
+    })
 
-    (<docType>dataDoc).origin && getStat();
-    getData(null, !!(<docType>dataDoc).auto);
+  ;(<docType>dataDoc).origin && getStat()
+  getData(null, !!(<docType>dataDoc).auto)
 }
 
 /* 第一次载入 */
-main();
+main()
 watch(
-    () => router,
-    async () => main(),
-    { deep: true }
-);
+  () => router,
+  async () => main(),
+  { deep: true },
+)
 </script>

@@ -1,3 +1,3 @@
-export * from './interface';
-export * from './method';
-export * from './component';
+export * from './component'
+export * from './interface'
+export * from './method'

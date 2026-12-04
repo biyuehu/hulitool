@@ -18,7 +18,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { LockHtmlCom } from '@/function';
-const msg_before = ref('<body><a href="https://链接地址.com">点我跳转</a></body>'), msg_after = ref('');
+import { ref } from 'vue'
+import { LockHtmlCom } from '@/function'
+
+const msg_before = ref('<body><a href="https://链接地址.com">点我跳转</a></body>'),
+  msg_after = ref('')
 </script>

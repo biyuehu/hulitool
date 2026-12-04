@@ -66,9 +66,10 @@
 </template>
 
 <script setup lang="ts">
-import NavData from '@/json/NavData.json';
-import DocData from '@/json/DocData.json';
-import { navType, navContentType, docType, obj } from '@/function';
-import { reactive } from 'vue';
-let docTemp = reactive<obj>({});
+import { reactive } from 'vue'
+import { docType, navContentType, navType, type obj } from '@/function'
+import DocData from '@/json/DocData.json'
+import NavData from '@/json/NavData.json'
+
+let docTemp = reactive<obj>({})
 </script>

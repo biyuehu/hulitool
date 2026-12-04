@@ -122,35 +122,34 @@
 </style>
 
 <script setup lang="ts">
-import { reactive, ref } from "vue";
-import { useMainStore } from "@/store";
-import { storeToRefs } from "pinia";
+import { storeToRefs } from 'pinia'
+import { reactive, ref } from 'vue'
+import { useMainStore } from '@/store'
 
-const { emuyu } = storeToRefs(useMainStore());
-const autoTime = ref<number | null>(0);
+const { emuyu } = storeToRefs(useMainStore())
+const autoTime = ref<number | null>(0)
 
 const isAnimation = reactive({
   muyu: false,
   text: false,
-});
-const audio = new Audio("/emuyu.mp3");
+})
+const audio = new Audio('/emuyu.mp3')
 
 const click = () => {
-  isAnimation.muyu = true;
-  isAnimation.text = true;
-  audio.play();
-  emuyu.value++;
-  setTimeout(() => (isAnimation.muyu = false), 500);
-  setTimeout(() => (isAnimation.text = false), 1500);
-};
+  isAnimation.muyu = true
+  isAnimation.text = true
+  audio.play()
+  emuyu.value++
+  setTimeout(() => (isAnimation.muyu = false), 500)
+  setTimeout(() => (isAnimation.text = false), 1500)
+}
 
 /* 点击器 */
-let timerId: number;
+let timerId: number
 const setAutoTime = () => {
-  clearInterval(timerId);
-  if (autoTime.value == 0) autoTime.value = null;
-  if (autoTime.value)
-    timerId = Number(setInterval(() => click(), autoTime.value * 1000));
-};
-setAutoTime();
+  clearInterval(timerId)
+  if (autoTime.value == 0) autoTime.value = null
+  if (autoTime.value) timerId = Number(setInterval(() => click(), autoTime.value * 1000))
+}
+setAutoTime()
 </script>

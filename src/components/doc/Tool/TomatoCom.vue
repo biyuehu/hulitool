@@ -110,7 +110,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { computed, ref } from 'vue'
 
 enum STATE {
   STOP,
@@ -118,53 +118,53 @@ enum STATE {
   REST,
 }
 
-const tomatoDuration = ref(25);
-const restDuration = ref(5);
-const autoTomato = ref(true);
-const tomatoes = ref(0);
-const state = ref<STATE>(0);
-const timer = ref();
-const timeRemaining = ref(0);
+const tomatoDuration = ref(25)
+const restDuration = ref(5)
+const autoTomato = ref(true)
+const tomatoes = ref(0)
+const state = ref<STATE>(0)
+const timer = ref()
+const timeRemaining = ref(0)
 const displayTime = computed(() => {
-  const minutes = Math.floor(timeRemaining.value / 60);
-  const seconds = timeRemaining.value % 60;
-  return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
-});
+  const minutes = Math.floor(timeRemaining.value / 60)
+  const seconds = timeRemaining.value % 60
+  return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`
+})
 
 const startTomato = () => {
-  state.value = STATE.WORK;
-  timeRemaining.value = tomatoDuration.value * 60;
-  updateTimer();
-};
+  state.value = STATE.WORK
+  timeRemaining.value = tomatoDuration.value * 60
+  updateTimer()
+}
 
 const stopTomato = (complete: boolean = false) => {
-  clearInterval(timer.value);
-  complete && state.value === STATE.WORK && tomatoes.value++;
+  clearInterval(timer.value)
+  complete && state.value === STATE.WORK && tomatoes.value++
   if (autoTomato.value && complete) {
     if (state.value === STATE.REST) {
-      startTomato();
-      return;
+      startTomato()
+      return
     }
-    if (state.value === STATE.WORK) startRest();
-    return;
+    if (state.value === STATE.WORK) startRest()
+    return
   }
-  state.value = STATE.STOP;
-};
+  state.value = STATE.STOP
+}
 
 const updateTimer = () => {
   timer.value = setInterval(() => {
-    timeRemaining.value--;
+    timeRemaining.value--
     if (timeRemaining.value <= 0) {
-      stopTomato(true);
+      stopTomato(true)
     }
-  }, 1000);
-};
+  }, 1000)
+}
 
 const startRest = () => {
-  state.value = STATE.REST;
-  timeRemaining.value = restDuration.value * 60;
-  updateTimer();
-};
+  state.value = STATE.REST
+  timeRemaining.value = restDuration.value * 60
+  updateTimer()
+}
 </script>
 
 <style scoped>

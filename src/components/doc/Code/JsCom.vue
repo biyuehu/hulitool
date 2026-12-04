@@ -21,14 +21,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, getCurrentInstance, ComponentInternalInstance } from 'vue';
-import { Codemirror } from "vue-codemirror";
-import { javascript } from '@codemirror/lang-javascript';
+import { javascript } from '@codemirror/lang-javascript'
 import { oneDark } from '@codemirror/theme-one-dark'
-import { tips, copyContent, CodeJsCom } from '@/function';
+import { type ComponentInternalInstance, getCurrentInstance, ref } from 'vue'
+import { Codemirror } from 'vue-codemirror'
+import { CodeJsCom, copyContent, tips } from '@/function'
 
-const code = ref<string>(''), result = ref<string>('');
-const extensions = [javascript(), oneDark];
-const { proxy } = <ComponentInternalInstance>getCurrentInstance();
+const code = ref<string>(''),
+  result = ref<string>('')
+const extensions = [javascript(), oneDark]
+const { proxy } = <ComponentInternalInstance>getCurrentInstance()
 </script>
 

@@ -148,72 +148,70 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, getCurrentInstance, ComponentInternalInstance } from "vue";
-import { ToolLifeCountCom, copyContent, obj } from "@/function";
-import { Base64 } from "js-base64";
+import { Base64 } from 'js-base64'
+import { type ComponentInternalInstance, getCurrentInstance, ref, watch } from 'vue'
+import { copyContent, type obj, ToolLifeCountCom } from '@/function'
 
-let timerId: unknown[] = [];
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-const birthDate = ref<Date>();
-const dateHandle = ref<obj | null>(null);
-const results = ref<obj>();
+let timerId: unknown[] = []
+const { proxy } = getCurrentInstance() as ComponentInternalInstance
+const birthDate = ref<Date>()
+const dateHandle = ref<obj | null>(null)
+const results = ref<obj>()
 
 const dateHandler = () => {
-  dateHandle.value = ToolLifeCountCom.countDate(birthDate.value!);
-  results.value = blockHandler();
-};
+  dateHandle.value = ToolLifeCountCom.countDate(birthDate.value!)
+  results.value = blockHandler()
+}
 
 const blockHandler = () => {
-  if (!birthDate.value) return;
-  return ToolLifeCountCom.countBlock(birthDate.value);
-};
+  if (!birthDate.value) return
+  return ToolLifeCountCom.countBlock(birthDate.value)
+}
 
 const share = () => {
-  return `${window.location.href.split("?")[0]}?s=${Base64.encode(
-    birthDate.value!.getTime().toString()
-  )}`;
-};
+  return `${window.location.href.split('?')[0]}?s=${Base64.encode(birthDate.value!.getTime().toString())}`
+}
 
 const setTimer = () => {
-  clearAllTimer();
-  if (!dateHandle.value) return;
+  clearAllTimer()
+  if (!dateHandle.value) return
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.past.minute += 1;
-    }, 60 * 1000)
-  );
+      dateHandle.value!.past.minute += 1
+    }, 60 * 1000),
+  )
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.past.second += 1;
-    }, 1000)
-  );
+      dateHandle.value!.past.second += 1
+    }, 1000),
+  )
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.have.minute -= 1;
-    }, 60 * 1000)
-  );
+      dateHandle.value!.have.minute -= 1
+    }, 60 * 1000),
+  )
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.have.second -= 1;
-    }, 1000)
-  );
-};
+      dateHandle.value!.have.second -= 1
+    }, 1000),
+  )
+}
 
 const clearAllTimer = () => {
-  timerId.forEach((id) => clearInterval(Number(id)));
-  timerId = [];
-};
+  timerId.forEach((id) => clearInterval(Number(id)))
+  timerId = []
+}
 
-if (typeof proxy!.$route.query.s === "string") {
+if (typeof proxy!.$route.query.s === 'string') {
   try {
-    const date = new Date(parseInt(Base64.decode(proxy!.$route.query.s)));
-    birthDate.value = date;
-    dateHandler();
+    const date = new Date(parseInt(Base64.decode(proxy!.$route.query.s)))
+    birthDate.value = date
+    dateHandler()
   } catch {}
 }
 
-watch(birthDate, () => dateHandler());
-watch(dateHandle, () => setTimer());
+watch(birthDate, () => dateHandler())
+watch(dateHandle, () => setTimer())
 </script>
 
 <style scoped>

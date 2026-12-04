@@ -16,25 +16,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { tips, generateRandomString, obj, ImgBase64Com } from '@/function';
+import { ref } from 'vue'
+import { generateRandomString, ImgBase64Com, type obj, tips } from '@/function'
 
-const imageData = ref();
+const imageData = ref()
 
 const onFileChange = (event: Event) => {
-    const file = (event.target as obj).files[0] as Blob;
+  const file = (event.target as obj).files[0] as Blob
 
-    ImgBase64Com.imgToBase64(file).then(base64 => {
-        imageData.value = base64;
-    });
+  ImgBase64Com.imgToBase64(file).then((base64) => {
+    imageData.value = base64
+  })
 }
 
 const download = () => {
-    if (!imageData.value) {
-        tips('请先写入URI/Base64数据！', 'orange');
-        return;
-    }
-    ImgBase64Com.downloadImg(imageData.value, `base64_${generateRandomString(5)}.png`);
+  if (!imageData.value) {
+    tips('请先写入URI/Base64数据！', 'orange')
+    return
+  }
+  ImgBase64Com.downloadImg(imageData.value, `base64_${generateRandomString(5)}.png`)
 }
 </script>
 

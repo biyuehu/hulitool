@@ -27,7 +27,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { ToolUaCom } from '@/function';
-const uastr = ref<string>(navigator.userAgent), uaData = ref(ToolUaCom(uastr.value));
+import { ref } from 'vue'
+import { ToolUaCom } from '@/function'
+
+const uastr = ref<string>(navigator.userAgent),
+  uaData = ref(ToolUaCom(uastr.value))
 </script>

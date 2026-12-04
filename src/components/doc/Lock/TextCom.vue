@@ -18,13 +18,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { LockTextCom } from '@/function';
+import { ref } from 'vue'
+import { LockTextCom } from '@/function'
+
 const msg_before = ref(`[
     {
         "path": "/doc/bilicomponent",
-        "icon": "<svg class=\"icon\" style=\"width: 1em;\" fill=\"#EB5480\" p-id=\"1511\"></svg>",
+        "icon": "<svg class="icon" style="width: 1em;" fill="#EB5480" p-id="1511"></svg>",
         "name": "B站查成分"
     }
-]`), msg_after = ref('');
+]`),
+  msg_after = ref('')
 </script>

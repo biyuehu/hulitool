@@ -29,54 +29,51 @@
 </style>
 
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
 import {
-  provide,
+  type ComponentInternalInstance,
+  type ComponentPublicInstance,
   getCurrentInstance,
   onMounted,
-  ComponentInternalInstance,
-  ComponentPublicInstance,
-  watch,
+  provide,
   ref,
-} from "vue";
-import HeaderCom from "@/components/HeaderCom.vue";
-import SettingsCom from "@/components/SettingsCom.vue";
-import { storeToRefs } from "pinia";
-import { useMainStore } from "@/store";
-import { App, docType } from "@/function";
+  watch,
+} from 'vue'
+import { useRoute } from 'vue-router'
+import HeaderCom from '@/components/HeaderCom.vue'
+import SettingsCom from '@/components/SettingsCom.vue'
+import { App, type docType } from '@/function'
 
-import DocData from "@/json/DocData.json";
-import { useRoute } from "vue-router";
+import DocData from '@/json/DocData.json'
+import { useMainStore } from '@/store'
 
-const router = useRoute();
-const denpendPage = ref<boolean>(false);
+const router = useRoute()
+const denpendPage = ref<boolean>(false)
 watch(
   router,
   () => {
-    const Doc = App.getDoc(<docType[]>DocData, <string>router.params.pageType);
-    if (typeof Doc === "object" && Doc.page) denpendPage.value = true;
+    const Doc = App.getDoc(<docType[]>DocData, <string>router.params.pageType)
+    if (typeof Doc === 'object' && Doc.page) denpendPage.value = true
   },
-  { deep: true }
-);
+  { deep: true },
+)
 
-const { proxy } = <ComponentInternalInstance>getCurrentInstance();
+const { proxy } = <ComponentInternalInstance>getCurrentInstance()
 
 /* 加载用户设置 */
-const mainStore = useMainStore();
-const { settings } = storeToRefs(mainStore);
+const mainStore = useMainStore()
+const { settings } = storeToRefs(mainStore)
 onMounted(() =>
-  App.setThemeLayout(
-    (<ComponentPublicInstance>proxy).$el.offsetParent.classList,
-    settings.value.theme.layout
-  )
-);
-provide("settings", settings);
-provide("mainStore", mainStore);
-provide("settingsMethod", {
+  App.setThemeLayout((<ComponentPublicInstance>proxy).$el.offsetParent.classList, settings.value.theme.layout),
+)
+provide('settings', settings)
+provide('mainStore', mainStore)
+provide('settingsMethod', {
   setThemeLayout: () =>
     App.setThemeLayout(
       (<ComponentPublicInstance>proxy).$el.offsetParent.classList,
       settings.value.theme
-        .layout /* === 'light' ? settings.value.theme.primary.toLowerCase().replace(' ', '') : settings.value.theme.layout */
+        .layout /* === 'light' ? settings.value.theme.primary.toLowerCase().replace(' ', '') : settings.value.theme.layout */,
     ),
-});
+})
 </script>

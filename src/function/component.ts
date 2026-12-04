@@ -8,7 +8,6 @@
 
 import CryptoJS from 'crypto-js'
 import dayjs from 'dayjs'
-import { saveAs } from 'file-saver'
 import { Base64 } from 'js-base64'
 import BeautifyJs from 'js-beautify'
 import mdui from 'mdui'
@@ -23,7 +22,7 @@ import type {
   LockLockType,
   obj,
 } from './interface'
-import { generateRandomString, tips } from './method'
+import { tips } from './method'
 
 export class App {
   public static setThemeLayout = (
@@ -85,15 +84,6 @@ export class DocPage {
 export class DependPage {
   public static loadCom = (component: string): Promise<obj> => {
     return import(`@/views/page/${component}.vue`)
-  }
-}
-
-export class ChatCom {
-  public static handler = function* (string: string): Generator {
-    const array = string.split('')
-    for (const element of array) {
-      yield element
-    }
   }
 }
 
@@ -426,35 +416,6 @@ export class ToolLifeCountCom {
       length: data,
     }
   }
-}
-
-export const ToolWebpageCom = (url: string, filename: string) => {
-  fetch(`https://i.arimuraromi.com/api/utils/agent?url=${/* LockUrlCom.encode */ url}`)
-    .then((res) => res.text())
-    .then((text) => {
-      let urlHandle = url.split('?')[0]
-      urlHandle += urlHandle[urlHandle.length - 1] === '/' ? '' : '/'
-
-      const pattern = /(href|src)="(\.\/|\.\.\/|\/\b|\w)(.*?)"/g
-      const pattern2 = /^(\w+:\/\/)?([\w.-]+)(:\d+)?/
-
-      text = text.replace(pattern, (_match: string, p1: string, p2: string, p3: string) => {
-        if (p3.includes('//')) return `${p1}="${p2}${p3}"`
-        const base =
-          p2.substring(0, 2) === './'
-            ? urlHandle + p2.substring(2)
-            : p2.substring(0, 3) === '../' || p2.substring(0, 1) !== '/'
-              ? urlHandle + p2
-              : pattern2.exec(urlHandle)![0] + p2
-        return `${p1}="${base}${p3}"`
-      })
-
-      const blob = new Blob([text], { type: 'text/html;charset=utf-8' })
-      saveAs(blob, `${filename}_${generateRandomString(5)}.html`)
-    })
-    .catch((error) => {
-      tips(`错误：${error}`, 'red')
-    })
 }
 
 export class ToolPixivPage {

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="mdui-m-b-2 mdui-m-t-5 mdui-container" v-if="dataDoc">
+    <div class="mdui-m-b-2 mdui-m-t-5 mdui-container">
       <span class="mdui-typo">
         <h3>
           {{ dataDoc.name }}
@@ -24,23 +24,15 @@
 </template>
 
 <script setup lang="ts">
-import {
-  type ComponentInternalInstance,
-  type ComponentPublicInstance,
-  getCurrentInstance,
-  reactive,
-  ref,
-  watch,
-} from 'vue'
+import { computed, reactive, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { type statType, tips } from '@/function'
 import { getStat as fetchStat } from '@/http'
 import type { DocRouteMeta } from '@/router/docRoutes'
 
-const { proxy } = <ComponentInternalInstance>getCurrentInstance()
-const dataStat = reactive<statType>({ total: 0, day: 0 })
-const dataDoc = ref<DocRouteMeta | null>(null)
 const route = useRoute()
+const dataDoc = computed(() => route.meta as unknown as DocRouteMeta)
+const dataStat = reactive<statType>({ total: 0, day: 0 })
 
 const loadStat = (stat: string): void => {
   fetchStat(stat, false).catch((err) => tips(`错误：${err}`, 'red'))
@@ -51,16 +43,11 @@ const loadStat = (stat: string): void => {
     .catch((err) => tips(`错误：${err}`, 'red'))
 }
 
-const syncRoute = (): void => {
-  const doc = route.meta as unknown as DocRouteMeta
-  if (!doc.name) {
-    ;(<ComponentPublicInstance>proxy).$router.push('/404')
-    return
-  }
-  dataDoc.value = doc
-  if (doc.origin?.stat) loadStat(doc.origin.stat)
-}
-
-syncRoute()
-watch(() => route.fullPath, syncRoute)
+watch(
+  () => (dataDoc.value.origin ? dataDoc.value.origin.stat : void 0),
+  (stat) => {
+    if (stat) loadStat(stat)
+  },
+  { immediate: true },
+)
 </script>

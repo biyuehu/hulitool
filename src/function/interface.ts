@@ -38,11 +38,6 @@ export interface docType {
   http?: string
   auto?: boolean
   page?: boolean
-  origin?: {
-    from: string
-    doc: string
-    stat: string
-  }
 }
 
 export interface navType extends navContentType {

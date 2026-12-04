@@ -59,7 +59,7 @@
                 <i v-if="item.meta.icon.length < 20" style="font-style: normal;">{{ item.meta.icon }}</i>
                 <span v-else v-html="item.meta.icon"></span>
               </i>
-              <span v-if="!item.meta.origin && item.meta.descr">
+              <span v-if="group.name !== '在线接口' && item.meta.descr">
                 <div class="mdui-list-item-title">{{ item.meta.name }}</div>
                 <div class="mdui-list-item-text">{{ item.meta.descr }}</div>
               </span>

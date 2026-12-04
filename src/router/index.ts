@@ -1,50 +1,27 @@
-import { createRouter, createWebHashHistory /* , createWebHistory */ } from 'vue-router'
-import About from '../views/AboutPage.vue'
-import Depend from '../views/DependPage.vue'
-import Doc from '../views/DocPage.vue'
-import Error404 from '../views/Error404Page.vue'
-import Home from '../views/HomePage.vue'
-import Info from '../views/InfoPage.vue'
+import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
+import DocData from '@/json/DocData.json'
 
-const routes = [
+const docModules = import.meta.glob('../components/doc/**/*.vue')
+
+const routes: RouteRecordRaw[] = [
+  { path: '/', component: () => import('@/views/HomePage.vue') },
+  { path: '/about', component: () => import('@/views/AboutPage.vue') },
+  { path: '/info', component: () => import('@/views/InfoPage.vue') },
   {
-    path: '/',
-    component: Home,
+    path: '/doc',
+    component: () => import('@/views/DocPage.vue'),
+    children: DocData.map((item) => ({
+      path: item.type,
+      component: docModules[`../components/doc/${item.component}.vue`],
+      meta: { keepAlive: false, docType: item.type },
+    })),
   },
-  {
-    path: '/about',
-    component: About,
-  },
-  {
-    path: '/info',
-    component: Info,
-  },
-  {
-    path: '/doc/:docType',
-    component: Doc,
-    meta: {
-      keepAlive: false,
-    },
-  },
-  {
-    path: '/page/:pageType',
-    component: Depend,
-    meta: {
-      keepAlive: false,
-    },
-  },
-  {
-    path: '/:pathMatch(.*)',
-    component: Error404,
-    meta: {
-      keepAlive: false,
-    },
-  },
+  { path: '/page/:pageType', component: () => import('@/views/DependPage.vue'), meta: { keepAlive: false } },
+  { path: '/:pathMatch(.*)', component: () => import('@/views/Error404Page.vue'), meta: { keepAlive: false } },
 ]
 
-// 创建路由
-const router = createRouter({
+export default createRouter({
   history: createWebHashHistory(),
   routes,
+  scrollBehavior: () => ({ top: 0 }),
 })
-export default router

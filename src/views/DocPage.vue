@@ -22,7 +22,7 @@
                     <span class="mdui-text-color-brown"> 今日调用次数:{{ dataStat.day }}</span>
                 </h5>
             </div>
-            <component :is="Component" v-if="Component"></component>
+            <router-view />
             <br>
         </div>
     </div>
@@ -32,7 +32,6 @@
 import {
   type ComponentInternalInstance,
   type ComponentPublicInstance,
-  defineAsyncComponent,
   getCurrentInstance,
   provide,
   reactive,
@@ -40,19 +39,17 @@ import {
   watch,
 } from 'vue'
 import { useRoute } from 'vue-router'
-import { App, DocPage, type docType, type obj, type resType, type statType, tips } from '@/function'
+import { type docType, type obj, type resType, type statType, tips } from '@/function'
 import * as http from '@/http'
 import DocData from '@/json/DocData.json'
 
 const { proxy } = <ComponentInternalInstance>getCurrentInstance()
 const progress = ref<boolean>(false),
   dataStat = reactive<statType>({ total: 0, day: 0 }),
-  Component = ref<obj>({}),
   dataRes = ref<resType | resType[] | object | []>({})
 let dataDoc = reactive<docType | object>({})
 /* 根据路由获取对应的Doc数据 */
 const router = useRoute()
-const getDoc = () => App.getDoc(<docType[]>DocData, <string>router.params.docType)
 
 /* 加载条 */
 const progressView = (): boolean => (progress.value = !progress.value)
@@ -68,14 +65,12 @@ const getStat = (): void => {
     .catch((err) => tips(`错误：${err}`, 'red'))
 }
 
-/* 请求具体的API获取数据 */
 const getData = (dataReq?: obj | null, auto: boolean = true): boolean => {
   if (!(<docType>dataDoc).http || !(<obj>http)[(<docType>dataDoc).http!] || !auto) return false
 
   progressView()
 
   const request = (<obj>http)[(<docType>dataDoc).http!](dataReq)
-  /* 判断是多个请求还是单个 */
   if (Array.isArray(request)) {
     const Res: resType[] = []
     for (let init = 0; init < request.length; init++) {
@@ -103,29 +98,18 @@ const getData = (dataReq?: obj | null, auto: boolean = true): boolean => {
 }
 
 const main = (): void => {
-  dataRes.value = Component.value = dataDoc = {}
+  dataRes.value = dataDoc = {}
 
   /* 向子组件传值 */
   provide('dataRes', dataRes)
   provide('getData', getData)
 
-  let doc = getDoc()
+  const doc = DocData.find((item) => item.type === router.meta.docType)
   if (!doc) {
     ;(<ComponentPublicInstance>proxy).$router.push('/404')
     return
   }
   dataDoc = doc
-
-  DocPage.loadCom((<docType>dataDoc).component!)
-    .then(() => {
-      Component.value = defineAsyncComponent(() => DocPage.loadCom((<docType>dataDoc).component!))
-    })
-    .catch((err) => {
-      console.log(err)
-      tips(`错误：${err}`, 'red')
-      ;(<ComponentPublicInstance>proxy).$router.push('/404')
-    })
-
   ;(<docType>dataDoc).origin && getStat()
   getData(null, !!(<docType>dataDoc).auto)
 }

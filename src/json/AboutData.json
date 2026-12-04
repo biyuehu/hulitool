@@ -13,7 +13,6 @@
     "vue",
     "vue-codemirror",
     "vue-router",
-    "axios",
     "codemirror",
     "js-base64",
     "js-beautify",

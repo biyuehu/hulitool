@@ -59,13 +59,11 @@ const progressView = (): boolean => (progress.value = !progress.value)
 
 /* 根据文档数据设置对应的Stat */
 const getStat = (): void => {
-  http.getStat((<docType>dataDoc).origin!.stat).then((res) => {
-    dataStat.total = res.data.data
-  })
+  http.getStat((<docType>dataDoc).origin!.stat, false).then(() => {})
   http
-    .getStat((<docType>dataDoc).origin!.stat, 1)
+    .getStat((<docType>dataDoc).origin!.stat, true)
     .then((res) => {
-      dataStat.day = res.data.data
+      if (res) dataStat.day = dataStat.total = res.count
     })
     .catch((err) => tips(`错误：${err}`, 'red'))
 }
@@ -75,9 +73,6 @@ const getData = (dataReq?: obj | null, auto: boolean = true): boolean => {
   if (!(<docType>dataDoc).http || !(<obj>http)[(<docType>dataDoc).http!] || !auto) return false
 
   progressView()
-  interface res2 {
-    data: resType
-  }
 
   const request = (<obj>http)[(<docType>dataDoc).http!](dataReq)
   /* 判断是多个请求还是单个 */
@@ -85,8 +80,8 @@ const getData = (dataReq?: obj | null, auto: boolean = true): boolean => {
     const Res: resType[] = []
     for (let init = 0; init < request.length; init++) {
       request[init]
-        .then((res: res2) => {
-          Res[init] = res.data
+        .then((res: unknown) => {
+          Res[init] = res as resType
           if (init === request.length - 1) {
             dataRes.value = Res
             progressView()
@@ -96,8 +91,8 @@ const getData = (dataReq?: obj | null, auto: boolean = true): boolean => {
     }
   } else {
     request
-      .then((res: res2) => {
-        dataRes.value = res.data
+      .then((res: unknown) => {
+        dataRes.value = res as resType
         progressView()
       })
       .catch((err: string) => tips(`错误：${err}`, 'red'))

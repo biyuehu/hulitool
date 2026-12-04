@@ -163,48 +163,33 @@
 </template>
 
 <script setup lang="ts">
-import axios from 'axios'
 import mdui from 'mdui'
 import { ref } from 'vue'
-import { type obj, type resType, type seimgData, ToolPixivPage, tips } from '@/function'
+import { ToolPixivPage, tips } from '@/function'
+import { getSeimg, getStat, type SeimgItem } from '@/http'
 
 const stat = ref<number>(NaN),
   keyword = ref<string>(''),
   progress = ref<boolean>(false),
-  resultData = ref<seimgData[]>([])
-axios
-  .get('https://i.arimuraromi.com/api/utils/view/seimg_ialapi')
+  resultData = ref<SeimgItem[]>([])
+getStat('seimg_ialapi', true)
   .then((res) => {
-    stat.value = <number>(<obj>res.data).count
+    if (res) stat.value = res.count
   })
   .catch((err) => tips(`错误：${err}`, 'red'))
 
 const getImgsData = () => {
   progress.value = true
-  try {
-    axios
-      .get('https://i.arimuraromi.com/api/seimg', {
-        params: {
-          format: 'json',
-          r18: 2,
-          tag: keyword.value,
-        },
-      })
-      .then((res) => {
-        const data: resType = res.data
-        if (data.code === 500 && (<seimgData[]>data.data)[0].pid !== null) {
-          resultData.value.push((<seimgData[]>data.data)[0])
-        } else if (data.code === 500 && (<seimgData[]>data.data)[0].pid === null) {
-          showError(false)
-        } else {
-          ToolPixivPage.showMessage(`Error: ${data.message}`)
-        }
-        progress.value = false
-      })
-      .catch((err) => tips(`错误：${err}`, 'red'))
-  } catch (err) {
-    ToolPixivPage.showMessage(`Error: ${err}`)
-  }
+  getSeimg({ r18: 2, tag: keyword.value })
+    .then((res) => {
+      if (res.length > 0 && res[0].pid !== null) resultData.value.push(res[0])
+      else showError(false)
+      progress.value = false
+    })
+    .catch((err) => {
+      ToolPixivPage.showMessage(`Error: ${err}`)
+      progress.value = false
+    })
 }
 
 const showError = (state: boolean) => ToolPixivPage.showError(<Element>document.querySelector('#pixiv-div'), state)

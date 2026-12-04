@@ -159,7 +159,8 @@ const dateHandle = ref<obj | null>(null)
 const results = ref<obj>()
 
 const dateHandler = () => {
-  dateHandle.value = ToolLifeCountCom.countDate(birthDate.value!)
+  if (!birthDate.value) return
+  dateHandle.value = ToolLifeCountCom.countDate(birthDate.value)
   results.value = blockHandler()
 }
 
@@ -169,7 +170,8 @@ const blockHandler = () => {
 }
 
 const share = () => {
-  return `${window.location.href.split('?')[0]}?s=${Base64.encode(birthDate.value!.getTime().toString())}`
+  if (!birthDate.value) return ''
+  return `${window.location.href.split('?')[0]}?s=${Base64.encode(birthDate.value.getTime().toString())}`
 }
 
 const setTimer = () => {

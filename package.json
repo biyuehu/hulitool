@@ -1,12 +1,15 @@
 {
   "name": "hulitool",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "vue-tsc && biome check --write ."
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.2.1",
@@ -17,23 +20,23 @@
     "@types/crypto-js": "^4.1.1",
     "@types/file-saver": "^2.0.5",
     "@types/js-beautify": "^1.13.3",
-    "@types/node": "^20.4.5",
+    "@types/node": "^26.6.11",
     "@types/ua-parser-js": "^0.7.36",
-    "axios": "^1.4.0",
+    "axios": "^1.22.0",
     "codemirror": "^6.0.1",
-    "crypto-js": "^4.1.1",
+    "crypto-js": "^4.2.0",
     "dayjs": "^1.11.9",
-    "element-plus": "^2.3.8",
+    "element-plus": "^2.14.9",
     "file-saver": "^2.0.5",
     "js-base64": "^3.7.5",
-    "js-beautify": "^1.14.8",
+    "js-beautify": "^2.0.3",
     "mdui": "^1.0.2",
     "pinia": "^2.1.4",
     "pinia-plugin-persistedstate": "^3.1.0",
     "png2icons": "^2.0.1",
     "qrcode.vue": "3.X",
     "ua-parser-js": "^1.0.35",
-    "vue": "^3.2.47",
+    "vue": "^3.5.47",
     "vue-clipboard2": "^0.3.3",
     "vue-codemirror": "^6.1.1",
     "vue-router": "^4.2.2",
@@ -42,7 +45,7 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.2.3",
     "@vitejs/plugin-vue-jsx": "^3.0.1",
-    "typescript": "^5.0.2",
+    "typescript": "^7.0.2",
     "vite": "^4.3.9",
     "vue-tsc": "^1.4.2"
   }

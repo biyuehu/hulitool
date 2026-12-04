@@ -166,7 +166,7 @@
 import { ref } from "vue";
 import mdui from "mdui";
 import axios from "axios";
-import { resType, seimgData, tips, ToolPixivPage } from "@/function";
+import { resType, seimgData, tips, ToolPixivPage, obj } from "@/function";
 
 const stat = ref<number>(NaN),
   keyword = ref<string>(""),

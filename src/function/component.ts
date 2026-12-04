@@ -488,7 +488,7 @@ export const ToolWebpageCom = (url: string, filename: string) => {
     .then((res) => res.text())
     .then((text) => {
       let urlHandle = url.split("?")[0];
-      urlHandle += urlHandle.at(-1) == "/" ? "" : "/";
+      urlHandle += urlHandle[urlHandle.length - 1] === "/" ? "" : "/";
 
       const pattern = /(href|src)="(\.\/|\.\.\/|\/\b|\w)(.*?)"/g;
       const pattern2 = /^(\w+:\/\/)?([\w.-]+)(:\d+)?/;

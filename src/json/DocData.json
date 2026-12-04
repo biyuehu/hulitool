@@ -1,320 +1,201 @@
 [
-    {
-        "id": 1,
-        "type": "seimg",
-        "name": "随机色图",
-        "component": "SeimgCom",
-        "http": "getSeimg",
-        "auto": true,
-        "origin": {
-            "from": "IALAPI",
-            "doc": "https://hotaru.icu/archives/221/",
-            "stat": "seimg_ialapi"
-        }
-    },
-    {
-        "id": 2,
-        "type": "hitokoto",
-        "name": "糊狸一言",
-        "component": "HitokotoCom",
-        "http": "getHitokoto",
-        "auto": true,
-        "origin": {
-            "from": "IALAPI",
-            "doc": "https://hotaru.icu/archives/129/",
-            "stat": "hitokoto_ialapi"
-        }
-    },
-    {
-        "id": 3,
-        "type": "netease",
-        "name": "网易云音乐下载",
-        "component": "NeteaseCom",
-        "http": "getNetease",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/netease",
-            "stat": "netease_inside"
-        }
-    },
-    {
-        "id": 4,
-        "type": "tieba",
-        "name": "查看贴吧动态",
-        "descr": "查看贴吧用户的回复内容与发帖内容",
-        "component": "TiebaCom",
-        "http": "getTieba",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/tieba",
-            "stat": "tieba_inside"
-        }
-    },
-    {
-        "id": 4,
-        "type": "mcmotd",
-        "name": "MCMOTD",
-        "descr": "MCBE&JE服务器状态查询",
-        "component": "McmotdCom",
-        "http": "getMcmotd",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/motdpe",
-            "stat": "motdpe_inside"
-        }
-    },
-    {
-        "id": 4,
-        "type": "mcskin",
-        "name": "MC皮肤查询",
-        "descr": "获取MinecraftJava正版用户的皮肤与披风",
-        "component": "McskinCom",
-        "http": "getMcskin",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/mcskin",
-            "stat": "mcskin_inside"
-        }
-    },
-    {
-        "id": 5,
-        "type": "bilicomponent",
-        "name": "B站查成分小助手",
-        "descr": "原本是三相+V的油猴脚本,但这次是API接口版",
-        "component": "BilicomponentCom",
-        "http": "getBilicomponent",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/component",
-            "stat": "component_inside"
-        }
-    },
-    {
-        "id": 6,
-        "type": "bili",
-        "name": "B站视频解析",
-        "descr": "基于官方API",
-        "component": "BiliCom",
-        "http": "getBili",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/biligetv",
-            "stat": "bilidlv_inside"
-        }
-    },
-    {
-        "id": 7,
-        "type": "ipcard",
-        "name": "IP签名档",
-        "descr": "糊狸重制版,11个不同角色风格",
-        "component": "IpcardCom",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/ipcard",
-            "stat": "ipcard_inside"
-        }
-    },
-    {
-        "id": 8,
-        "type": "sed",
-        "name": "社工查询集合",
-        "descr": "支持邮箱,QQ号,LOL,手机号,身份证",
-        "component": "SedCom",
-        "http": "getSed",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/sed",
-            "stat": "sed_inside"
-        }
-    },
-    {
-        "id": 9,
-        "type": "qqget",
-        "name": "QQ昵称图片获取",
-        "component": "QqgetCom",
-        "http": "getQq",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/qqget",
-            "stat": "qqget_inside"
-        }
-    },
-    {
-        "id": 10,
-        "type": "translate",
-        "name": "中英互译",
-        "component": "TranslateCom",
-        "http": "getTranslate",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/fanyi",
-            "stat": "fanyi_inside"
-        }
-    },
-    {
-        "id": 11,
-        "type": "chat",
-        "name": "ChatGPT",
-        "descr": "请先在右上角的设置里填写你的key",
-        "component": "ChatCom",
-        "http": "getChat",
-        "origin": {
-            "from": "HULIAPI",
-            "doc": "https://api.hotaru.icu/iluh/chat",
-            "stat": "chat_inside"
-        }
-    },
-    {
-        "id": 12,
-        "type": "code_html",
-        "name": "HTML&XML",
-        "descr": "格式化 / 压缩",
-        "component": "Code/HtmlCom"
-    },
-    {
-        "id": 13,
-        "type": "code_css",
-        "name": "CSS",
-        "descr": "格式化 / 压缩",
-        "component": "Code/CssCom"
-    },
-    {
-        "id": 14,
-        "type": "code_js",
-        "name": "JS",
-        "descr": "运行 / 格式化 / 压缩 / 混淆",
-        "component": "Code/JsCom"
-    },
-    {
-        "id": 15,
-        "type": "code_json",
-        "name": "JSON",
-        "descr": "检验 / 格式化 / 压缩 / 编码",
-        "component": "Code/JsonCom"
-    },
-    {
-        "id": 16,
-        "type": "lock_unicode",
-        "name": "Unicode",
-        "descr": "万国码转换",
-        "component": "Lock/UnicodeCom"
-    },
-    {
-        "id": 17,
-        "type": "lock_base64",
-        "name": "Base64",
-        "descr": "Base64()",
-        "component": "Lock/Base64Com"
-    },
-    {
-        "id": 18,
-        "type": "lock_html",
-        "name": "HTML实体",
-        "descr": "HTML实体转义",
-        "component": "Lock/HtmlCom"
-    },
-    {
-        "id": 19,
-        "type": "lock_url",
-        "name": "URL",
-        "descr": "地址链接编码",
-        "component": "Lock/UrlCom"
-    },
-    {
-        "id": 20,
-        "type": "lock_text",
-        "name": "文本转义",
-        "descr": "经典的反斜杠",
-        "component": "Lock/TextCom"
-    },
-    {
-        "id": 21,
-        "type": "lock_hash",
-        "name": "哈希",
-        "descr": "MD5 / SHA256...",
-        "component": "Lock/HashCom"
-    },
-    {
-        "id": 22,
-        "type": "lock_lock",
-        "name": "加密",
-        "descr": "AES / DES...",
-        "component": "Lock/LockCom"
-    },
-    {
-        "id": 23,
-        "type": "img_png2ico",
-        "name": "ICO",
-        "descr": "PNG转ICO",
-        "component": "Img/Png2icoCom"
-    },
-    {
-        "id": 24,
-        "type": "img_base64",
-        "name": "Base64&Img",
-        "descr": "图片转Base64",
-        "component": "Img/Base64Com"
-    },
-    {
-        "id": 25,
-        "type": "img_qrcode",
-        "name": "QR Code",
-        "descr": "二维码生成",
-        "component": "Img/QrcodeCom"
-    },
-    {
-        "id": 26,
-        "type": "tool_lifecount",
-        "name": "人生小格",
-        "component": "Tool/LifecountCom"
-    },
-    {
-        "id": 27,
-        "type": "tool_emuyu",
-        "name": "电子木鱼",
-        "component": "Tool/EmuyuCom"
-    },
-    {
-        "id": 28,
-        "type": "tool_tomato",
-        "name": "番茄时钟",
-        "component": "Tool/TomatoCom"
-    },
-    {
-        "id": 29,
-        "type": "tool_webpage",
-        "name": "网页制作器",
-        "component": "Tool/WebpageCom"
-    },
-    {
-        "id": 30,
-        "type": "tool_pixiv",
-        "name": "Pixiv搜图",
-        "component": "ToolPixivPage",
-        "page": true
-    },
-    {
-        "id": 31,
-        "type": "tool_ua",
-        "name": "UA标识解析",
-        "component": "Tool/UaCom"
-    },
-    {
-        "id": 32,
-        "type": "tool_color",
-        "name": "随机颜色",
-        "component": "Tool/ColorCom"
-    },
-    {
-        "id": 33,
-        "type": "tool_time",
-        "name": "时间转换",
-        "component": "Tool/TimeCom"
-    },
-    {
-        "id": 34,
-        "type": "tool_random",
-        "name": "随机数生成",
-        "component": "Tool/RandomCom"
+  {
+    "id": 1,
+    "type": "seimg",
+    "name": "随机色图",
+    "component": "SeimgCom",
+    "http": "getSeimg",
+    "auto": true,
+    "origin": {
+      "from": "IALAPI",
+      "doc": "https://hotaru.icu/archives/221/",
+      "stat": "seimg_ialapi"
     }
+  },
+  {
+    "id": 2,
+    "type": "hitokoto",
+    "name": "糊狸一言",
+    "component": "HitokotoCom",
+    "http": "getHitokoto",
+    "auto": true,
+    "origin": {
+      "from": "IALAPI",
+      "doc": "https://hotaru.icu/archives/129/",
+      "stat": "hitokoto_ialapi"
+    }
+  },
+  {
+    "id": 4,
+    "type": "mcmotd",
+    "name": "MCMOTD",
+    "descr": "MCBE&JE服务器状态查询",
+    "component": "McmotdCom",
+    "http": "getMcmotd",
+    "origin": {
+      "from": "HULIAPI",
+      "doc": "https://api.hotaru.icu/iluh/motdpe",
+      "stat": "motdpe_inside"
+    }
+  },
+  {
+    "id": 4,
+    "type": "mcskin",
+    "name": "MC皮肤查询",
+    "descr": "获取MinecraftJava正版用户的皮肤与披风",
+    "component": "McskinCom",
+    "http": "getMcskin",
+    "origin": {
+      "from": "HULIAPI",
+      "doc": "https://api.hotaru.icu/iluh/mcskin",
+      "stat": "mcskin_inside"
+    }
+  },
+  {
+    "id": 12,
+    "type": "code_html",
+    "name": "HTML&XML",
+    "descr": "格式化 / 压缩",
+    "component": "Code/HtmlCom"
+  },
+  {
+    "id": 13,
+    "type": "code_css",
+    "name": "CSS",
+    "descr": "格式化 / 压缩",
+    "component": "Code/CssCom"
+  },
+  {
+    "id": 14,
+    "type": "code_js",
+    "name": "JS",
+    "descr": "运行 / 格式化 / 压缩 / 混淆",
+    "component": "Code/JsCom"
+  },
+  {
+    "id": 15,
+    "type": "code_json",
+    "name": "JSON",
+    "descr": "检验 / 格式化 / 压缩 / 编码",
+    "component": "Code/JsonCom"
+  },
+  {
+    "id": 16,
+    "type": "lock_unicode",
+    "name": "Unicode",
+    "descr": "万国码转换",
+    "component": "Lock/UnicodeCom"
+  },
+  {
+    "id": 17,
+    "type": "lock_base64",
+    "name": "Base64",
+    "descr": "Base64()",
+    "component": "Lock/Base64Com"
+  },
+  {
+    "id": 18,
+    "type": "lock_html",
+    "name": "HTML实体",
+    "descr": "HTML实体转义",
+    "component": "Lock/HtmlCom"
+  },
+  {
+    "id": 19,
+    "type": "lock_url",
+    "name": "URL",
+    "descr": "地址链接编码",
+    "component": "Lock/UrlCom"
+  },
+  {
+    "id": 20,
+    "type": "lock_text",
+    "name": "文本转义",
+    "descr": "经典的反斜杠",
+    "component": "Lock/TextCom"
+  },
+  {
+    "id": 21,
+    "type": "lock_hash",
+    "name": "哈希",
+    "descr": "MD5 / SHA256...",
+    "component": "Lock/HashCom"
+  },
+  {
+    "id": 22,
+    "type": "lock_lock",
+    "name": "加密",
+    "descr": "AES / DES...",
+    "component": "Lock/LockCom"
+  },
+  {
+    "id": 23,
+    "type": "img_png2ico",
+    "name": "ICO",
+    "descr": "PNG转ICO",
+    "component": "Img/Png2icoCom"
+  },
+  {
+    "id": 24,
+    "type": "img_base64",
+    "name": "Base64&Img",
+    "descr": "图片转Base64",
+    "component": "Img/Base64Com"
+  },
+  {
+    "id": 25,
+    "type": "img_qrcode",
+    "name": "QR Code",
+    "descr": "二维码生成",
+    "component": "Img/QrcodeCom"
+  },
+  {
+    "id": 26,
+    "type": "tool_lifecount",
+    "name": "人生小格",
+    "component": "Tool/LifecountCom"
+  },
+  {
+    "id": 27,
+    "type": "tool_emuyu",
+    "name": "电子木鱼",
+    "component": "Tool/EmuyuCom"
+  },
+  {
+    "id": 28,
+    "type": "tool_tomato",
+    "name": "番茄时钟",
+    "component": "Tool/TomatoCom"
+  },
+  {
+    "id": 30,
+    "type": "tool_pixiv",
+    "name": "Pixiv搜图",
+    "component": "ToolPixivPage",
+    "page": true
+  },
+  {
+    "id": 31,
+    "type": "tool_ua",
+    "name": "UA标识解析",
+    "component": "Tool/UaCom"
+  },
+  {
+    "id": 32,
+    "type": "tool_color",
+    "name": "随机颜色",
+    "component": "Tool/ColorCom"
+  },
+  {
+    "id": 33,
+    "type": "tool_time",
+    "name": "时间转换",
+    "component": "Tool/TimeCom"
+  },
+  {
+    "id": 34,
+    "type": "tool_random",
+    "name": "随机数生成",
+    "component": "Tool/RandomCom"
+  }
 ]

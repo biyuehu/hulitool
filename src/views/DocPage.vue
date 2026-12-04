@@ -40,7 +40,8 @@ import {
 } from 'vue'
 import { useRoute } from 'vue-router'
 import { type docType, type obj, type resType, type statType, tips } from '@/function'
-import * as http from '@/http'
+import { getStat as fetchStat, getHitokoto, getMcmotd, getMcskin, getSeimg } from '@/http'
+const http = { getHitokoto, getMcmotd, getMcskin, getSeimg }
 import DocData from '@/json/DocData.json'
 
 const { proxy } = <ComponentInternalInstance>getCurrentInstance()
@@ -56,10 +57,8 @@ const progressView = (): boolean => (progress.value = !progress.value)
 
 /* 根据文档数据设置对应的Stat */
 const getStat = (): void => {
-  http.getStat((<docType>dataDoc).origin!.stat, false).then(() => {})
-  http
-    .getStat((<docType>dataDoc).origin!.stat, true)
-    .then((res) => {
+  fetchStat((<docType>dataDoc).origin!.stat, false).then(() => {})
+  fetchStat((<docType>dataDoc).origin!.stat, true).then((res) => {
       if (res) dataStat.day = dataStat.total = res.count
     })
     .catch((err) => tips(`错误：${err}`, 'red'))

@@ -10,7 +10,7 @@
       @input="msg = ($event.target as HTMLInputElement).value"
     ></mdui-text-field>
     <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <mdui-button variant="filled" @click="msg_after = hashText(msg, type, key)">处理</mdui-button>
+      <mdui-button variant="filled" @click="msg_after = hashText(msg, type, hmac ? key : '')">处理</mdui-button>
       <mdui-select
         :value="type"
         @change="type = ($event.target as HTMLInputElement).value as HashType"

@@ -7,7 +7,9 @@
       @input="msg_before = ($event.target as HTMLInputElement).value"
     ></mdui-text-field>
     <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <mdui-button variant="filled" @click="msg_after = encodeUnicode(msg_before, 0, false, allcode)">编码</mdui-button>
+      <mdui-button variant="filled" @click="msg_after = encodeUnicode(msg_before, type, decimal, allcode)"
+        >编码</mdui-button
+      >
       <mdui-button variant="elevated" @click="msg_before = decodeUnicode(msg_after)">解码</mdui-button>
       <mdui-select
         :value="String(type)"

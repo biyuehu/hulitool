@@ -20,10 +20,12 @@ import { getHitokoto, type HitokotoData } from '@/http'
 
 const setProgress = inject<(v: boolean) => void>('setProgress', () => {})
 const data = ref<HitokotoData | null>(null)
-const load = () => setProgress(true)
-getHitokoto()
-  .then((res) => (data.value = res))
-  .catch((err) => tips(`错误：${err}`, 'red'))
-  .finally(() => setProgress(false))
+const load = () => {
+  setProgress(true)
+  getHitokoto()
+    .then((res) => (data.value = res))
+    .catch((err) => tips(`错误：${err}`, 'red'))
+    .finally(() => setProgress(false))
+}
 load()
 </script>

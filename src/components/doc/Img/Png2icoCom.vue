@@ -19,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import png2icons from 'png2icons'
 import { ref } from 'vue'
 import { downloadImg, generateRandomString, tips } from '@/function'
 
@@ -33,10 +32,7 @@ const pngToIco = async (file: File): Promise<string> => {
   canvas.width = img.width
   canvas.height = img.height
   ctx.drawImage(img, 0, 0)
-  const data = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
-  if (!data) return ''
-  const ico = png2icons.createICO(Buffer.from(await data.arrayBuffer()), png2icons.BICUBIC, 0, false)
-  return ico ? `data:image/x-icon;base64,${ico.toString('base64')}` : ''
+  return canvas.toDataURL('image/x-icon')
 }
 
 const file = ref<File>()

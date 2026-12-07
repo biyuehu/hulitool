@@ -75,13 +75,13 @@
       <h4><strong>人生进度</strong></h4>
       <div class="box">
         <div
-          v-for="(item, index) in results"
+          v-for="(item, index) in results.blockArr"
           :key="index"
           class="block"
           :class="[
             item.type,
-            { retired: index === 323 && index >= results.length },
-            { flash: index === results.length - 1 },
+            { retired: index === 323 && index >= results.length.past },
+            { flash: index === results.length.past - 1 },
           ]"
         ></div>
       </div>
@@ -91,13 +91,13 @@
       <h4><strong>分享小格</strong></h4>
       <div>
         <div class="code">{{ share() }}</div>
-        <mdui-button variant="elevated" icon="content_copy" class="child" @click="copyContent(proxy!, share())">
+        <mdui-button variant="elevated" icon="content_copy" class="child" @click="copyContent(share())">
           点击复制
         </mdui-button>
       </div>
     </mdui-card>
 
-    <mdui-card v-if="birthDate && dateHandle" style="width: 100%; padding: 16px; margin-top: 16px;">
+    <mdui-card style="width: 100%; padding: 16px; margin-top: 16px;">
       <h4><strong>说明</strong></h4>
       <div>
         <div><b>假设我们的寿命是80岁,分为400个方块。</b></div>
@@ -159,26 +159,36 @@ const countLifeBlock = (time: Date) => {
   const blockArr: { type: string }[] = []
   const date = dayjs(time)
   const thisDay = dayjs()
-  const nowAge = Math.ceil(thisDay.diff(date, 'month', true))
-  const allMonth = TOTAL_AGE * 12
-  const sleep = Math.floor(allMonth / 3)
-  const work = Math.floor((allMonth - nowAge) / 2.5)
-  const retire = Math.floor((allMonth - nowAge) / 6)
-  for (let i = 0; i < allMonth; i++) {
-    if (i < nowAge) blockArr.push({ type: 'past' })
-    else if (i < nowAge + sleep) blockArr.push({ type: 'sleep' })
-    else if (i < nowAge + sleep + work) blockArr.push({ type: 'work' })
-    else if (i < nowAge + sleep + work + retire) blockArr.push({ type: 'retire' })
-    else blockArr.push({ type: 'child' })
+  const oneBlockHour = 24 * 72
+  const haveChildren = 28
+  const pastDate = thisDay.diff(date, 'day')
+  const deathDate = date.add(80, 'year')
+  const fromDeathDate = deathDate.diff(thisDay, 'day')
+  const retiredDate = date.add(65, 'year')
+  const fromRetiredDate = retiredDate.diff(thisDay, 'day')
+  const babyrenDate = date.add(18 + haveChildren, 'year')
+  const fromChildrenDate = babyrenDate.diff(thisDay, 'day')
+  const parentsDate = date.add(80 - haveChildren, 'year')
+  const fromParentsDate = parentsDate.diff(thisDay, 'day')
+  const past = ~~(pastDate / 72)
+  const sleep = ~~((8 * fromDeathDate) / oneBlockHour)
+  const work = fromRetiredDate <= 0 ? 0 : ~~((8 * fromRetiredDate) / oneBlockHour)
+  const baby = fromChildrenDate <= 0 ? 0 : ~~((5 * fromChildrenDate) / oneBlockHour)
+  const parents = fromParentsDate <= 0 ? 0 : ~~(((fromParentsDate / 31) * 24) / oneBlockHour)
+  let surplus = 400 - (sleep + past + work + baby + parents)
+  if (surplus <= 0) surplus = 0
+  const data = { past, sleep, work, baby, parents, surplus }
+  for (const e of Object.keys(data)) {
+    for (let i = 0; i < data[e as keyof typeof data]; i++) blockArr.push({ type: e })
   }
-  return blockArr
+  return { blockArr, length: data }
 }
 
 let timerId: unknown[] = []
 const { proxy } = getCurrentInstance() as ComponentInternalInstance
 const birthDate = ref<Date>()
 const dateHandle = ref<ReturnType<typeof countLifeDate> | null>(null)
-const results = ref<ReturnType<typeof countLifeBlock> & { blockArr?: { type: string }[]; past?: number }>()
+const results = ref<ReturnType<typeof countLifeBlock>>()
 
 const dateHandler = () => {
   if (!birthDate.value) return
@@ -198,25 +208,28 @@ const share = () => {
 
 const setTimer = () => {
   clearAllTimer()
-  if (!dateHandle.value) return
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.past.minute += 1
+      if (!dateHandle.value) return
+      dateHandle.value.past.minute += 1
     }, 60 * 1000),
   )
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.past.second += 1
+      if (!dateHandle.value) return
+      dateHandle.value.past.second += 1
     }, 1000),
   )
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.have.minute = String(Number(dateHandle.value!.have.minute) - 1)
+      if (!dateHandle.value) return
+      dateHandle.value.have.minute = String(Number(dateHandle.value.have.minute) - 1)
     }, 60 * 1000),
   )
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.have.second -= 1
+      if (!dateHandle.value) return
+      dateHandle.value.have.second -= 1
     }, 1000),
   )
 }
@@ -226,9 +239,9 @@ const clearAllTimer = () => {
   timerId = []
 }
 
-if (typeof proxy!.$route.query.s === 'string') {
+if (typeof proxy?.$route.query.s === 'string') {
   try {
-    const date = new Date(parseInt(Base64.decode(proxy!.$route.query.s), 10))
+    const date = new Date(parseInt(Base64.decode(proxy.$route.query.s), 10))
     birthDate.value = date
     dateHandler()
   } catch {}

@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { downloadImg, generateRandomString, type obj, tips } from '@/function'
+import { downloadImg, generateRandomString, tips } from '@/function'
 
 const imgToBase64 = (imgFile: Blob): Promise<string | ArrayBuffer | null> =>
   new Promise((resolve, reject) => {
@@ -41,7 +41,7 @@ const imgToBase64 = (imgFile: Blob): Promise<string | ArrayBuffer | null> =>
 const imageData = ref()
 
 const onFileChange = (event: Event) => {
-  const file = (event.target as obj).files[0] as Blob
+  const file = (event.target as HTMLInputElement).files?.[0] as Blob
 
   imgToBase64(file).then((base64) => {
     imageData.value = base64

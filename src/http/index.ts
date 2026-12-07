@@ -1,5 +1,4 @@
 import type { z } from 'zod'
-import type { obj } from '../function'
 import {
   type HitokotoData,
   HitokotoSchema,
@@ -32,12 +31,12 @@ export const getSeimg = (params: { limit?: number; tag?: string; r18?: number })
   return fetchJson(`${API_BASE}seimg${qs ? `?${qs}` : ''}`, SeimgSchema, {})
 }
 
-export const getMcmotd = (data: obj): Promise<MotdData> =>
+export const getMcmotd = (data: { type: string; host: string; port?: string | number }): Promise<MotdData> =>
   fetchJson(
     `${API_BASE}utils/${data.type === 'be' ? 'motdbe' : 'motd'}/${encodeURIComponent(String(data.host ?? ''))}${data.port ? `/${data.port}` : ''}`,
     MotdSchema,
     {},
   )
 
-export const getMcskin = (data: obj): Promise<McskinData> =>
+export const getMcskin = (data: { name: string }): Promise<McskinData> =>
   fetchJson(`${API_BASE}utils/mcskin/${encodeURIComponent(String(data.name ?? ''))}`, McskinSchema, {})

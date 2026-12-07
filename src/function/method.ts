@@ -1,7 +1,6 @@
 import mdui from 'mdui'
-import type { obj } from './interface'
 
-export const copyContent = (_proxy: obj, content: string): void => {
+export const copyContent = (_proxy: object, content: string): void => {
   navigator.clipboard.writeText(content).then(
     () => mdui.snackbar('复制成功'),
     () => mdui.snackbar('复制失败'),

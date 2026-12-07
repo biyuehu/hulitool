@@ -86,8 +86,8 @@
           class="block"
           :class="[
             item.type,
-            { retired: index === 323 && index >= results.length.past },
-            { flash: index === results.length.past - 1 },
+            { retired: index === 323 && index >= results.length },
+            { flash: index === results.length - 1 },
           ]"
         ></div>
       </div>
@@ -139,7 +139,7 @@
 import dayjs from 'dayjs'
 import { Base64 } from 'js-base64'
 import { type ComponentInternalInstance, getCurrentInstance, ref, watch } from 'vue'
-import { copyContent, type obj } from '@/function'
+import { copyContent } from '@/function'
 
 const TOTAL_AGE = 80
 const disabledLifeDate = (time: Date): boolean => time.getTime() > Date.now()
@@ -168,6 +168,7 @@ const countLifeDate = (time: Date) => {
     },
   }
 }
+
 const countLifeBlock = (time: Date) => {
   const blockArr: { type: string }[] = []
   const date = dayjs(time)
@@ -190,8 +191,8 @@ const countLifeBlock = (time: Date) => {
 let timerId: unknown[] = []
 const { proxy } = getCurrentInstance() as ComponentInternalInstance
 const birthDate = ref<Date>()
-const dateHandle = ref<obj | null>(null)
-const results = ref<obj>()
+const dateHandle = ref<ReturnType<typeof countLifeDate> | null>(null)
+const results = ref<ReturnType<typeof countLifeBlock> & { blockArr?: { type: string }[]; past?: number }>()
 
 const dateHandler = () => {
   if (!birthDate.value) return
@@ -224,7 +225,7 @@ const setTimer = () => {
   )
   timerId.push(
     setInterval(() => {
-      dateHandle.value!.have.minute -= 1
+      dateHandle.value!.have.minute = String(Number(dateHandle.value!.have.minute) - 1)
     }, 60 * 1000),
   )
   timerId.push(

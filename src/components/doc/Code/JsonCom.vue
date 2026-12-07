@@ -1,11 +1,5 @@
 <template>
-  <codemirror
-    v-model="code"
-    :style="{ height: '400px' }"
-    :indent-with-tab="true"
-    :tab-size="4"
-    :extensions="extensions"
-  /><br>
+  <CodemirrorCom v-model="code" lang="json" /><br>
   <mdui-tooltip content="检查JSON格式是否正确">
     <mdui-button variant="elevated" class="child" @click="code ? checkJson(code) : tips(1)">校验</mdui-button>
   </mdui-tooltip>
@@ -19,15 +13,13 @@
   <mdui-tooltip content="将代码压缩成一行">
     <mdui-button variant="filled" class="child" @click="code ? (code = zipJson(code)) : tips(1)">压缩</mdui-button>
   </mdui-tooltip>
-  <mdui-button variant="filled" class="child" @click="copyContent(proxy!, code)">复制</mdui-button>
+  <mdui-button variant="filled" class="child" @click="copyContent(code)">复制</mdui-button>
 </template>
 
 <script setup lang="ts">
-import { javascript } from '@codemirror/lang-javascript'
-import { oneDark } from '@codemirror/theme-one-dark'
 import BeautifyJs from 'js-beautify'
-import { type ComponentInternalInstance, getCurrentInstance, ref } from 'vue'
-import { Codemirror } from 'vue-codemirror'
+import { ref } from 'vue'
+import CodemirrorCom from '@/components/CodemirrorCom.vue'
 import { copyContent, tips } from '@/function'
 
 const checkJson = (val: string): void => {
@@ -48,6 +40,4 @@ const zipJson = (val: string): string => {
 }
 
 const code = ref<string>('')
-const extensions = [javascript(), oneDark]
-const { proxy } = <ComponentInternalInstance>getCurrentInstance()
 </script>

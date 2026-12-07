@@ -1,38 +1,66 @@
 <template>
-  <codemirror
-    v-model="code"
-    :placeholder="options.tips ?? 'Code gose here...'"
-    :style="options.style ?? { height: '400px' }"
-    :indent-with-tab="true"
-    :tab-size="options.tabsize ?? 2"
-    :extensions="extensions"
-  />
+  <div
+    ref="editorRef"
+    style="height: 400px; width: 100%; background-color: #282c34; color: #abb2bf; border-radius: 4px; overflow: hidden;"
+  ></div>
 </template>
 
 <script setup lang="ts">
+import { css } from '@codemirror/lang-css'
+import { html } from '@codemirror/lang-html'
+import { javascript } from '@codemirror/lang-javascript'
+import { json } from '@codemirror/lang-json'
 import type { Extension } from '@codemirror/state'
-import { type CSSProperties, inject, ref } from 'vue'
-import { Codemirror } from 'vue-codemirror'
+import { oneDark } from '@codemirror/theme-one-dark'
+import { basicSetup, EditorView } from 'codemirror'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-type langType = 'html' | 'css' | 'javascript' | 'json'
+type LangType = 'html' | 'css' | 'javascript' | 'json'
 
-interface Options {
-  lang: langType
-  tips?: string
-  style?: CSSProperties
-  tabsize?: number
-}
+const props = defineProps<{ modelValue: string; lang: LangType }>()
+const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
-const code = ref<string | undefined>(inject('code'))
-const options = <Options>inject('options')
-const modules = import.meta.glob('../../node_modules/@codemirror/**/dist/index.js')
+const langMap: Record<LangType, () => Extension> = { html, css, javascript, json }
+const editorRef = ref<HTMLDivElement>()
+let view: EditorView | null = null
 
-const extensions: Extension[] = []
-for (const path in modules) {
-  modules[path]().then((mod: unknown) => {
-    if (path.match(`/@codemirror/lang-${options.lang}/dist/index.js`)) {
-      extensions[0] = (<Record<string, () => Extension>>mod)[options.lang]()
-    }
+const baseTheme = EditorView.theme(
+  {
+    '&': { height: '400px', backgroundColor: '#282c34', color: '#abb2bf' },
+    '.cm-scroller': { overflow: 'auto' },
+    '.cm-gutters': { backgroundColor: '#282c34', color: '#7d8799', border: 'none' },
+    '.cm-content': { caretColor: '#528bff' },
+    '.cm-cursor, .cm-dropCursor': { borderLeftColor: '#528bff' },
+  },
+  { dark: true },
+)
+
+onMounted(() => {
+  if (!editorRef.value) return
+  view = new EditorView({
+    doc: props.modelValue,
+    extensions: [
+      basicSetup,
+      langMap[props.lang](),
+      oneDark,
+      baseTheme,
+      EditorView.updateListener.of((u) => {
+        if (u.docChanged) emit('update:modelValue', u.state.doc.toString())
+      }),
+    ],
+    parent: editorRef.value,
+    root: document,
   })
-}
+})
+
+watch(
+  () => props.modelValue,
+  (val) => {
+    if (view && val !== view.state.doc.toString()) {
+      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: val } })
+    }
+  },
+)
+
+onBeforeUnmount(() => view?.destroy())
 </script>

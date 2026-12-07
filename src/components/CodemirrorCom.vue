@@ -3,9 +3,8 @@
     v-model="code"
     :placeholder="options.tips ?? 'Code gose here...'"
     :style="options.style ?? { height: '400px' }"
-    :autofocus="true"
     :indent-with-tab="true"
-    :tabSize="options.tabsize ?? 2"
+    :tab-size="options.tabsize ?? 2"
     :extensions="extensions"
   />
 </template>

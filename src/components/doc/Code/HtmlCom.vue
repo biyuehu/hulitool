@@ -2,9 +2,8 @@
   <codemirror
     v-model="code"
     :style="{ height: '400px' }"
-    :autofocus="true"
     :indent-with-tab="true"
-    :tabSize="4"
+    :tab-size="4"
     :extensions="extensions"
   /><br>
   <button

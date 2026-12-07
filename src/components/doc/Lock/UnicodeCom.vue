@@ -28,7 +28,7 @@
       <i class="mdui-checkbox-icon"></i>
       全部编码
     </label>
-    <label v-if="type == 1" style="margin-left: 10px;" class="mdui-checkbox">
+    <label v-if="type === 1" style="margin-left: 10px;" class="mdui-checkbox">
       <input type="checkbox" v-model="decimal">
       <i class="mdui-checkbox-icon"></i>
       十进制编码

@@ -5,12 +5,14 @@
     </div>
     <div style="position: fixed;" class="mdui-toolbar mdui-text-color-white-icon">
       <div class="mdui-toolbar-spacer"></div>
-      <span
+      <button
+        type="button"
         @click="mdui.alert(`使用 '|' 间隔符可进行多个TAG查询<br>如: 少女|白丝|长发 `)"
         class="mdui-btn mdui-btn-icon"
         mdui-tooltip="{content:'Help'}"
-        ><i class="mdui-icon material-icons">live_help</i></span
       >
+        <i class="mdui-icon material-icons">live_help</i>
+      </button>
       <a
         href="https://pic.imgdb.cn/item/63facaf0f144a0100780a66f.png"
         target="_blank"
@@ -78,10 +80,10 @@
             <div class="mdui-m-t-1">
               <table class="mdui-table mdui-table-hoverable" style="background-color: rgba(255, 255, 255, 0.9);">
                 <thead>
-                  <tr v-for="item in resultData">
+                  <tr v-for="item in resultData" :key="item.url">
                     <th>
                       <a target="_blank" :href="item.url"
-                        ><img :style="{ 'max-height': '300px', width: item.width }" :src="item.url"></a
+                        ><img :style="{ 'max-height': '300px', width: item.width }" :src="item.url" alt="Pixiv 插画"></a
                       >
                     </th>
                     <th>

@@ -2,9 +2,8 @@
   <codemirror
     v-model="code"
     :style="{ height: '400px' }"
-    :autofocus="true"
     :indent-with-tab="true"
-    :tabSize="4"
+    :tab-size="4"
     :extensions="extensions"
   /><br>
   <button
@@ -55,7 +54,7 @@
       <span v-html="result"></span>
     </div>
   </div>
-  <iframe v-show="false"></iframe>
+  <iframe v-show="false" title="JS 运行沙箱"></iframe>
 </template>
 
 <script setup lang="ts">

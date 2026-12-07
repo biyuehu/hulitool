@@ -14,7 +14,7 @@
   </div>
 </template>
 
-<style>
+<style scoped>
 :root {
   --background-color: var(--background-color2);
 }

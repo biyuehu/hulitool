@@ -44,9 +44,9 @@ import { tips } from '@/function'
 type LockLockType = 'AES' | 'DES' | 'Rabbit' | 'RC4' | 'RC4Drop' | 'TripleDES'
 
 const encryptText = (code: string, lockType: LockLockType, lockKey = ''): string =>
-  (CryptoJS)[lockType].encrypt(code, lockKey).toString()
+  CryptoJS[lockType].encrypt(code, lockKey).toString()
 const decryptText = (code: string, lockType: LockLockType, lockKey = ''): string => {
-  const out = (CryptoJS)[lockType].decrypt(code, lockKey).toString(CryptoJS.enc.Utf8)
+  const out = CryptoJS[lockType].decrypt(code, lockKey).toString(CryptoJS.enc.Utf8)
   if (out.length < 1) tips('解密失败:密钥错误!')
   return out
 }

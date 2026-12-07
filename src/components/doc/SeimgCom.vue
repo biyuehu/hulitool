@@ -17,6 +17,7 @@
       </strong>
       <a target="_blank" :href="data[0].url">
         <img style="max-width: 95%; max-height: 590px;" class="mdui-center" :src="data[0].url">
+        <img style="max-width: 95%; max-height: 590px;" class="mdui-center" :src="data[0].url" alt="随机图片">
       </a>
       <h4 class="mdui-text-color-theme-accent">演示图片均为非R18!!!</h4>
     </div>

@@ -19,10 +19,15 @@
 
     <div class="mdui-dialog" id="sponsor" style="display: block; top: 545px; height: 189px;">
       <div class="mdui-dialog-title">Sponsor</div>
-      <div @click="copyContent(proxy!, data.btc)" class="mdui-dialog-content" style="height: 69px;">
+      <button
+        type="button"
+        @click="copyContent(proxy!, data.btc)"
+        class="mdui-dialog-content"
+        style="height: 69px; width: 100%; border: 0; background: transparent; text-align: left;"
+      >
         BTC地址:
         <mark mdui-tooltip="{content: '点击复制'}">{{ data.btc }}</mark>
-      </div>
+      </button>
       <div class="mdui-dialog-actions">
         <button type="button" class="mdui-btn mdui-ripple" mdui-dialog-confirm="">OK</button>
       </div>

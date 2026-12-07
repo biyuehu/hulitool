@@ -40,7 +40,7 @@
         </form>
         <label class="mdui-textfield mdui-text-color-accent">强调色</label>
         <form class="mdui-row-xs-1 mdui-row-sm-2 mdui-row-md-3">
-          <div v-for="color in ThemeData.accent" :class="`mdui-col mdui-text-color-${handle(color)}`">
+          <div v-for="color in ThemeData.accent" :key="color" :class="`mdui-col mdui-text-color-${handle(color)}`">
             <label class="mdui-radio mdui-m-b-1">
               <input v-model="settings.theme.accent" type="radio" name="theme-accent" :value="handle(color)">
               <i class="mdui-radio-icon"></i>
@@ -61,14 +61,16 @@
 </template>
 
 <script setup lang="ts">
+import type { storeToRefs } from 'pinia'
 import { inject } from 'vue'
 import { tips } from '@/function'
 import ThemeData from '@/json/ThemeData.json'
+import type { useMainStore } from '@/store'
 
-const settings = inject('settings') as any
-const mainStore = inject('mainStore') as any
+const settings = inject('settings') as ReturnType<typeof storeToRefs<ReturnType<typeof useMainStore>>>['settings']
+const mainStore = inject('mainStore') as ReturnType<typeof useMainStore>
 const handle = (string: string) => {
   return string.toLowerCase().replace(' ', '-')
 }
-const method = inject('settingsMethod') as any
+const method = inject('settingsMethod') as { setThemeLayout: () => void }
 </script>

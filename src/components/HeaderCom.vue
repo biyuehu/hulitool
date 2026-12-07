@@ -22,27 +22,55 @@
     </mdui-tooltip>
   </mdui-top-app-bar>
 
-  <mdui-navigation-drawer :open="drawerOpen" close-on-overlay-click @close.self="drawerOpen = false">
+  <mdui-navigation-drawer
+    :open="drawerOpen"
+    close-on-overlay-click
+    style="border-right: 1px solid rgb(var(--mdui-color-outline-variant));"
+    @close.self="drawerOpen = false"
+  >
     <mdui-list style="padding-top: 0;">
-      <mdui-list-item icon="home" @click="go('/')">主页</mdui-list-item>
+      <mdui-list-item @click="go('/')">
+        <mdui-icon slot="icon" name="home" style="color: #2196f3;"></mdui-icon>
+        主页
+      </mdui-list-item>
       <mdui-collapse accordion>
         <mdui-collapse-item v-for="group in docGroups" :key="group.name">
           <mdui-list-item
             slot="header"
-            :icon="group.icon.length < 20 ? group.icon : void 0"
             end-icon="keyboard_arrow_down"
           >
-            <span v-if="group.icon.length >= 20" slot="icon" v-html="group.icon"></span>
+            <mdui-icon
+              v-if="group.icon.length < 20"
+              slot="icon"
+              :name="group.icon"
+              style="color: rgb(var(--mdui-color-primary));"
+            ></mdui-icon>
+            <span
+              v-else
+              slot="icon"
+              class="svg-icon"
+              v-html="group.icon"
+            ></span>
             {{ group.name }}
           </mdui-list-item>
           <div style="padding-left: 16px;">
             <mdui-list-item
               v-for="item in group.items"
               :key="item.path"
-              :icon="item.meta.icon && item.meta.icon.length < 20 ? item.meta.icon : void 0"
               @click="go(`/${item.meta.page ? 'page' : 'doc'}/${item.path}`)"
             >
-              <span v-if="item.meta.icon && item.meta.icon.length >= 20" slot="icon" v-html="item.meta.icon"></span>
+              <mdui-icon
+                v-if="item.meta.icon && item.meta.icon.length < 20"
+                slot="icon"
+                :name="item.meta.icon"
+                style="color: rgb(var(--mdui-color-primary));"
+              ></mdui-icon>
+              <span
+                v-else-if="item.meta.icon && item.meta.icon.length >= 20"
+                slot="icon"
+                class="svg-icon"
+                v-html="item.meta.icon"
+              ></span>
               {{ item.meta.name }}
             </mdui-list-item>
           </div>
@@ -68,3 +96,14 @@ const openSettings = (): void => {
   if (dialog) dialog.open = true
 }
 </script>
+
+<style scoped>
+.svg-icon {
+  display: inline-flex;
+  color: rgb(var(--mdui-color-primary));
+}
+
+.svg-icon :deep(svg) {
+  fill: currentColor;
+}
+</style>

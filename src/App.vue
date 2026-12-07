@@ -13,7 +13,7 @@
     class="bg"
   >
     <HeaderCom />
-    <mdui-layout-main class="mdui-prose">
+    <mdui-layout-main>
       <router-view />
     </mdui-layout-main>
     <SettingsCom />

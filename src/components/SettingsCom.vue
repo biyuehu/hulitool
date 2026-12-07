@@ -2,12 +2,6 @@
   <mdui-dialog id="dialog-settings" headline="设置" close-on-overlay-click>
     <div style="display: flex; flex-direction: column; gap: 16px; min-width: 300px;">
       <mdui-text-field
-        label="ChatGPT Skey"
-        :value="settings.skey"
-        @input="settings.skey = ($event.target as HTMLInputElement).value"
-        placeholder="请输入Skey"
-      ></mdui-text-field>
-      <mdui-text-field
         label="背景图片"
         :value="settings.background"
         @input="settings.background = ($event.target as HTMLInputElement).value"

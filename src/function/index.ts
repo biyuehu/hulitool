@@ -1,7 +1,7 @@
 import { setTheme } from 'mdui/functions/setTheme.js'
 import { snackbar } from 'mdui/functions/snackbar.js'
 
-export const copyContent = (_proxy: object, content: string): void => {
+export const copyContent = (content: string): void => {
   navigator.clipboard.writeText(content).then(
     () => snackbar({ message: '复制成功' }),
     () => snackbar({ message: '复制失败' }),

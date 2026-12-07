@@ -11,9 +11,9 @@
     <mdui-card v-if="data" style="width: 100%; padding: 16px;">
       <h4 style="margin: 0 0 8px;">查询结果</h4>
       <div>
-        <span>皮肤: <img :src="data.skin" alt="Minecraft 皮肤"><br></span>
+        <span>皮肤：<img :src="data.skin" alt="Minecraft 皮肤"><br></span>
         <span>
-          披风:
+          披风：
           <span v-if="data.cape"><img :src="data.cape" alt="Minecraft 披风"></span>
           <span v-else>无</span><br>
         </span>

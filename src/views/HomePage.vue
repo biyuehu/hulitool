@@ -11,7 +11,7 @@
 
     <mdui-dialog :open="sponsorOpen" headline="Sponsor" close-on-overlay-click @close="sponsorOpen = false">
       <mdui-tooltip content="点击复制">
-        <mdui-button variant="text" @click="copyContent(data.btc)">BTC地址: {{ data.btc }}</mdui-button>
+        <mdui-button variant="text" @click="copyContent(data.btc)">BTC地址：{{ data.btc }}</mdui-button>
       </mdui-tooltip>
       <mdui-button slot="action" variant="tonal" @click="sponsorOpen = false">OK</mdui-button>
     </mdui-dialog>

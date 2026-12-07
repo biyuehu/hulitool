@@ -23,18 +23,18 @@
       <h4 style="margin: 0 0 8px;">查询结果</h4>
       <div v-if="data.online">
         {{ tips('服务器在线', 'lightgreen') }}
-        <span><strong>状态:</strong><span style="color: green;">在线</span><br></span>
-        <span><strong>域名/IP:</strong>{{ ip }}</span>
-        <span><strong>端口:</strong>{{ port || '默认' }}<br></span>
-        <span><strong>提示信息:</strong>{{ data.motd }}<br></span>
-        <span><strong>游戏版本:</strong>{{ data.version }}<br></span>
-        <span><strong>在线人数:</strong>{{ data.players_online }} / {{ data.players_max }}</span>
+        <span><strong>状态：</strong><span style="color: green;">在线</span><br></span>
+        <span><strong>域名/IP：</strong>{{ ip }}</span>
+        <span><strong>端口：</strong>{{ port || '默认' }}<br></span>
+        <span><strong>提示信息：</strong>{{ data.motd }}<br></span>
+        <span><strong>游戏版本：</strong>{{ data.version }}<br></span>
+        <span><strong>在线人数：</strong>{{ data.players_online }} / {{ data.players_max }}</span>
       </div>
       <div v-else>
-        {{ (tips('服务器离线!', 'red'), (data = null)) }}
-        状态:<span style="color: red;">离线</span><br>
-        <strong>域名/IP:</strong>{{ ip }}
-        <strong>端口:</strong>{{ port }}
+        {{ (tips('服务器离线！', 'red'), (data = null)) }}
+        状态：<span style="color: red;">离线</span><br>
+        <strong>域名/IP：</strong>{{ ip }}
+        <strong>端口：</strong>{{ port }}
       </div>
     </mdui-card>
   </div>

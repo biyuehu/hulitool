@@ -11,7 +11,7 @@
           @input="tomatoDuration = Number(($event.target as HTMLInputElement).value)"
         ></mdui-text-field>
         <mdui-text-field
-          label="休息时长(分钟)"
+          label="休息时长（分钟）"
           type="number"
           maxlength="6"
           :value="String(restDuration)"

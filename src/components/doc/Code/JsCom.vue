@@ -23,9 +23,8 @@ import { javascript } from '@codemirror/lang-javascript'
 import { oneDark } from '@codemirror/theme-one-dark'
 import BeautifyJs from 'js-beautify'
 import { ref } from 'vue'
-import { Codemirror } from 'vue-codemirror'
-import { copyContent, tips } from '@/function'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
+import { copyContent, tips } from '@/function'
 
 const formatJs = (val: string, tabSize = 4): string => BeautifyJs.js(val, { indent_size: tabSize })
 const zipJs = (val: string): string => {
@@ -39,7 +38,9 @@ const zipJs = (val: string): string => {
 const runJs = (val: string): string => {
   const ifrw = <Window>(<HTMLIFrameElement>document.querySelector('iframe')).contentWindow
   ifrw.document.open()
-  const wrapped = `<script>for(let key in console){console[key]=(...params)=>document.write(params + '<br>');};try{${val}}catch(error){console.log(error)}</` + 'script>'
+  const wrapped =
+    `<script>for(let key in console){console[key]=(...params)=>document.write(params + '<br>');};try{${val}}catch(error){console.log(error)}</` +
+    'script>'
   ifrw.document.write(wrapped)
   ifrw.document.close()
   let out: string = ifrw.document.body.innerHTML
@@ -49,5 +50,4 @@ const runJs = (val: string): string => {
 
 const code = ref<string>(''),
   result = ref<string>('')
-const extensions = [javascript(), oneDark]
 </script>

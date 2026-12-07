@@ -9,7 +9,7 @@
     </div>
     <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
       <mdui-text-field
-        label="自动点击间隔时间(0关闭) 单位:秒"
+        label="自动点击间隔时间（0关闭） 单位：秒"
         :value="String(autoTime ?? '')"
         @input="autoTime = Number(($event.target as HTMLInputElement).value)"
       ></mdui-text-field>

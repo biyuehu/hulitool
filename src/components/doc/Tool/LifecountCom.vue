@@ -100,7 +100,7 @@
     <mdui-card style="width: 100%; padding: 16px; margin-top: 16px;">
       <h4><strong>说明</strong></h4>
       <div>
-        <div><b>假设我们的寿命是80岁,分为400个方块。</b></div>
+        <div><b>假设我们的寿命是80岁，分为400个方块。</b></div>
         <div><span class="block past"></span> 你已经走过的生命</div>
         <div><span class="block sleep"></span> 如果你平均每天休息 8 小时，这是你余下生命里睡眠占用的时间</div>
         <div>

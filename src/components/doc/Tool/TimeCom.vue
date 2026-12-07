@@ -9,7 +9,7 @@
     <div>
       <mdui-button variant="filled" class="child" @click="msg_after = encodeTime(msg_before)">转时间</mdui-button>
       <mdui-tooltip
-        content="时间戳是一个时间点的数字表示,它以Unix纪元时间(1970年1月1日 0点0分0秒)到当前时间的总秒数来表示"
+        content="时间戳是一个时间点的数字表示，它以Unix纪元时间（1970年1月1日 0点0分0秒）到当前时间的总秒数来表示"
       >
         <mdui-button variant="elevated" class="child" @click="msg_before = decodeTime(msg_after)">转时间戳</mdui-button>
       </mdui-tooltip>

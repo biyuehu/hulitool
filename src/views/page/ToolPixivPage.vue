@@ -8,7 +8,7 @@
       <mdui-tooltip content="Help">
         <mdui-button-icon
           icon="live_help"
-          @click="alert({ headline: '提示', description: `使用 '|' 间隔符可进行多个TAG查询\n如: 少女|白丝|长发` })"
+          @click="alert({ headline: '提示', description: `使用 '|' 间隔符可进行多个TAG查询\n如：少女|白丝|长发` })"
         ></mdui-button-icon>
       </mdui-tooltip>
       <mdui-tooltip content="BGImage">

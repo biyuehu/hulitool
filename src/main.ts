@@ -13,9 +13,9 @@ import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { createApp } from 'vue'
 import App from '@/App.vue'
+import * as Func from '@/function'
 /* 路由 */
 import Router from '@/router'
-import * as Func from '@/function'
 /* 全局样式 */
 import '@/style.css'
 

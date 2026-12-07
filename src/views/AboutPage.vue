@@ -32,10 +32,10 @@
     <hr>
     <span>喜欢的话可以来Github点个<mark>star</mark></span>
     <li>
-      仓库地址:
+      仓库地址：
       <a target="_blank" href="https://github.com/biyuehu/hulitool">biyuehu/hulitool</a>
     </li>
-    <li>博客: <a target="_blank" href="https://hotaru.icu">HotaruBlog</a></li>
+    <li>博客：<a target="_blank" href="https://hotaru.icu">HotaruBlog</a></li>
   </div>
   <span style="margin: 0 25%; position: relative;"
     >Copyright ❤️ by

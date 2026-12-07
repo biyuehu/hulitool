@@ -6,54 +6,21 @@
     :tab-size="4"
     :extensions="extensions"
   /><br>
-  <button
-    type="button"
-    @click="code ? (result = runJs(code)) : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-    mdui-tooltip="{content: '浏览器环境运行JS'}"
-  >
-    运行
-  </button>
-  <button
-    type="button"
-    @click="code ? code : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-    mdui-tooltip="{content: '加密JavaScript代码并压缩'}"
-  >
-    混淆
-  </button>
-  <button
-    type="button"
-    @click="code ? (code = formatJs(code)) : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-  >
-    格式化
-  </button>
-  <button
-    type="button"
-    @click="code ? (code = zipJs(code)) : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    mdui-tooltip="{content: '将代码压缩成一行'}"
-  >
-    压缩
-  </button>
-  <button
-    type="button"
-    @click="copyContent(proxy!, code)"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-  >
-    复制
-  </button>
-  <div class="mdui-card">
-    <div class="mdui-card-header mdui-row">
-      <div class="mdui-card-header-title">
-        <h4>Output</h4>
-      </div>
-    </div>
-    <div class="mdui-card-content">
-      <span v-html="result"></span>
-    </div>
-  </div>
+  <mdui-tooltip content="浏览器环境运行JS">
+    <mdui-button variant="elevated" class="child" @click="code ? (result = runJs(code)) : tips(1)">运行</mdui-button>
+  </mdui-tooltip>
+  <mdui-tooltip content="加密JavaScript代码并压缩">
+    <mdui-button variant="elevated" class="child" @click="code ? code : tips(1)">混淆</mdui-button>
+  </mdui-tooltip>
+  <mdui-button variant="filled" class="child" @click="code ? (code = formatJs(code)) : tips(1)">格式化</mdui-button>
+  <mdui-tooltip content="将代码压缩成一行">
+    <mdui-button variant="filled" class="child" @click="code ? (code = zipJs(code)) : tips(1)">压缩</mdui-button>
+  </mdui-tooltip>
+  <mdui-button variant="filled" class="child" @click="copyContent(proxy!, code)">复制</mdui-button>
+  <mdui-card style="width: 100%; padding: 16px; margin-top: 12px;">
+    <h4 style="margin: 0 0 8px;">Output</h4>
+    <span v-html="result"></span>
+  </mdui-card>
   <iframe v-show="false" title="JS 运行沙箱"></iframe>
 </template>
 

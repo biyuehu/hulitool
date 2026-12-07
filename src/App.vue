@@ -7,17 +7,17 @@
   <div v-if="denpendPage">
     <router-view />
   </div>
-  <div
+  <mdui-layout
     v-else
-    :style="`--background-image: url(${settings.background ? settings.background : '/background.png'});`"
-    :class="`bg mdui-theme-primary-${settings.theme.primary} mdui-theme-accent-${settings.theme.accent} `"
+    :style="`--background-image: url(${settings.background ? settings.background : '/background.png'}); min-height: 100vh;`"
+    class="bg"
   >
     <HeaderCom />
-    <div class="mdui-typo">
+    <mdui-layout-main class="mdui-prose">
       <router-view />
-    </div>
+    </mdui-layout-main>
     <SettingsCom />
-  </div>
+  </mdui-layout>
 </template>
 
 <style scoped>

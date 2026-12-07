@@ -1,6 +1,6 @@
 <template>
   <div style="margin-top: 20px;">
-    <card class="mdui-card mdui-hoverable mdui-textfield picker">
+    <mdui-card style="width: 100%; padding: 16px;" class="picker">
       <el-date-picker
         style="width: 95%;"
         v-model="birthDate"
@@ -9,79 +9,73 @@
         placeholder="选择你的出生日期"
         :disabled-date="disabledLifeDate"
       />
-    </card>
+    </mdui-card>
 
-    <card v-if="birthDate && dateHandle" class="mdui-card mdui-hoverable mdui-textfield">
-      <div class="mdui-card-header-title">
-        <h4 class="mdui-text-color-theme-accent">
-          <strong>已经过去了</strong>
-        </h4>
-      </div>
-      <div class="mdui-card-content container">
-        <div class="mdui-row">
-          <div class="mdui-col-xs-4">
+    <mdui-card v-if="birthDate && dateHandle" style="width: 100%; padding: 16px; margin-top: 16px;">
+      <h4>
+        <strong>已经过去了</strong>
+      </h4>
+      <div class="container">
+        <div class="life-grid">
+          <div>
             {{ dateHandle.past.year }}<small>年</small>
           </div>
-          <div class="mdui-col-xs-4">
+          <div>
             {{ dateHandle.past.month }}<small>月</small>
           </div>
-          <div class="mdui-col-xs-4">
+          <div>
             {{ dateHandle.past.day }}<small>天</small>
           </div>
         </div>
-        <div class="mdui-row">
-          <div class="mdui-col-xs-4">
+        <div class="life-grid">
+          <div>
             {{ dateHandle.past.hour }}<small>时</small>
           </div>
-          <div class="mdui-col-xs-4">
+          <div>
             {{ dateHandle.past.minute }}<small>分</small>
           </div>
-          <div class="mdui-col-xs-4">
+          <div>
             {{ dateHandle.past.second }}<small>秒</small>
           </div>
         </div>
       </div>
-    </card>
+    </mdui-card>
 
-    <card v-if="birthDate && dateHandle" class="mdui-card mdui-hoverable mdui-textfield">
-      <div class="mdui-card-header-title">
-        <h4 class="mdui-text-color-theme-accent">
-          <strong>剩下的时间</strong>
-        </h4>
-      </div>
-      <div class="mdui-card-content container">
-        <div class="mdui-row">
-          <div class="mdui-col-xs-4">
+    <mdui-card v-if="birthDate && dateHandle" style="width: 100%; padding: 16px; margin-top: 16px;">
+      <h4>
+        <strong>剩下的时间</strong>
+      </h4>
+      <div class="container">
+        <div class="life-grid">
+          <div>
             {{ dateHandle.have.year }}<small>年</small>
           </div>
-          <div class="mdui-col-xs-4">
+          <div>
             {{ dateHandle.have.month }}<small>月</small>
           </div>
-          <div class="mdui-col-xs-4">
+          <div>
             {{ dateHandle.have.day }}<small>天</small>
           </div>
         </div>
-        <div class="mdui-row">
-          <div class="mdui-col-xs-4">
+        <div class="life-grid">
+          <div>
             {{ dateHandle.have.hour }}<small>时</small>
           </div>
-          <div class="mdui-col-xs-4">
+          <div>
             {{ dateHandle.have.minute }}<small>分</small>
           </div>
-          <div class="mdui-col-xs-4">
+          <div>
             {{ dateHandle.have.second }}<small>秒</small>
           </div>
         </div>
       </div>
-    </card>
+    </mdui-card>
 
-    <card v-if="results" class="mdui-card mdui-hoverable mdui-textfield">
-      <div class="mdui-card-header-title">
-        <h4 class="mdui-text-color-theme-accent"><strong>人生进度</strong></h4>
-      </div>
+    <mdui-card style="width: 100%; padding: 16px; margin-top: 16px;" v-if="results">
+      <h4><strong>人生进度</strong></h4>
       <div class="box">
         <div
-          v-for="(item, index) in results.blockArr"
+          v-for="(item, index) in results"
           :key="index"
           class="block"
           :class="[
@@ -91,29 +85,21 @@
           ]"
         ></div>
       </div>
-    </card>
+    </mdui-card>
 
-    <card v-if="results" class="mdui-card mdui-hoverable">
-      <div class="mdui-card-header-title">
-        <h4 class="mdui-text-color-theme-accent"><strong>分享小格</strong></h4>
-      </div>
-      <div class="mdui-card-content">
+    <mdui-card style="width: 100%; padding: 16px; margin-top: 16px;" v-if="results">
+      <h4><strong>分享小格</strong></h4>
+      <div>
         <div class="code">{{ share() }}</div>
-        <button
-          type="button"
-          @click="copyContent(proxy!, share())"
-          class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-        >
-          <i class="mdui-icon material-icons">content_copy</i>点击复制
-        </button>
+        <mdui-button variant="elevated" icon="content_copy" class="child" @click="copyContent(proxy!, share())">
+          点击复制
+        </mdui-button>
       </div>
-    </card>
+    </mdui-card>
 
-    <card class="mdui-card mdui-hoverable mdui-textfield">
-      <div class="mdui-card-header-title">
-        <h4 class="mdui-text-color-theme-accent"><strong>说明</strong></h4>
-      </div>
-      <div class="mdui-card-content">
+    <mdui-card v-if="birthDate && dateHandle" style="width: 100%; padding: 16px; margin-top: 16px;">
+      <h4><strong>说明</strong></h4>
+      <div>
         <div><b>假设我们的寿命是80岁,分为400个方块。</b></div>
         <div><span class="block past"></span> 你已经走过的生命</div>
         <div><span class="block sleep"></span> 如果你平均每天休息 8 小时，这是你余下生命里睡眠占用的时间</div>
@@ -131,7 +117,7 @@
         </div>
         <div><span class="block surplus"></span> 除了以上之外，你剩下的所有日子</div>
       </div>
-    </card>
+    </mdui-card>
   </div>
 </template>
 
@@ -275,6 +261,14 @@ watch(dateHandle, () => setTimer())
   100% {
     opacity: 0;
   }
+}
+
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 8px;
 }
 
 .block {

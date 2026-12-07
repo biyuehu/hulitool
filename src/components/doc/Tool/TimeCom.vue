@@ -1,30 +1,25 @@
 <template>
-  <div>
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">时间戳</label>
-      <textarea v-model="msg_before" rows="5" class="mdui-textfield-input"></textarea>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <mdui-text-field
+      label="时间戳"
+      rows="5"
+      :value="String(msg_before)"
+      @input="msg_before = Number(($event.target as HTMLInputElement).value)"
+    ></mdui-text-field>
+    <div>
+      <mdui-button variant="filled" class="child" @click="msg_after = encodeTime(msg_before)">转时间</mdui-button>
+      <mdui-tooltip
+        content="时间戳是一个时间点的数字表示,它以Unix纪元时间(1970年1月1日 0点0分0秒)到当前时间的总秒数来表示"
+      >
+        <mdui-button variant="elevated" class="child" @click="msg_before = decodeTime(msg_after)">转时间戳</mdui-button>
+      </mdui-tooltip>
     </div>
-
-    <button
-      type="button"
-      @click="msg_after = encodeTime(msg_before)"
-      class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    >
-      转时间
-    </button>
-    <button
-      type="button"
-      @click="msg_before = decodeTime(msg_after)"
-      class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-      mdui-tooltip="{content: '时间戳是一个时间点的数字表示,它以Unix纪元时间(1970年1月1日 0点0分0秒)到当前时间的总秒数来表示'}"
-    >
-      转时间戳
-    </button>
-
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">时间</label>
-      <textarea v-model="msg_after" rows="5" class="mdui-textfield-input"></textarea>
-    </div>
+    <mdui-text-field
+      label="时间"
+      rows="5"
+      :value="msg_after"
+      @input="msg_after = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
   </div>
 </template>
 

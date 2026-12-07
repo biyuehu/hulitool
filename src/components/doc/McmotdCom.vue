@@ -1,65 +1,42 @@
 <template>
-  <div>
-    <div>
-      <label class="mdui-radio" style="margin-right: 5px;">
-        <input type="radio" v-model="type" value="be" name="type">
-        <i class="mdui-radio-icon"></i>
-        BE版
-      </label>
-      <label class="mdui-radio">
-        <input type="radio" v-model="type" value="je" name="type">
-        <i class="mdui-radio-icon"></i>
-        JAVA版
-      </label>
-    </div>
-    <div class="mdui-textfield">
-      <i class="mdui-icon material-icons mdui-text-color-lime-a700">computer</i>
-      <label class="mdui-textfield-label">域名/IP</label>
-      <input class="mdui-textfield-input" v-model="ip" maxlength="30" type="text">
-    </div>
-    <div class="mdui-textfield">
-      <i class="mdui-icon material-icons mdui-text-color-lime-a700">bug_report</i>
-      <label class="mdui-textfield-label">端口</label>
-      <input class="mdui-textfield-input" v-model="port" maxlength="6" type="text">
-    </div>
-    <div class="mdui-row-xs-1">
-      <div class="mdui-col">
-        <button
-          type="button"
-          @click="ip ? load() : tips(1)"
-          class="mdui-btn mdui-btn-block mdui-btn-dense mdui-color-theme-accent mdui-ripple"
-        >
-          点击查询
-        </button>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <mdui-radio-group :value="type" @change="type = ($event.target as HTMLInputElement).value as 'be' | 'je'">
+      <mdui-radio value="be">BE版</mdui-radio>
+      <mdui-radio value="je">JAVA版</mdui-radio>
+    </mdui-radio-group>
+    <mdui-text-field
+      label="域名/IP"
+      icon="computer"
+      :value="ip"
+      maxlength="30"
+      @input="ip = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <mdui-text-field
+      label="端口"
+      icon="bug_report"
+      :value="port"
+      maxlength="6"
+      @input="port = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <mdui-button full-width variant="filled" @click="ip ? load() : tips(1)">点击查询</mdui-button>
+    <mdui-card v-if="data" style="width: 100%; padding: 16px;">
+      <h4 style="margin: 0 0 8px;">查询结果</h4>
+      <div v-if="data.online">
+        {{ tips('服务器在线', 'lightgreen') }}
+        <span><strong>状态:</strong><span style="color: green;">在线</span><br></span>
+        <span><strong>域名/IP:</strong>{{ ip }}</span>
+        <span><strong>端口:</strong>{{ port || '默认' }}<br></span>
+        <span><strong>提示信息:</strong>{{ data.motd }}<br></span>
+        <span><strong>游戏版本:</strong>{{ data.version }}<br></span>
+        <span><strong>在线人数:</strong>{{ data.players_online }} / {{ data.players_max }}</span>
       </div>
-    </div>
-    <br>
-    <div v-if="data" class="mdui-card mdui-hoverable">
-      <div class="mdui-card-header mdui-row">
-        <div class="mdui-card-header-title">
-          <h4>查询结果</h4>
-        </div>
+      <div v-else>
+        {{ (tips('服务器离线!', 'red'), (data = null)) }}
+        状态:<span style="color: red;">离线</span><br>
+        <strong>域名/IP:</strong>{{ ip }}
+        <strong>端口:</strong>{{ port }}
       </div>
-      <div class="mdui-card-content">
-        <div v-if="data.online">
-          {{ tips('服务器在线', 'lightgreen') }}
-          <span><strong>状态:</strong><span class="mdui-text-color-green">在线</span><br></span>
-          <span><strong>域名/IP:</strong>{{ ip }}</span>
-          <span><strong>端口:</strong>{{ port || '默认' }}<br></span>
-          <span><strong>提示信息:</strong>{{ data.motd }}<br></span>
-          <span><strong>游戏版本:</strong>{{ data.version }}<br></span>
-          <span><strong>在线人数:</strong>{{ data.players_online }} / {{ data.players_max }}</span>
-        </div>
-        <div v-else>
-          {{ (tips('服务器离线!', 'red'), (data = null)) }}
-          状态:<span class="mdui-text-color-red">离线</span><br>
-          <strong>域名/IP:</strong>{{ ip }}
-          <strong>端口:</strong>{{ port }}
-        </div>
-      </div>
-      <br>
-      <div class="mdui-card-header-subtitle"></div>
-    </div>
+    </mdui-card>
   </div>
 </template>
 

@@ -7,25 +7,16 @@
         <img id="muyu" class="muyu" :class="{ 'muyu-click': isAnimation.muyu }" @click="click" src="@/assets/emuyu.png">
       </div>
     </div>
-    <div>
-      <input
-        style="margin-bottom: 10px;"
-        class="mdui-textfield-input"
-        v-model="autoTime"
-        type="text"
-        placeholder="自动点击间隔时间(0关闭) 单位:秒"
-      >
-      <button type="button" @click="setAutoTime" class="mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-ripple">
-        <i class="mdui-icon material-icons">timer</i>设置自动时间
-      </button>
-      <button
-        type="button"
-        style="margin-left: 10px;"
-        @click="emuyu = 0"
-        class="mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-ripple"
-      >
-        <i class="mdui-icon material-icons">clear</i>清除功德
-      </button>
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+      <mdui-text-field
+        label="自动点击间隔时间(0关闭) 单位:秒"
+        :value="String(autoTime)"
+        @input="autoTime = Number(($event.target as HTMLInputElement).value)"
+      ></mdui-text-field>
+      <div style="display: flex; gap: 10px;">
+        <mdui-button variant="filled" icon="timer" @click="setAutoTime">设置自动时间</mdui-button>
+        <mdui-button variant="elevated" icon="clear" @click="emuyu = 0">清除功德</mdui-button>
+      </div>
     </div>
   </div>
 </template>

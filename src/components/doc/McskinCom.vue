@@ -1,39 +1,24 @@
 <template>
-  <div>
-    <div class="mdui-textfield">
-      <i class="mdui-icon material-icons mdui-text-color-lime-a700">account_circle</i>
-      <label class="mdui-textfield-label">游戏ID</label>
-      <input class="mdui-textfield-input" v-model="name" maxlength="30" type="text">
-    </div>
-    <div class="mdui-row-xs-1">
-      <div class="mdui-col">
-        <button
-          type="button"
-          @click="name ? load() : tips(1)"
-          class="mdui-btn mdui-btn-block mdui-btn-dense mdui-color-theme-accent mdui-ripple"
-        >
-          让我查查！
-        </button>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <mdui-text-field
+      label="游戏ID"
+      icon="account_circle"
+      :value="name"
+      maxlength="30"
+      @input="name = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <mdui-button full-width variant="filled" @click="name ? load() : tips(1)">让我查查！</mdui-button>
+    <mdui-card v-if="data" style="width: 100%; padding: 16px;">
+      <h4 style="margin: 0 0 8px;">查询结果</h4>
+      <div>
+        <span>皮肤: <img :src="data.skin" alt="Minecraft 皮肤"><br></span>
+        <span>
+          披风:
+          <span v-if="data.cape"><img :src="data.cape" alt="Minecraft 披风"></span>
+          <span v-else>无</span><br>
+        </span>
       </div>
-    </div>
-    <br>
-    <div v-if="data" class="mdui-card mdui-hoverable">
-      <div class="mdui-card-header mdui-row">
-        <div class="mdui-card-header-title">
-          <h4>查询结果</h4>
-        </div>
-      </div>
-      <div class="mdui-card-content">
-        <div>
-          <span>皮肤: <img :src="data.skin"><br></span>
-          <span>
-            披风:
-            <span v-if="data.cape"><img :src="data.cape"></span>
-            <span v-else>无</span><br>
-          </span>
-        </div>
-      </div>
-    </div>
+    </mdui-card>
   </div>
 </template>
 

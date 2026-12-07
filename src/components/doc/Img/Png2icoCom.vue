@@ -1,24 +1,20 @@
 <template>
-  <label
-    mdui-tooltip="{content: '支持拖拽图片'}"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    ><i class="mdui-icon material-icons">file_upload</i>上传图片<input
-      accept="image/*"
-      type="file"
-      style="display: none;"
-      @change="onFileChange"
-    ></label
-  >
-  <button
-    type="button"
-    @click="download"
-    mdui-tooltip="{content: '将ICON下载到本地'}"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-  >
-    <i class="mdui-icon material-icons">file_download</i>下载图片
-  </button>
-  <div v-if="imageData">
-    <img :src="imageData">
+  <mdui-tooltip content="支持拖拽图片">
+    <mdui-button
+      variant="filled"
+      icon="file_upload"
+      class="child"
+      @click="($refs.fileInput as HTMLInputElement).click()"
+    >
+      上传图片
+    </mdui-button>
+  </mdui-tooltip>
+  <input ref="fileInput" accept="image/*" type="file" style="display: none;" @change="onFileChange">
+  <mdui-tooltip content="将ICON下载到本地">
+    <mdui-button variant="filled" icon="file_download" class="child" @click="download">下载图片</mdui-button>
+  </mdui-tooltip>
+  <div v-if="imageData" style="margin: 12px 0;">
+    <img :src="imageData" alt="ICO 转换预览图">
   </div>
 </template>
 

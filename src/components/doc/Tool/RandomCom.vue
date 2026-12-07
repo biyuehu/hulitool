@@ -1,50 +1,35 @@
 <template>
-  <div>
-    <div class="mdui-textfield">
-      <label class="mdui-textfield-label">最小值</label>
-      <input class="mdui-textfield-input" v-model="min" type="number">
-    </div>
-    <div class="mdui-textfield">
-      <label class="mdui-textfield-label">最大值</label>
-      <input class="mdui-textfield-input" v-model="max" type="number">
-    </div>
-    <div class="mdui-textfield">
-      <label class="mdui-textfield-label">生成数量</label>
-      <input class="mdui-textfield-input" v-model="nums" type="number">
-    </div>
-    <div>
-      <label class="mdui-checkbox">
-        <input type="checkbox" v-model="isrepeat">
-        <i class="mdui-checkbox-icon"></i>
-        允许重复
-      </label>
-    </div>
-    <div class="mdui-row-xs-1">
-      <div class="mdui-col">
-        <button
-          type="button"
-          @click="result = generateRandomNumbers(min, max, nums, isrepeat)"
-          class="mdui-btn mdui-btn-block mdui-btn-dense mdui-color-theme-accent mdui-ripple"
-        >
-          点击生成
-        </button>
-      </div>
-    </div>
-    <br>
-    <div class="mdui-card mdui-hoverable">
-      <div class="mdui-card-header mdui-row">
-        <div class="mdui-card-header-title">
-          <h4>生成结果</h4>
-        </div>
-      </div>
-      <div class="mdui-card-content">
-        <span v-for="num in result" :key="num">
-          {{ num }}<br>
-        </span>
-      </div>
-      <br>
-      <div class="mdui-card-header-subtitle"></div>
-    </div>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <mdui-text-field
+      label="最小值"
+      type="number"
+      :value="String(min)"
+      @input="min = Number(($event.target as HTMLInputElement).value)"
+    ></mdui-text-field>
+    <mdui-text-field
+      label="最大值"
+      type="number"
+      :value="String(max)"
+      @input="max = Number(($event.target as HTMLInputElement).value)"
+    ></mdui-text-field>
+    <mdui-text-field
+      label="生成数量"
+      type="number"
+      :value="String(nums)"
+      @input="nums = Number(($event.target as HTMLInputElement).value)"
+    ></mdui-text-field>
+    <mdui-checkbox :checked="isrepeat" @change="isrepeat = ($event.target as HTMLInputElement).checked"
+      >允许重复</mdui-checkbox
+    >
+    <mdui-button full-width variant="filled" @click="result = generateRandomNumbers(min, max, nums, isrepeat)"
+      >点击生成</mdui-button
+    >
+    <mdui-card style="width: 100%; padding: 16px;">
+      <h4 style="margin: 0 0 8px;">生成结果</h4>
+      <span v-for="num in result" :key="num">
+        {{ num }}<br>
+      </span>
+    </mdui-card>
   </div>
 </template>
 

@@ -6,7 +6,10 @@
 /* Vue */
 
 /* Mdui样式库 */
-import mdui from 'mdui'
+import 'mdui/mdui.css'
+import 'mdui'
+/* ElementPlus */
+import ElementPlus from 'element-plus'
 /* Pinia与持久化存储 */
 import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
@@ -14,9 +17,6 @@ import { createApp } from 'vue'
 import App from '@/App.vue'
 /* 路由 */
 import Router from '@/router'
-import '../node_modules/mdui/dist/css/mdui.css'
-/* ElementPlus */
-import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 /* 自制库 */
 import * as Func from '@/function'
@@ -29,7 +29,6 @@ const pinia = createPinia()
 
 /* Vue挂载对象与装载插件 */
 app.config.globalProperties.$func = Func
-app.config.globalProperties.$mdui = mdui
 app.use(Router)
 app.use(pinia)
 app.use(ElementPlus)

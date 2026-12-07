@@ -1,23 +1,15 @@
 <template>
-  <div class="mdui-text-center mdui-center">
-    <div class="mdui-text-valign" v-if="data">
+  <div style="text-align: center;">
+    <div v-if="data" style="margin-bottom: 16px;">
       <h2>
         <strong>{{ data.msg }}</strong>
       </h2>
-      <h4 v-if="data.from && data.from !== ' '" class="mdui-text-right mdui-text-color-{{ dataOther.color }}">
-        ——{{ data.from }}
-      </h4>
-      <h4 class="mdui-text-right mdui-text-color-">
+      <h4 v-if="data.from && data.from !== ' '" style="text-align: right;">——{{ data.from }}</h4>
+      <h4 style="text-align: right;">
         <small>类型:{{ data.type }}</small>
       </h4>
     </div>
-    <button
-      type="button"
-      @click="load()"
-      class="mdui-btn mdui-btn-raised mdui-btn-dense mdui-color-theme-accent mdui-ripple"
-    >
-      再来一句
-    </button>
+    <mdui-button variant="filled" @click="load()">再来一句</mdui-button>
   </div>
 </template>
 

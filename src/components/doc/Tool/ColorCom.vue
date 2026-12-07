@@ -1,15 +1,30 @@
 <template>
-  <div :style="`:root{--background-color2: red;}`">
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">十六进制</label>
-      <textarea v-model="msg_before" rows="5" class="mdui-textfield-input"></textarea>
-    </div>
-
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">RGB</label>
-      <textarea v-model="rgb.r" rows="1" type="number" class="mdui-textfield-input"></textarea>
-      <textarea v-model="rgb.g" rows="1" type="number" class="mdui-textfield-input"></textarea>
-      <textarea v-model="rgb.b" rows="1" type="number" class="mdui-textfield-input"></textarea>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <mdui-text-field
+      label="十六进制"
+      rows="3"
+      :value="msg_before"
+      @input="msg_before = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <div style="display: flex; gap: 10px;">
+      <mdui-text-field
+        label="R"
+        type="number"
+        :value="String(rgb.r)"
+        @input="rgb.r = Number(($event.target as HTMLInputElement).value)"
+      ></mdui-text-field>
+      <mdui-text-field
+        label="G"
+        type="number"
+        :value="String(rgb.g)"
+        @input="rgb.g = Number(($event.target as HTMLInputElement).value)"
+      ></mdui-text-field>
+      <mdui-text-field
+        label="B"
+        type="number"
+        :value="String(rgb.b)"
+        @input="rgb.b = Number(($event.target as HTMLInputElement).value)"
+      ></mdui-text-field>
     </div>
   </div>
 </template>

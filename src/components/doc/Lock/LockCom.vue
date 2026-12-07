@@ -1,38 +1,38 @@
 <template>
-  <div>
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">明文</label>
-      <textarea v-model="msg_before" rows="10" class="mdui-textfield-input"></textarea>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <mdui-text-field
+      label="明文"
+      rows="8"
+      :value="msg_before"
+      @input="msg_before = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <mdui-button variant="filled" @click="msg_after = encryptText(msg_before, type, key)">加密</mdui-button>
+      <mdui-button variant="elevated" @click="msg_before = decryptText(msg_after, type, key)">解密</mdui-button>
+      <mdui-select
+        :value="type"
+        @change="type = ($event.target as HTMLInputElement).value as LockLockType"
+        style="width: 140px;"
+      >
+        <mdui-menu-item value="AES">AES</mdui-menu-item>
+        <mdui-menu-item value="DES">DES</mdui-menu-item>
+        <mdui-menu-item value="Rabbit">Rabbit</mdui-menu-item>
+        <mdui-menu-item value="RC4">RC4</mdui-menu-item>
+        <mdui-menu-item value="RC4Drop">RC4Drop</mdui-menu-item>
+        <mdui-menu-item value="TripleDES">TripleDES</mdui-menu-item>
+      </mdui-select>
     </div>
-
-    <button
-      type="button"
-      @click="msg_after = encryptText(msg_before, type, key)"
-      class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    >
-      加密
-    </button>
-    <button
-      type="button"
-      @click="msg_before = decryptText(msg_after, type, key)"
-      class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-    >
-      解密
-    </button>
-    <select class="mdui-select" mdui-select="MD5" v-model="type" id="demo">
-      <option value="AES" selected>AES</option>
-      <option value="DES">DES</option>
-      <option value="Rabbit">Rabbit</option>
-      <option value="RC4">RC4</option>
-      <option value="RC4Drop">RC4Drop</option>
-      <option value="TripleDES">TripleDES</option>
-    </select>
-    <input class="mdui-textfield-input" v-model="key" type="text" placeholder="密钥">
-
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">密文</label>
-      <textarea v-model="msg_after" rows="10" class="mdui-textfield-input"></textarea>
-    </div>
+    <mdui-text-field
+      label="密钥"
+      :value="key"
+      @input="key = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <mdui-text-field
+      label="密文"
+      rows="8"
+      :value="msg_after"
+      @input="msg_after = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
   </div>
 </template>
 

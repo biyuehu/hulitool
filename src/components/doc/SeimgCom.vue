@@ -1,25 +1,23 @@
 <template>
-  <div class="mdui-text-center mdui-center">
-    <button
-      type="button"
-      @click="load()"
-      class="mdui-btn mdui-btn-raised mdui-btn-dense mdui-color-theme-accent mdui-ripple"
-      mdui-tooltip="{content: '首冲伤身哦~'}"
-    >
-      再来一张
-    </button>
+  <div style="text-align: center;">
+    <mdui-tooltip content="首冲伤身哦~">
+      <mdui-button variant="filled" @click="load()">再来一张</mdui-button>
+    </mdui-tooltip>
     <br>
-    <div class="mdui-text-valign" v-if="data.length > 0">
+    <div v-if="data.length > 0" style="margin-top: 12px;">
       <strong>
-        <div class="mdui-text-color-blue">画师:{{ data[0].author }} 画师ID:{{ data[0].uid }}</div>
-        <div class="mdui-text-color-green">PID:{{ data[0].pid }} 标题:{{ data[0].title }}</div>
-        <div class="mdui-text-color-orange">标签:<span v-for="tag of data[0].tags" :key="tag">{{ tag }}、</span></div>
+        <div style="color: #2196f3;">画师:{{ data[0].author }} 画师ID:{{ data[0].uid }}</div>
+        <div style="color: #4caf50;">PID:{{ data[0].pid }} 标题:{{ data[0].title }}</div>
+        <div style="color: #ff9800;">标签:<span v-for="tag of data[0].tags" :key="tag">{{ tag }}、</span></div>
       </strong>
       <a target="_blank" :href="data[0].url">
-        <img style="max-width: 95%; max-height: 590px;" class="mdui-center" :src="data[0].url">
-        <img style="max-width: 95%; max-height: 590px;" class="mdui-center" :src="data[0].url" alt="随机图片">
+        <img
+          style="max-width: 95%; max-height: 590px; display: block; margin: 8px auto;"
+          :src="data[0].url"
+          alt="随机图片"
+        >
       </a>
-      <h4 class="mdui-text-color-theme-accent">演示图片均为非R18!!!</h4>
+      <h4>演示图片均为非R18!!!</h4>
     </div>
   </div>
 </template>

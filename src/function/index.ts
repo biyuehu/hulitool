@@ -1,16 +1,17 @@
-import mdui from 'mdui'
+import { setTheme } from 'mdui/functions/setTheme.js'
+import { snackbar } from 'mdui/functions/snackbar.js'
 
 export const copyContent = (_proxy: object, content: string): void => {
   navigator.clipboard.writeText(content).then(
-    () => mdui.snackbar('复制成功'),
-    () => mdui.snackbar('复制失败'),
+    () => snackbar({ message: '复制成功' }),
+    () => snackbar({ message: '复制失败' }),
   )
 }
 
-export const tips = (code: number | string, color?: string): void => {
+export const tips = (code: number | string, _color?: string): void => {
   const msgMap: Record<number, string> = { 1: '缺少必要参数!', 2: '参数错误!', 3: '接口错误' }
   const msg = typeof code === 'number' ? (msgMap[code] ?? code) : code
-  mdui.snackbar(color ? `<span style="color:${color}">${msg}</span>` : String(msg))
+  snackbar({ message: String(msg) })
 }
 
 export const generateRandomString = (length: number): string => {
@@ -35,13 +36,6 @@ export const downloadImg = (imageBase64: string, filename: string): void => {
   window.URL.revokeObjectURL(url)
 }
 
-export const setThemeLayout = (classList: DOMTokenList, layout: string): void => {
-  classList.remove('mdui-theme-layout-auto', 'mdui-theme-layout-light', 'mdui-theme-layout-dark')
-  classList.add(
-    layout === 'auto'
-      ? 'mdui-theme-layout-auto'
-      : layout === 'dark'
-        ? 'mdui-theme-layout-dark'
-        : 'mdui-theme-layout-light',
-  )
+export const setThemeLayout = (_classList: DOMTokenList, layout: string): void => {
+  setTheme(layout === 'auto' ? 'auto' : layout === 'dark' ? 'dark' : 'light')
 }

@@ -1,63 +1,36 @@
 <template>
-  <div class="mdui-dialog" id="dialog-settings">
-    <div class="mdui-dialog-title">设置</div>
-    <div class="mdui-dialog-content">
-      <div class="mdui-textfield">
-        <label class="mdui-textfield-label">ChatGPT Skey</label>
-        <input class="mdui-textfield-input" v-model="settings.skey" type="text" placeholder="请输入Skey">
-      </div>
-      <div class="mdui-textfield">
-        <label class="mdui-textfield-label">背景图片</label>
-        <input class="mdui-textfield-input" v-model="settings.background" type="text" placeholder="请输入图片URL">
-      </div>
+  <mdui-dialog id="dialog-settings" headline="设置" close-on-overlay-click>
+    <div style="display: flex; flex-direction: column; gap: 16px; min-width: 300px;">
+      <mdui-text-field
+        label="ChatGPT Skey"
+        :value="settings.skey"
+        @input="settings.skey = ($event.target as HTMLInputElement).value"
+        placeholder="请输入Skey"
+      ></mdui-text-field>
+      <mdui-text-field
+        label="背景图片"
+        :value="settings.background"
+        @input="settings.background = ($event.target as HTMLInputElement).value"
+        placeholder="请输入图片URL"
+      ></mdui-text-field>
       <div>
-        <p class="mdui-typo-title">界面主题</p>
-        <label class="mdui-textfield">主题色</label>
-        <div class="mdui-row-xs-1 mdui-row-sm-2 mdui-row-md-4">
-          <div v-for="color in ThemeData.layout" :key="color" class="mdui-col">
-            <label class="mdui-radio mdui-m-b-1">
-              <input
-                v-model="settings.theme.layout"
-                @change="method.setThemeLayout()"
-                type="radio"
-                name="theme-layout"
-                :value="color.toLowerCase()"
-              >
-              <i class="mdui-radio-icon"></i>
-              {{ color === 'Time' ? '根据时间' : color }}
-            </label>
-          </div>
-        </div>
-        <label class="mdui-textfield mdui-text-color-theme">主色</label>
-        <form class="mdui-row-xs-1 mdui-row-sm-2 mdui-row-md-3">
-          <div v-for="color in ThemeData.primary" :key="color" :class="`mdui-col mdui-text-color-${handle(color)}`">
-            <label class="mdui-radio mdui-m-b-1">
-              <input v-model="settings.theme.primary" type="radio" name="theme-primary" :value="handle(color)">
-              <i class="mdui-radio-icon"></i>
-              {{ color }}
-            </label>
-          </div>
-        </form>
-        <label class="mdui-textfield mdui-text-color-accent">强调色</label>
-        <form class="mdui-row-xs-1 mdui-row-sm-2 mdui-row-md-3">
-          <div v-for="color in ThemeData.accent" :key="color" :class="`mdui-col mdui-text-color-${handle(color)}`">
-            <label class="mdui-radio mdui-m-b-1">
-              <input v-model="settings.theme.accent" type="radio" name="theme-accent" :value="handle(color)">
-              <i class="mdui-radio-icon"></i>
-              {{ color }}
-            </label>
-          </div>
-        </form>
+        <div style="font-weight: 600; margin-bottom: 8px;">界面主题</div>
+        <mdui-radio-group
+          :value="settings.theme.layout"
+          @change="
+            settings.theme.layout = ($event.target as HTMLInputElement).value;
+            method.setThemeLayout();
+          "
+        >
+          <mdui-radio v-for="color in ThemeData.layout" :key="color" :value="color.toLowerCase()">
+            {{ color === 'Time' ? '根据时间' : color }}
+          </mdui-radio>
+        </mdui-radio-group>
       </div>
     </div>
-    <div class="mdui-divider"></div>
-    <div class="mdui-dialog-actions">
-      <button type="button" class="mdui-btn mdui-ripple mdui-float-left" @click="mainStore.setDefaultTheme()">
-        恢复默认设置
-      </button>
-      <button type="button" class="mdui-btn mdui-ripple" mdui-dialog-confirm="" @click="tips('保存成功')">确定</button>
-    </div>
-  </div>
+    <mdui-button slot="action" variant="text" @click="mainStore.setDefaultTheme()">恢复默认设置</mdui-button>
+    <mdui-button slot="action" variant="tonal" @click="closeDialog">确定</mdui-button>
+  </mdui-dialog>
 </template>
 
 <script setup lang="ts">
@@ -69,8 +42,11 @@ import type { useMainStore } from '@/store'
 
 const settings = inject('settings') as ReturnType<typeof storeToRefs<ReturnType<typeof useMainStore>>>['settings']
 const mainStore = inject('mainStore') as ReturnType<typeof useMainStore>
-const handle = (string: string) => {
-  return string.toLowerCase().replace(' ', '-')
-}
 const method = inject('settingsMethod') as { setThemeLayout: () => void }
+
+const closeDialog = (): void => {
+  const dialog = document.getElementById('dialog-settings') as (HTMLElement & { open: boolean }) | null
+  if (dialog) dialog.open = false
+  tips('保存成功')
+}
 </script>

@@ -1,18 +1,17 @@
 <template>
-  <div>
-    <div v-if="progress" class="mdui-progress mdui-toolbar">
-      <div class="mdui-progress-indeterminate"></div>
+  <mdui-linear-progress
+    v-if="progress"
+    style="position: fixed; top: 0; left: 0; right: 0; z-index: 2000;"
+  ></mdui-linear-progress>
+  <div style="max-width: 1200px; margin: 24px auto; padding: 0 16px;">
+    <div class="mdui-prose">
+      <h3>
+        {{ dataDoc.name }}
+        <small v-if="dataDoc.descr"><br>{{ dataDoc.descr }}</small>
+      </h3>
     </div>
-    <div class="mdui-m-b-2 mdui-m-t-5 mdui-container">
-      <span class="mdui-typo">
-        <h3>
-          {{ dataDoc.name }}
-          <small v-if="dataDoc.descr"><br>{{ dataDoc.descr }}</small>
-        </h3>
-      </span>
-      <router-view />
-      <br>
-    </div>
+    <router-view />
+    <br>
   </div>
 </template>
 

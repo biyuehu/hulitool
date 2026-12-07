@@ -6,28 +6,11 @@
     :tab-size="4"
     :extensions="extensions"
   /><br>
-  <button
-    type="button"
-    @click="code ? (code = formatHtml(code)) : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-  >
-    格式化
-  </button>
-  <button
-    type="button"
-    @click="code ? (code = zipHtml(code)) : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    mdui-tooltip="{content: '将代码压缩成一行'}"
-  >
-    压缩
-  </button>
-  <button
-    type="button"
-    @click="copyContent(proxy!, code)"
-    class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-  >
-    复制
-  </button>
+  <mdui-button variant="filled" class="child" @click="code ? (code = formatHtml(code)) : tips(1)">格式化</mdui-button>
+  <mdui-tooltip content="将代码压缩成一行">
+    <mdui-button variant="filled" class="child" @click="code ? (code = zipHtml(code)) : tips(1)">压缩</mdui-button>
+  </mdui-tooltip>
+  <mdui-button variant="elevated" class="child" @click="copyContent(proxy!, code)">复制</mdui-button>
 </template>
 
 <script setup lang="ts">

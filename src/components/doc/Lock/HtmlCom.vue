@@ -1,29 +1,21 @@
 <template>
-  <div>
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">转义前</label>
-      <textarea v-model="msg_before" rows="10" class="mdui-textfield-input"></textarea>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <mdui-text-field
+      label="转义前"
+      rows="8"
+      :value="msg_before"
+      @input="msg_before = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <div>
+      <mdui-button variant="filled" class="child" @click="msg_after = encodeHtml(msg_before)">转义</mdui-button>
+      <mdui-button variant="elevated" class="child" @click="msg_before = decodeHtml(msg_after)">去转义</mdui-button>
     </div>
-
-    <button
-      type="button"
-      @click="msg_after = encodeHtml(msg_before)"
-      class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    >
-      转义
-    </button>
-    <button
-      type="button"
-      @click="msg_before = decodeHtml(msg_after)"
-      class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-    >
-      去转义
-    </button>
-
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">转义后</label>
-      <textarea v-model="msg_after" rows="10" class="mdui-textfield-input"></textarea>
-    </div>
+    <mdui-text-field
+      label="转义后"
+      rows="8"
+      :value="msg_after"
+      @input="msg_after = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
   </div>
 </template>
 

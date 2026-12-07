@@ -1,51 +1,35 @@
 <template>
-  <div style="margin-top: 20px;">
-    <card class="mdui-card mdui-hoverable">
-      <div class="mdui-card-header-title">
-        <h4 class="mdui-text-color-theme-accent">
-          <strong>番茄工作法</strong>
-        </h4>
-      </div>
-      <div class="mdui-card-content container">
-        <div class="mdui-textfield">
-          <label class="mdui-textfield-label">番茄时长（分钟）</label>
-          <input class="mdui-textfield-input" v-model="tomatoDuration" maxlength="6" type="number">
-        </div>
-        <div class="mdui-textfield">
-          <label class="mdui-textfield-label">休息时长(分钟)</label>
-          <input class="mdui-textfield-input" v-model="restDuration" maxlength="6" type="number">
-        </div>
-        <label style="margin-left: 10px;" class="mdui-checkbox">
-          <input type="checkbox" v-model="autoTomato">
-          <i class="mdui-checkbox-icon"></i>
+  <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px;">
+    <mdui-card style="width: 100%; padding: 16px;">
+      <h4 style="margin: 0 0 12px;"><strong>番茄工作法</strong></h4>
+      <div class="container" style="display: flex; flex-direction: column; gap: 12px;">
+        <mdui-text-field
+          label="番茄时长（分钟）"
+          type="number"
+          maxlength="6"
+          :value="String(tomatoDuration)"
+          @input="tomatoDuration = Number(($event.target as HTMLInputElement).value)"
+        ></mdui-text-field>
+        <mdui-text-field
+          label="休息时长(分钟)"
+          type="number"
+          maxlength="6"
+          :value="String(restDuration)"
+          @input="restDuration = Number(($event.target as HTMLInputElement).value)"
+        ></mdui-text-field>
+        <mdui-checkbox :checked="autoTomato" @change="autoTomato = ($event.target as HTMLInputElement).checked">
           自动开始下一个番茄
-        </label>
+        </mdui-checkbox>
       </div>
-      <div>
-        <button
-          type="button"
-          @click="startTomato"
-          v-if="!state"
-          class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-        >
-          <i class="mdui-icon material-icons">access_alarm</i>开始专注
-        </button>
-        <button
-          type="button"
-          @click="stopTomato()"
-          v-else
-          class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-        >
-          <i class="mdui-icon material-icons">stop</i>停止番茄
-        </button>
+      <div style="margin-top: 12px;">
+        <mdui-button v-if="!state" variant="filled" icon="access_alarm" @click="startTomato">开始专注</mdui-button>
+        <mdui-button v-else variant="elevated" icon="stop" @click="stopTomato()">停止番茄</mdui-button>
       </div>
-    </card>
+    </mdui-card>
 
-    <card class="mdui-card mdui-hoverable mdui-textfield">
-      <div class="mdui-card-header-title">
-        <h4 class="mdui-text-color-theme-accent"><strong>统计版</strong></h4>
-      </div>
-      <div class="mdui-card-content container">
+    <mdui-card style="width: 100%; padding: 16px;">
+      <h4 style="margin: 0 0 12px;"><strong>统计版</strong></h4>
+      <div class="container">
         <div>
           <span>已完成：{{ tomatoes }}</span>
         </div>
@@ -56,15 +40,11 @@
           <strong></strong>{{ displayTime }}
         </h1>
       </div>
-    </card>
+    </mdui-card>
 
-    <card class="mdui-card mdui-hoverable mdui-textfield">
-      <div class="mdui-card-header-title">
-        <h4 class="mdui-text-color-theme-accent">
-          <strong>什么是番茄？</strong>
-        </h4>
-      </div>
-      <div class="mdui-card-content container">
+    <mdui-card style="width: 100%; padding: 16px;">
+      <h4 style="margin: 0 0 12px;"><strong>什么是番茄？</strong></h4>
+      <div class="container">
         <i>番茄工作法是简单易行的时间管理方法。</i>
         <i
           >使用番茄工作法，选择一个待完成的任务，将番茄时间设为25分钟，专注工作，中途不允许做任何与该任务无关的事，直到番茄时钟响起，然后进行短暂休息一下（5分钟就行），然后再开始下一个番茄。每4个番茄时段多休息一会儿。</i
@@ -80,7 +60,7 @@
         <li>开始下一个番茄钟，继续该任务。一直循环下去，直到完成该任务，并在列表里将该任务划掉。</li>
         <li>每四个番茄钟后，休息25分钟。</li>
 
-        <h5 class="mdui-text-color-red">注意事项</h5>
+        <h5 style="color: red;">注意事项</h5>
         <li>在某个番茄钟的过程里，如果突然想起要做什么事情</li>
         <li>
           非得马上做不可的话，停止这个番茄钟并宣告它作废（哪怕还剩5分钟就结束了），去完成这件事情，之后再重新开始同一个番茄钟；
@@ -89,7 +69,7 @@
           不是必须马上去做的话，在列表里该项任务后面标记一个逗号（表示打扰），并将这件事记在另一个列表里（比如叫“计划外事件”），然后接着完成这个番茄钟。
         </li>
       </div>
-    </card>
+    </mdui-card>
   </div>
 </template>
 

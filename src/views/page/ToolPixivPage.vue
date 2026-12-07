@@ -1,162 +1,106 @@
 <template>
-  <div id="body" class="mdui-theme-primary-pink mdui-loaded">
-    <div class="mdui-progress" style="position: fixed;" v-show="progress">
-      <div class="mdui-progress-indeterminate"></div>
-    </div>
-    <div style="position: fixed;" class="mdui-toolbar mdui-text-color-white-icon">
-      <div class="mdui-toolbar-spacer"></div>
-      <button
-        type="button"
-        @click="mdui.alert(`使用 '|' 间隔符可进行多个TAG查询<br>如: 少女|白丝|长发 `)"
-        class="mdui-btn mdui-btn-icon"
-        mdui-tooltip="{content:'Help'}"
-      >
-        <i class="mdui-icon material-icons">live_help</i>
-      </button>
-      <a
-        href="https://pic.imgdb.cn/item/63facaf0f144a0100780a66f.png"
-        target="_blank"
-        class="mdui-btn mdui-btn-icon"
-        mdui-tooltip="{content:'BGImage'}"
-        ><i class="mdui-icon material-icons">image</i></a
-      >
-      <a href="/" class="mdui-btn mdui-btn-icon" mdui-tooltip="{content:'Home'}"
-        ><i class="mdui-icon material-icons">home</i></a
-      >
+  <div id="body">
+    <mdui-linear-progress
+      v-show="progress"
+      style="position: fixed; top: 0; left: 0; right: 0; z-index: 2000;"
+    ></mdui-linear-progress>
+    <div style="position: fixed; top: 8px; right: 16px; display: flex; gap: 4px; z-index: 1000; color: white;">
+      <mdui-tooltip content="Help">
+        <mdui-button-icon
+          icon="live_help"
+          @click="alert({ headline: '提示', description: `使用 '|' 间隔符可进行多个TAG查询\n如: 少女|白丝|长发` })"
+        ></mdui-button-icon>
+      </mdui-tooltip>
+      <mdui-tooltip content="BGImage">
+        <mdui-button-icon
+          icon="image"
+          href="https://pic.imgdb.cn/item/63facaf0f144a0100780a66f.png"
+          target="_blank"
+        ></mdui-button-icon>
+      </mdui-tooltip>
+      <mdui-tooltip content="Home">
+        <mdui-button-icon icon="home" href="/"></mdui-button-icon>
+      </mdui-tooltip>
     </div>
 
-    <div style="padding-top: 20vh;">
-      <div class="mdui-container-fluid mdui-typo">
-        <div class="app-title mdui-typo-display-3 mdui-text-center mdui-text-color-white mdui-hidden-sm-down">
-          Pixiv Search
-        </div>
+    <div style="padding-top: 20vh; max-width: 720px; margin: 0 auto; padding-left: 16px; padding-right: 16px;">
+      <div class="app-title" style="font-size: 3rem; text-align: center; color: white;">Pixiv Search</div>
+      <div style="margin-top: 32px; display: flex; align-items: center; gap: 8px;">
+        <mdui-text-field
+          style="flex: 1;"
+          label="Search Pixiv images"
+          :value="keyword"
+          @input="keyword = ($event.target as HTMLInputElement).value"
+          @blur="keyword && getImgsData()"
+          @keyup.enter="keyword && getImgsData()"
+          clearable
+        ></mdui-text-field>
+        <mdui-button variant="filled" @click="keyword && getImgsData()">Search</mdui-button>
+      </div>
+      <div v-if="searchError" style="color: #ff8a80; margin-top: 8px; text-shadow: 1px 1px 2px #000;">
+        Cannot find in need
+      </div>
+      <div v-show="resultData.length > 0" style="margin-top: 32px;">
         <div
-          class="app-title mdui-typo-display-2 mdui-text-center mdui-text-color-white mdui-hidden-md-up mdui-hidden-xs"
+          style="display: flex; justify-content: space-between; align-items: center; color: white; margin-bottom: 12px;"
         >
-          Pixiv Search
+          <h3 class="app-title" style="margin: 0;">result</h3>
+          <mdui-button variant="text" style="color: white;" @click="resultData = []">Clear</mdui-button>
         </div>
-        <div class="app-title mdui-typo-display-1 mdui-text-center mdui-text-color-white mdui-hidden-sm-up">
-          Pixiv Search
-        </div>
-        <div class="mdui-row mdmdui-textfield-invalidui-row-gapless mdui-m-t-5">
-          <div
-            id="pixiv-div"
-            class="mdui-textfield-has-bottom mdui-center mdui-col-lg-5 mdui-col-md-6 mdui-col-sm-10 mdui-col-xs-11"
-            style="float: none;"
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <mdui-card
+            v-for="item in resultData"
+            :key="item.url"
+            style="width: 100%; padding: 16px; background-color: rgba(255, 255, 255, 0.9); display: flex; gap: 16px; align-items: center; flex-wrap: wrap;"
           >
-            <input
-              @blur="keyword && getImgsData()"
-              v-model="keyword"
-              class="mdui-textfield-input mdui-text-color-white mdui-p-r-4"
-              type="text"
-              placeholder="Seach Pixiv images"
-            >
-            <div class="mdui-textfield-error" style="text-shadow: 1px 1px 2px #bbb;">Cannot find in need</div>
-            <button
-              type="button"
-              style="position: absolute; right: 0; top: 0;"
-              @click="keyword = ''"
-              class="mdui-btn mdui-btn-icon mdui-ripple mdui-btn-dense"
-            >
-              <i class="mdui-icon material-icons mdui-text-color-white-icon">close</i>
-            </button>
-          </div>
-        </div>
-        <div class="mdui-row mdui-row-gapless mdui-m-t-5" v-show="resultData.length > 0">
-          <div
-            class="mdui-textfield-has-bottom mdui-center mdui-col-lg-5 mdui-col-md-6 mdui-col-sm-10 mdui-col-xs-11"
-            style="float: none;"
-          >
-            <div class="mdui-text-color-white">
-              <h3 class="app-title" style="display: inline;">result</h3>
-              <button
-                type="button"
-                @click="resultData = []"
-                class="mdui-btn mdui-ripple mdui-btn-dense mdui-float-right"
-              >
-                Clear
-              </button>
+            <a target="_blank" :href="item.url">
+              <img :style="{ 'max-height': '300px', width: item.width }" :src="item.url" alt="Pixiv 插画">
+            </a>
+            <div>
+              <div>PID: {{ item.pid }}</div>
+              <div>Title: {{ item.title }}</div>
+              <div>Author: {{ item.author }}</div>
+              <div>R18: {{ item.r18 ? 'Yes' : 'No' }}</div>
             </div>
-            <div class="mdui-m-t-1">
-              <table class="mdui-table mdui-table-hoverable" style="background-color: rgba(255, 255, 255, 0.9);">
-                <thead>
-                  <tr v-for="item in resultData" :key="item.url">
-                    <th>
-                      <a target="_blank" :href="item.url"
-                        ><img :style="{ 'max-height': '300px', width: item.width }" :src="item.url" alt="Pixiv 插画"></a
-                      >
-                    </th>
-                    <th>
-                      <span>PID: {{ item.pid }}<br></span>
-                      <span>Title: {{ item.title }}<br></span>
-                      <span>Author: {{ item.author }}<br></span>
-                      <span>R18: {{ item.r18 ? 'Yes' : 'No' }}</span>
-                    </th>
-                  </tr>
-                </thead>
-              </table>
-            </div>
-          </div>
+          </mdui-card>
         </div>
       </div>
     </div>
-    <div id="footer" class="mdui-typo-caption mdui-p-b-1 mdui-text-color-white-secondary mdui-text-center">
+    <div
+      id="footer"
+      style="padding-bottom: 8px; color: rgba(255, 255, 255, 0.7); text-align: center; font-size: 0.75rem;"
+    >
       Made with 🦊 by
-      <a target="_blank" class="mdui-text-color-theme" style="text-decoration: none;" href="https://github.com/biyuehu"
-        >Himeno</a
-      >
+      <a target="_blank" style="color: white; text-decoration: none;" href="https://github.com/biyuehu">Himeno</a>
     </div>
-    <div
-      class="mdui-tooltip"
-      style="transform-origin: center top; top: 28px; left: 1534px; margin-left: -26px; margin-top: 38px;"
-    >
-      背景图
-    </div>
-    <div
-      class="mdui-tooltip"
-      style="transform-origin: center top; top: 28px; left: 1586px; margin-left: -25.5px; margin-top: 38px;"
-    >
-      Github
-    </div>
-    <div id="sc-translator-shadow" style="all: initial;"></div>
   </div>
 </template>
 
 <script setup lang="ts">
-import mdui from 'mdui'
+import { alert } from 'mdui/functions/alert.js'
+import { snackbar } from 'mdui/functions/snackbar.js'
 import { ref } from 'vue'
 import { getSeimg, type SeimgItem } from '@/http'
 
-const showPixivError = (element: Element, state: boolean) => {
-  if (!state) element.classList.value += 'mdui-textfield-invalid'
-  else element.classList.value.replace('mdui-textfield-invalid', '')
-}
-
-const showPixivMessage = (message: string) => {
-  mdui.snackbar(
-    `${message}<a href="javascript:void(0)" class="mdui-snackbar-action mdui-btn mdui-ripple mdui-ripple-white">Retry</a>`,
-  )
-}
-
 const keyword = ref<string>(''),
   progress = ref<boolean>(false),
+  searchError = ref<boolean>(false),
   resultData = ref<SeimgItem[]>([])
 
 const getImgsData = () => {
   progress.value = true
+  searchError.value = false
   getSeimg({ r18: 2, tag: keyword.value })
     .then((res) => {
       if (res.length > 0 && res[0].pid !== null) resultData.value.push(res[0])
-      else showError(false)
+      else searchError.value = true
       progress.value = false
     })
     .catch((err) => {
-      showPixivMessage(`Error: ${err}`)
+      snackbar({ message: `Error: ${err}`, action: 'Retry' })
       progress.value = false
     })
 }
-
-const showError = (state: boolean) => showPixivError(<Element>document.querySelector('#pixiv-div'), state)
 </script>
 
 <style scoped>

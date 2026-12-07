@@ -1,42 +1,46 @@
 <template>
-  <div>
-    <div class="mdui-chip">
-      <span class="mdui-chip-icon mdui-color-amber-accent"><i class="mdui-icon material-icons">info_outline</i></span
-      ><span class="mdui-chip-title">哈希计算是不可逆的</span>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <div>
+      <mdui-chip icon="info_outline">哈希计算是不可逆的</mdui-chip>
     </div>
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">明文</label>
-      <textarea v-model="msg" rows="5" class="mdui-textfield-input"></textarea>
+    <mdui-text-field
+      label="明文"
+      rows="5"
+      :value="msg"
+      @input="msg = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <mdui-button variant="filled" @click="msg_after = hashText(msg, type, key)">处理</mdui-button>
+      <mdui-select
+        :value="type"
+        @change="type = ($event.target as HTMLInputElement).value as HashType"
+        style="width: 140px;"
+      >
+        <mdui-menu-item value="MD5">MD5</mdui-menu-item>
+        <mdui-menu-item value="SHA1">SHA1</mdui-menu-item>
+        <mdui-menu-item value="SHA224">SHA224</mdui-menu-item>
+        <mdui-menu-item value="SHA256">SHA256</mdui-menu-item>
+        <mdui-menu-item value="SHA384">SHA384</mdui-menu-item>
+        <mdui-menu-item value="SHA512">SHA512</mdui-menu-item>
+        <mdui-menu-item value="SHA3">SHA3</mdui-menu-item>
+        <mdui-menu-item value="RIPEMD160">RIPEMD160</mdui-menu-item>
+      </mdui-select>
+      <mdui-tooltip content="使用密钥">
+        <mdui-checkbox :checked="hmac" @change="hmac = ($event.target as HTMLInputElement).checked">Hmac</mdui-checkbox>
+      </mdui-tooltip>
     </div>
-
-    <button
-      type="button"
-      @click="msg_after = hashText(msg, type, key)"
-      class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    >
-      处理
-    </button>
-    <select class="mdui-select" mdui-select="MD5" v-model="type" id="demo">
-      <option value="MD5" selected>MD5</option>
-      <option value="SHA1">SHA1</option>
-      <option value="SHA224">SHA224</option>
-      <option value="SHA256">SHA256</option>
-      <option value="SHA384">SHA384</option>
-      <option value="SHA512">SHA512</option>
-      <option value="SHA3">SHA3</option>
-      <option value="RIPEMD160">RIPEMD160</option>
-    </select>
-    <label style="margin-left: 10px;" class="mdui-checkbox" mdui-tooltip="{content: '使用密钥'}">
-      <input type="checkbox" v-model="hmac">
-      <i class="mdui-checkbox-icon"></i>
-      Hmac
-    </label>
-    <input v-if="hmac" class="mdui-textfield-input" v-model="key" type="text" placeholder="密钥">
-
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">哈希值</label>
-      <textarea v-model="msg_after" rows="5" class="mdui-textfield-input"></textarea>
-    </div>
+    <mdui-text-field
+      v-if="hmac"
+      label="密钥"
+      :value="key"
+      @input="key = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <mdui-text-field
+      label="哈希值"
+      rows="5"
+      :value="msg_after"
+      @input="msg_after = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
   </div>
 </template>
 

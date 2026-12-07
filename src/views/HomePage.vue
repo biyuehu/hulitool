@@ -4,40 +4,28 @@
 
     <h4>欢迎来到<strong style="color: aquamarine;">HULITOOL*工具箱</strong></h4>
 
-    <div>
-      <button
-        type="button"
-        class="huli-button-blue mdui-btn mdui-btn-raised mdui-ripple"
-        mdui-dialog="{target: '#sponsor'}"
-      >
-        <strong><i class="mdui-icon material-icons">attach_money</i> 打赏一下</strong>
-      </button><br>
-      <router-link style="margin-top: 10px;" class="huli-button-blue mdui-btn mdui-btn-raised mdui-ripple" to="/about"
-        ><strong><i class="mdui-icon material-icons">info_outline</i> 关于项目</strong></router-link
-      >
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+      <mdui-button variant="elevated" icon="attach_money" @click="sponsorOpen = true">打赏一下</mdui-button>
+      <mdui-button variant="elevated" icon="info_outline" @click="router.push('/about')">关于项目</mdui-button>
     </div>
 
-    <div class="mdui-dialog" id="sponsor" style="display: block; top: 545px; height: 189px;">
-      <div class="mdui-dialog-title">Sponsor</div>
-      <button
-        type="button"
-        @click="copyContent(proxy!, data.btc)"
-        class="mdui-dialog-content"
-        style="height: 69px; width: 100%; border: 0; background: transparent; text-align: left;"
-      >
-        BTC地址:
-        <mark mdui-tooltip="{content: '点击复制'}">{{ data.btc }}</mark>
-      </button>
-      <div class="mdui-dialog-actions">
-        <button type="button" class="mdui-btn mdui-ripple" mdui-dialog-confirm="">OK</button>
-      </div>
-    </div>
+    <mdui-dialog :open="sponsorOpen" headline="Sponsor" close-on-overlay-click @close="sponsorOpen = false">
+      <mdui-tooltip content="点击复制">
+        <mdui-button variant="text" @click="copyContent(proxy!, data.btc)">BTC地址: {{ data.btc }}</mdui-button>
+      </mdui-tooltip>
+      <mdui-button slot="action" variant="tonal" @click="sponsorOpen = false">OK</mdui-button>
+    </mdui-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { type ComponentInternalInstance, getCurrentInstance } from 'vue'
+import { type ComponentInternalInstance, getCurrentInstance, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { copyContent } from '@/function'
+
+const router = useRouter()
+const sponsorOpen = ref(false)
+
 import data from '@/json/AboutData.json'
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance

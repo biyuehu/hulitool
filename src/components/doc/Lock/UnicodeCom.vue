@@ -1,43 +1,40 @@
 <template>
-  <div>
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">编码前</label>
-      <textarea v-model="msg_before" rows="10" class="mdui-textfield-input"></textarea>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <mdui-text-field
+      label="编码前"
+      rows="8"
+      :value="msg_before"
+      @input="msg_before = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <mdui-button variant="filled" @click="msg_after = encodeUnicode(msg_before, 0, false, allcode)">编码</mdui-button>
+      <mdui-button variant="elevated" @click="msg_before = decodeUnicode(msg_after)">解码</mdui-button>
+      <mdui-select
+        :value="String(type)"
+        @change="type = Number(($event.target as HTMLInputElement).value) as 0 | 1"
+        style="width: 120px;"
+      >
+        <mdui-menu-item value="0">\u____</mdui-menu-item>
+        <mdui-menu-item value="1" disabled>&#____;</mdui-menu-item>
+      </mdui-select>
+      <mdui-tooltip content="默认只编码非ASCLL字符">
+        <mdui-checkbox :checked="allcode" @change="allcode = ($event.target as HTMLInputElement).checked"
+          >全部编码</mdui-checkbox
+        >
+      </mdui-tooltip>
+      <mdui-checkbox
+        v-if="type === 1"
+        :checked="decimal"
+        @change="decimal = ($event.target as HTMLInputElement).checked"
+        >十进制编码</mdui-checkbox
+      >
     </div>
-
-    <button
-      type="button"
-      @click="msg_after = encodeUnicode(msg_before, 0, false, allcode)"
-      class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    >
-      编码
-    </button>
-    <button
-      type="button"
-      @click="msg_before = decodeUnicode(msg_after /* , type, decimal */)"
-      class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-    >
-      解码
-    </button>
-    <select class="mdui-select" mdui-select="\u____" v-model="type" id="demo">
-      <option value="0" selected>\u____</option>
-      <option value="1" disabled>&#____;</option>
-    </select>
-    <label style="margin-left: 10px;" class="mdui-checkbox" mdui-tooltip="{content: '默认只编码非ASCLL字符'}">
-      <input type="checkbox" v-model="allcode">
-      <i class="mdui-checkbox-icon"></i>
-      全部编码
-    </label>
-    <label v-if="type === 1" style="margin-left: 10px;" class="mdui-checkbox">
-      <input type="checkbox" v-model="decimal">
-      <i class="mdui-checkbox-icon"></i>
-      十进制编码
-    </label>
-
-    <div class="mdui-textfield mdui-textfield-not-empty">
-      <label class="mdui-textfield-label">编码后</label>
-      <textarea v-model="msg_after" rows="10" class="mdui-textfield-input"></textarea>
-    </div>
+    <mdui-text-field
+      label="编码后"
+      rows="8"
+      :value="msg_after"
+      @input="msg_after = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
   </div>
 </template>
 

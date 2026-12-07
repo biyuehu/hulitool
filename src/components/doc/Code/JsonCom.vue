@@ -6,52 +6,20 @@
     :tab-size="4"
     :extensions="extensions"
   /><br>
-  <button
-    type="button"
-    @click="code ? checkJson(code) : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-    mdui-tooltip="{content: '检查JSON格式是否正确'}"
-  >
-    校验
-  </button>
-  <button
-    type="button"
-    @click="code ? code : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-    mdui-tooltip="{content: '将值里的字符进行Unicode编码'}"
-  >
-    编码
-  </button>
-  <button
-    type="button"
-    @click="code ? code : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
-    mdui-tooltip="{content: '从Unicode解码'}"
-  >
-    解码
-  </button>
-  <button
-    type="button"
-    @click="code ? (code = formatJson(code)) : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-  >
-    格式化
-  </button>
-  <button
-    type="button"
-    @click="code ? (code = zipJson(code)) : tips(1)"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-    mdui-tooltip="{content: '将代码压缩成一行'}"
-  >
-    压缩
-  </button>
-  <button
-    type="button"
-    @click="copyContent(proxy!, code)"
-    class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
-  >
-    复制
-  </button>
+  <mdui-tooltip content="检查JSON格式是否正确">
+    <mdui-button variant="elevated" class="child" @click="code ? checkJson(code) : tips(1)">校验</mdui-button>
+  </mdui-tooltip>
+  <mdui-tooltip content="将值里的字符进行Unicode编码">
+    <mdui-button variant="elevated" class="child" @click="code ? code : tips(1)">编码</mdui-button>
+  </mdui-tooltip>
+  <mdui-tooltip content="从Unicode解码">
+    <mdui-button variant="elevated" class="child" @click="code ? code : tips(1)">解码</mdui-button>
+  </mdui-tooltip>
+  <mdui-button variant="filled" class="child" @click="code ? (code = formatJson(code)) : tips(1)">格式化</mdui-button>
+  <mdui-tooltip content="将代码压缩成一行">
+    <mdui-button variant="filled" class="child" @click="code ? (code = zipJson(code)) : tips(1)">压缩</mdui-button>
+  </mdui-tooltip>
+  <mdui-button variant="filled" class="child" @click="copyContent(proxy!, code)">复制</mdui-button>
 </template>
 
 <script setup lang="ts">

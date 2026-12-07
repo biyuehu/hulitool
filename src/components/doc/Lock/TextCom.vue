@@ -7,14 +7,14 @@
 
     <button
       type="button"
-      @click="msg_after = LockTextCom.encode(msg_before)"
+      @click="msg_after = encodeText(msg_before)"
       class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
     >
       转义
     </button>
     <button
       type="button"
-      @click="msg_before = LockTextCom.decode(msg_after)"
+      @click="msg_before = decodeText(msg_after)"
       class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
     >
       去转义
@@ -29,7 +29,21 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { LockTextCom } from '@/function'
+
+const replaceByMap = (code: string, map: Record<string, string>, pattern: RegExp): string =>
+  code.length === 0 ? '' : code.replace(pattern, (m) => map[m])
+const encodeText = (code: string): string =>
+  replaceByMap(
+    code,
+    { '\\': '\\\\', '\r': '\\r', '\n': '\\n', '\t': '\\t', '\b': '\\b', '"': '\\"', "'": "\\'" },
+    /[\\\r\n\t\b"']/g,
+  )
+const decodeText = (code: string): string =>
+  replaceByMap(
+    code,
+    { '\\r': '\r', '\\n': '\n', '\\t': '\t', '\\b': '\b', '\\\\': '\\', '\\"': '"', "\\'": "'" },
+    /\\[rntb\\'"]/g,
+  )
 
 const msg_before = ref(`[
     {

@@ -40,7 +40,7 @@ import {
 import { useRoute } from 'vue-router'
 import HeaderCom from '@/components/HeaderCom.vue'
 import SettingsCom from '@/components/SettingsCom.vue'
-import { App } from '@/function'
+import { setThemeLayout } from '@/function'
 
 import { useMainStore } from '@/store'
 
@@ -60,13 +60,13 @@ const { proxy } = <ComponentInternalInstance>getCurrentInstance()
 const mainStore = useMainStore()
 const { settings } = storeToRefs(mainStore)
 onMounted(() =>
-  App.setThemeLayout((<ComponentPublicInstance>proxy).$el.offsetParent.classList, settings.value.theme.layout),
+  setThemeLayout((<ComponentPublicInstance>proxy).$el.offsetParent.classList, settings.value.theme.layout),
 )
 provide('settings', settings)
 provide('mainStore', mainStore)
 provide('settingsMethod', {
   setThemeLayout: () =>
-    App.setThemeLayout(
+    setThemeLayout(
       (<ComponentPublicInstance>proxy).$el.offsetParent.classList,
       settings.value.theme
         .layout /* === 'light' ? settings.value.theme.primary.toLowerCase().replace(' ', '') : settings.value.theme.layout */,

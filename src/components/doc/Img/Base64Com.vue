@@ -28,14 +28,22 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { generateRandomString, ImgBase64Com, type obj, tips } from '@/function'
+import { downloadImg, generateRandomString, type obj, tips } from '@/function'
+
+const imgToBase64 = (imgFile: Blob): Promise<string | ArrayBuffer | null> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.readAsDataURL(imgFile)
+    reader.onload = () => resolve(reader.result)
+    reader.onerror = (err) => reject(err)
+  })
 
 const imageData = ref()
 
 const onFileChange = (event: Event) => {
   const file = (event.target as obj).files[0] as Blob
 
-  ImgBase64Com.imgToBase64(file).then((base64) => {
+  imgToBase64(file).then((base64) => {
     imageData.value = base64
   })
 }
@@ -45,7 +53,7 @@ const download = () => {
     tips('请先写入URI/Base64数据！', 'orange')
     return
   }
-  ImgBase64Com.downloadImg(imageData.value, `base64_${generateRandomString(5)}.png`)
+  downloadImg(imageData.value, `base64_${generateRandomString(5)}.png`)
 }
 </script>
 

@@ -123,8 +123,18 @@
 <script setup lang="ts">
 import mdui from 'mdui'
 import { ref } from 'vue'
-import { ToolPixivPage } from '@/function'
 import { getSeimg, type SeimgItem } from '@/http'
+
+const showPixivError = (element: Element, state: boolean) => {
+  if (!state) element.classList.value += 'mdui-textfield-invalid'
+  else element.classList.value.replace('mdui-textfield-invalid', '')
+}
+
+const showPixivMessage = (message: string) => {
+  mdui.snackbar(
+    `${message}<a href="javascript:void(0)" class="mdui-snackbar-action mdui-btn mdui-ripple mdui-ripple-white">Retry</a>`,
+  )
+}
 
 const keyword = ref<string>(''),
   progress = ref<boolean>(false),
@@ -139,12 +149,12 @@ const getImgsData = () => {
       progress.value = false
     })
     .catch((err) => {
-      ToolPixivPage.showMessage(`Error: ${err}`)
+      showPixivMessage(`Error: ${err}`)
       progress.value = false
     })
 }
 
-const showError = (state: boolean) => ToolPixivPage.showError(<Element>document.querySelector('#pixiv-div'), state)
+const showError = (state: boolean) => showPixivError(<Element>document.querySelector('#pixiv-div'), state)
 </script>
 
 <style scoped>

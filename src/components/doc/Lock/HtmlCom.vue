@@ -7,14 +7,14 @@
 
     <button
       type="button"
-      @click="msg_after = LockHtmlCom.encode(msg_before)"
+      @click="msg_after = encodeHtml(msg_before)"
       class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
     >
       转义
     </button>
     <button
       type="button"
-      @click="msg_before = LockHtmlCom.decode(msg_after)"
+      @click="msg_before = decodeHtml(msg_after)"
       class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
     >
       去转义
@@ -29,7 +29,21 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { LockHtmlCom } from '@/function'
+
+const replaceByMap = (code: string, map: Record<string, string>, pattern: RegExp): string =>
+  code.length === 0 ? '' : code.replace(pattern, (m) => map[m])
+const encodeHtml = (code: string): string =>
+  replaceByMap(
+    code,
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', ' ': '&nbsp;', "'": '&#39;', '"': '&quot;' },
+    /[&<> '"]/g,
+  )
+const decodeHtml = (code: string): string =>
+  replaceByMap(
+    code,
+    { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&nbsp;': ' ', '&#39;': "'", '&quot;': '"' },
+    /&(amp|lt|gt|nbsp|#39|quot);/g,
+  )
 
 const msg_before = ref('<body><a href="https://链接地址.com">点我跳转</a></body>'),
   msg_after = ref('')

@@ -21,16 +21,13 @@ export interface obj {
   [keyname: string]: any
 }
 
-
 export interface resType extends obj {
   code: number
   message?: string
   data?: string | number | boolean | null | any[] | obj
-  // data?: any,
 }
 
 export interface docType {
-  // id: number,
   type: string
   name: string
   descr?: string
@@ -77,8 +74,8 @@ export interface tiebaData {
 
 export interface mcskinData {
   skin: string
-  cape: string | null
-  avatar: string | null
+  cape?: string
+  avatar?: string
 }
 
 export interface lrcType {
@@ -88,19 +85,9 @@ export interface lrcType {
 
 export interface toolUaType {
   ua: string
-  browser: {
-    name: string
-    version: string
-    major: string
-  }
-  engine: {
-    name: string
-    version: string
-  }
-  os: {
-    name: string
-    version: string
-  }
+  browser: { name: string; version: string; major: string }
+  engine: { name: string; version: string }
+  os: { name: string; version: string }
 }
 
 export interface toolColorType {

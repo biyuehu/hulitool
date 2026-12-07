@@ -7,14 +7,14 @@
 
     <button
       type="button"
-      @click="msg_after = LockUrlCom.encode(msg_before)"
+      @click="msg_after = encodeUrl(msg_before)"
       class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
     >
       编码
     </button>
     <button
       type="button"
-      @click="msg_before = LockUrlCom.decode(msg_after)"
+      @click="msg_before = decodeUrl(msg_after)"
       class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
     >
       解码
@@ -29,7 +29,9 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { LockUrlCom } from '@/function'
+
+const encodeUrl = (code: string): string => encodeURIComponent(code)
+const decodeUrl = (code: string): string => decodeURIComponent(code)
 
 const msg_before = ref('https://tool.hotaru.icu/#/doc/lock_html?mdui-dialog'),
   msg_after = ref('')

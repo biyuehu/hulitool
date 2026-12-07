@@ -11,7 +11,7 @@
 
     <button
       type="button"
-      @click="msg_after = LockHashCom.handle(msg, type, key)"
+      @click="msg_after = hashText(msg, type, key)"
       class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
     >
       处理
@@ -41,8 +41,14 @@
 </template>
 
 <script setup lang="ts">
+import CryptoJS from 'crypto-js'
 import { ref } from 'vue'
-import { LockHashCom, type LockHashType } from '@/function'
+import type { LockHashType, obj } from '@/function'
+
+const hashText = (code: string, hashType: LockHashType, hashKey = ''): string =>
+  hashKey.length > 0
+    ? (<obj>CryptoJS)[`Hmac${hashType}`](code, hashKey).toString()
+    : CryptoJS[hashType](code).toString()
 
 const msg = ref(
     '當一個社會只容得下一個聲音 不管你為人如何，只要理念不合你就是壞人的世界 慶幸能夠活在一個有言論自由的世界 用肉去上了一堂課 很痛但很有意義 - 致自由​',

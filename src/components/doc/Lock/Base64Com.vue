@@ -7,14 +7,14 @@
 
     <button
       type="button"
-      @click="msg_after = LockBase64Com.encode(msg_before)"
+      @click="msg_after = encodeBase64(msg_before)"
       class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
     >
       编码
     </button>
     <button
       type="button"
-      @click="msg_before = LockBase64Com.decode(msg_after)"
+      @click="msg_before = decodeBase64(msg_after)"
       class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
     >
       解码
@@ -28,8 +28,11 @@
 </template>
 
 <script setup lang="ts">
+import { Base64 } from 'js-base64'
 import { ref } from 'vue'
-import { LockBase64Com } from '@/function'
+
+const encodeBase64 = (code: string): string => Base64.encode(code)
+const decodeBase64 = (code: string): string => Base64.decode(code)
 
 const msg_before = ref(`"Going to march! To Tiananmen Square!"\n"WHY?"\n"Why? It's my duty!"`),
   msg_after = ref('')

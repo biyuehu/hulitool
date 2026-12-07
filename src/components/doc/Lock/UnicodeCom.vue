@@ -7,14 +7,14 @@
 
     <button
       type="button"
-      @click="msg_after = LockUnicodeCom.encode(msg_before, 0, false, allcode)"
+      @click="msg_after = encodeUnicode(msg_before, 0, false, allcode)"
       class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
     >
       编码
     </button>
     <button
       type="button"
-      @click="msg_before = LockUnicodeCom.decode(msg_after /* , type, decimal */)"
+      @click="msg_before = decodeUnicode(msg_after /* , type, decimal */)"
       class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
     >
       解码
@@ -43,7 +43,32 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { LockUnicodeCom } from '@/function'
+
+const encodeUnicode = (code: string, mode: 0 | 1, isDecimal: boolean, all: boolean): string => {
+  const ASCLL = ` !"#&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^—·abcdefghijklmnopqrstuvwxyz{|}~\n`
+  return code
+    .split('')
+    .map((key) =>
+      ASCLL.includes(key) && !all
+        ? key
+        : mode === 1
+          ? `&#${key.charCodeAt(0).toString(isDecimal ? 10 : 16)}`.toUpperCase()
+          : `\\u${key.charCodeAt(0).toString(16).padStart(4, '0')}`,
+    )
+    .join('')
+}
+const decodeUnicode = (code: string): string =>
+  JSON.parse(
+    `{"text": "${code
+      .replace(/\\/g, '\\\\')
+      .replace(/\r/g, '\\r')
+      .replace(/\n/g, '\\n')
+      .replace(/\t/g, '\\t')
+      .replace(/\b/g, '\\b')
+      .replace(/"/g, '\\"')
+      .replace(/'/g, "\\'")
+      .replace(/\\\\u/g, '\\u')}"}`,
+  ).text
 
 const msg_before = ref(`The universe said I love you,and because you are love\n宇宙说我爱你，因为你就是爱`),
   msg_after = ref(''),

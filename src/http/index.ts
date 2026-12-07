@@ -41,4 +41,3 @@ export const getMcmotd = (data: obj): Promise<MotdData> =>
 
 export const getMcskin = (data: obj): Promise<McskinData> =>
   fetchJson(`${API_BASE}utils/mcskin/${encodeURIComponent(String(data.name ?? ''))}`, McskinSchema, {})
-

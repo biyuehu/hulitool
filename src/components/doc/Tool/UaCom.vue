@@ -7,7 +7,7 @@
 
     <button
       type="button"
-      @click="uaData = ToolUaCom(uastr)"
+      @click="uaData = parseUa(uastr)"
       class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
     >
       解析
@@ -32,9 +32,11 @@
 </template>
 
 <script setup lang="ts">
+import { UAParser } from 'ua-parser-js'
 import { ref } from 'vue'
-import { ToolUaCom } from '@/function'
+
+const parseUa = (userAgentStr: string = navigator.userAgent) => UAParser(userAgentStr)
 
 const uastr = ref<string>(navigator.userAgent),
-  uaData = ref(ToolUaCom(uastr.value))
+  uaData = ref(parseUa(uastr.value))
 </script>

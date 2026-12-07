@@ -9,14 +9,14 @@
   /><br>
   <button
     type="button"
-    @click="code ? (code = CodeCssCom.format(code)) : tips(1)"
+    @click="code ? (code = formatCss(code)) : tips(1)"
     class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
   >
     格式化
   </button>
   <button
     type="button"
-    @click="code ? (code = CodeCssCom.zip(code)) : tips(1)"
+    @click="code ? (code = zipCss(code)) : tips(1)"
     class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
     mdui-tooltip="{content: '将代码压缩成一行'}"
   >
@@ -34,9 +34,14 @@
 <script setup lang="ts">
 import { css } from '@codemirror/lang-css'
 import { oneDark } from '@codemirror/theme-one-dark'
+import BeautifyJs from 'js-beautify'
 import { type ComponentInternalInstance, getCurrentInstance, ref } from 'vue'
 import { Codemirror } from 'vue-codemirror'
-import { CodeCssCom, copyContent, tips } from '@/function'
+import { copyContent, tips } from '@/function'
+
+const formatCss = (val: string, tabSize = 4): string => BeautifyJs.css(val, { indent_size: tabSize })
+const zipCss = (val: string): string =>
+  val.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*([{}:;,])\s*/g, '$1').replace(/;}/g, '}').trim()
 
 const code = ref<string>('')
 const extensions = [css(), oneDark]

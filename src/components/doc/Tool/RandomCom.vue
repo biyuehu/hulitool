@@ -23,7 +23,7 @@
       <div class="mdui-col">
         <button
           type="button"
-          @click="result = ToolRandomCom(min, max, nums, isrepeat)"
+          @click="result = generateRandomNumbers(min, max, nums, isrepeat)"
           class="mdui-btn mdui-btn-block mdui-btn-dense mdui-color-theme-accent mdui-ripple"
         >
           点击生成
@@ -50,7 +50,22 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ToolRandomCom } from '@/function'
+
+const generateRandomNumbers = (min = 1, max = 50, nums = 5, repeat = false): number[] => {
+  const result: number[] = []
+  if (repeat) {
+    for (let i = 0; i < nums; i++) result.push(Math.floor(Math.random() * (max - min + 1) + min))
+  } else {
+    const arr: number[] = []
+    for (let i = min; i <= max; i++) arr.push(i)
+    for (let i = 0; i < nums && arr.length > 0; i++) {
+      const index = Math.floor(Math.random() * arr.length)
+      result.push(arr[index])
+      arr.splice(index, 1)
+    }
+  }
+  return result
+}
 
 const min = ref<number>(0),
   max = ref<number>(50),

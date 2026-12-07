@@ -7,7 +7,7 @@
         :default-value="new Date(2010, 9, 1)"
         type="date"
         placeholder="选择你的出生日期"
-        :disabled-date="ToolLifeCountCom.disabledDate"
+        :disabled-date="disabledLifeDate"
       />
     </card>
 
@@ -136,9 +136,56 @@
 </template>
 
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import { Base64 } from 'js-base64'
 import { type ComponentInternalInstance, getCurrentInstance, ref, watch } from 'vue'
-import { copyContent, type obj, ToolLifeCountCom } from '@/function'
+import { copyContent, type obj } from '@/function'
+
+const TOTAL_AGE = 80
+const disabledLifeDate = (time: Date): boolean => time.getTime() > Date.now()
+const countLifeDate = (time: Date) => {
+  const date = dayjs(time)
+  const thisDay = dayjs()
+  const deathDate = date.add(TOTAL_AGE, 'year')
+  return {
+    past: {
+      year: thisDay.diff(date, 'year', true).toFixed(1),
+      month: thisDay.diff(date, 'month', true).toFixed(1),
+      week: thisDay.diff(date, 'week', true).toFixed(1),
+      day: thisDay.diff(date, 'day', true).toFixed(1),
+      hour: thisDay.diff(date, 'hour', true).toFixed(1),
+      minute: thisDay.diff(date, 'minute', true).toFixed(1),
+      second: parseFloat(thisDay.diff(date, 'second', true).toFixed(1)),
+    },
+    have: {
+      year: deathDate.diff(thisDay, 'year', true).toFixed(1),
+      month: deathDate.diff(thisDay, 'month', true).toFixed(1),
+      week: deathDate.diff(thisDay, 'week', true).toFixed(1),
+      day: deathDate.diff(thisDay, 'day', true).toFixed(1),
+      hour: deathDate.diff(thisDay, 'hour', true).toFixed(1),
+      minute: deathDate.diff(thisDay, 'minute', true).toFixed(1),
+      second: parseFloat(deathDate.diff(thisDay, 'second', true).toFixed(1)),
+    },
+  }
+}
+const countLifeBlock = (time: Date) => {
+  const blockArr: { type: string }[] = []
+  const date = dayjs(time)
+  const thisDay = dayjs()
+  const nowAge = Math.ceil(thisDay.diff(date, 'month', true))
+  const allMonth = TOTAL_AGE * 12
+  const sleep = Math.floor(allMonth / 3)
+  const work = Math.floor((allMonth - nowAge) / 2.5)
+  const retire = Math.floor((allMonth - nowAge) / 6)
+  for (let i = 0; i < allMonth; i++) {
+    if (i < nowAge) blockArr.push({ type: 'past' })
+    else if (i < nowAge + sleep) blockArr.push({ type: 'sleep' })
+    else if (i < nowAge + sleep + work) blockArr.push({ type: 'work' })
+    else if (i < nowAge + sleep + work + retire) blockArr.push({ type: 'retire' })
+    else blockArr.push({ type: 'child' })
+  }
+  return blockArr
+}
 
 let timerId: unknown[] = []
 const { proxy } = getCurrentInstance() as ComponentInternalInstance
@@ -148,13 +195,13 @@ const results = ref<obj>()
 
 const dateHandler = () => {
   if (!birthDate.value) return
-  dateHandle.value = ToolLifeCountCom.countDate(birthDate.value)
+  dateHandle.value = countLifeDate(birthDate.value)
   results.value = blockHandler()
 }
 
 const blockHandler = () => {
   if (!birthDate.value) return
-  return ToolLifeCountCom.countBlock(birthDate.value)
+  return countLifeBlock(birthDate.value)
 }
 
 const share = () => {

@@ -22,15 +22,23 @@
 
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue'
-import { ToolColorCom, type toolColorType } from '@/function'
+import { randomColor, type toolColorType } from '@/function'
 
-const msg_before = ref<string>(ToolColorCom.randomColor()),
-  rgb = reactive(ToolColorCom.hexToRgb(msg_before.value) as toolColorType)
+const rgbToHex = (r: number, g: number, b: number): string =>
+  `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`
+
+const hexToRgb = (hex: string) => {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
+  return result ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) } : null
+}
+
+const msg_before = ref<string>(randomColor()),
+  rgb = reactive(hexToRgb(msg_before.value) as toolColorType)
 
 document.body.style.backgroundColor = msg_before.value
 watch(msg_before, () => {
   document.body.style.backgroundColor = msg_before.value
-  const rgb2 = ToolColorCom.hexToRgb(msg_before.value)
+  const rgb2 = hexToRgb(msg_before.value)
   if (rgb2 !== null) {
     rgb.r = rgb2.r
     rgb.g = rgb2.g
@@ -39,6 +47,6 @@ watch(msg_before, () => {
 })
 watch(rgb, () => {
   document.body.style.backgroundColor = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`
-  msg_before.value = ToolColorCom.rgbToHex(rgb.r, rgb.g, rgb.b)
+  msg_before.value = rgbToHex(rgb.r, rgb.g, rgb.b)
 })
 </script>

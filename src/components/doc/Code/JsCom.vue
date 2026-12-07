@@ -9,7 +9,7 @@
   /><br>
   <button
     type="button"
-    @click="code ? (result = CodeJsCom.run(code)) : tips(1)"
+    @click="code ? (result = runJs(code)) : tips(1)"
     class="child mdui-btn mdui-btn-dense mdui-btn-raised mdui-ripple"
     mdui-tooltip="{content: '浏览器环境运行JS'}"
   >
@@ -25,14 +25,14 @@
   </button>
   <button
     type="button"
-    @click="code ? (code = CodeJsCom.format(code)) : tips(1)"
+    @click="code ? (code = formatJs(code)) : tips(1)"
     class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
   >
     格式化
   </button>
   <button
     type="button"
-    @click="code ? (code = CodeJsCom.zip(code)) : tips(1)"
+    @click="code ? (code = zipJs(code)) : tips(1)"
     class="child mdui-btn mdui-btn-dense mdui-color-theme-accent mdui-btn-raised mdui-ripple"
     mdui-tooltip="{content: '将代码压缩成一行'}"
   >
@@ -61,9 +61,22 @@
 <script setup lang="ts">
 import { javascript } from '@codemirror/lang-javascript'
 import { oneDark } from '@codemirror/theme-one-dark'
+import BeautifyJs from 'js-beautify'
 import { type ComponentInternalInstance, getCurrentInstance, ref } from 'vue'
 import { Codemirror } from 'vue-codemirror'
-import { CodeJsCom, copyContent, tips } from '@/function'
+import { copyContent, tips } from '@/function'
+
+const formatJs = (val: string, tabSize = 4): string => BeautifyJs.js(val, { indent_size: tabSize })
+const zipJs = (val: string): string => val.replace(/\s+/g, ' ').trim()
+const runJs = (val: string): string => {
+  try {
+    const out = new Function(val)()
+    return out !== void 0 ? String(out) : '运行成功（无返回值）'
+  } catch (err) {
+    tips(`运行出错：${err}`, 'red')
+    return String(err)
+  }
+}
 
 const code = ref<string>(''),
   result = ref<string>('')

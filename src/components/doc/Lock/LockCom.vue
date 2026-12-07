@@ -39,18 +39,18 @@
 <script setup lang="ts">
 import CryptoJS from 'crypto-js'
 import { ref } from 'vue'
-import { type LockLockType, tips } from '@/function'
+import { type obj, tips } from '@/function'
 
-const encryptText = (code: string, lockType: LockLockType, lockKey = ''): string =>
-  CryptoJS[lockType].encrypt(code, lockKey).toString()
-const decryptText = (code: string, lockType: LockLockType, lockKey = ''): string => {
-  const out = CryptoJS[lockType].decrypt(code, lockKey).toString(CryptoJS.enc.Utf8)
+const encryptText = (code: string, lockType: string, lockKey = ''): string =>
+  (<obj>CryptoJS)[lockType].encrypt(code, lockKey).toString()
+const decryptText = (code: string, lockType: string, lockKey = ''): string => {
+  const out = (<obj>CryptoJS)[lockType].decrypt(code, lockKey).toString(CryptoJS.enc.Utf8)
   if (out.length < 1) tips('解密失败:密钥错误!')
   return out
 }
 
 const msg_before = ref('曾经沧海难为水，除却巫山不是云'),
   msg_after = ref(''),
-  type = ref<LockLockType>('AES'),
+  type = ref<string>('AES'),
   key = ref<string>('')
 </script>

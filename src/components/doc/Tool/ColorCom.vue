@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue'
-import { randomColor, type toolColorType } from '@/function'
+import { randomColor } from '@/function'
 
 const rgbToHex = (r: number, g: number, b: number): string =>
   `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`
@@ -33,7 +33,7 @@ const hexToRgb = (hex: string) => {
 }
 
 const msg_before = ref<string>(randomColor()),
-  rgb = reactive(hexToRgb(msg_before.value) as toolColorType)
+  rgb = reactive(hexToRgb(msg_before.value) as { r: number; g: number; b: number })
 
 document.body.style.backgroundColor = msg_before.value
 watch(msg_before, () => {

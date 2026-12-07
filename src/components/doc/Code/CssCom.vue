@@ -41,7 +41,11 @@ import { copyContent, tips } from '@/function'
 
 const formatCss = (val: string, tabSize = 4): string => BeautifyJs.css(val, { indent_size: tabSize })
 const zipCss = (val: string): string =>
-  val.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*([{}:;,])\s*/g, '$1').replace(/;}/g, '}').trim()
+  val
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s*([{}:;,])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim()
 
 const code = ref<string>('')
 const extensions = [css(), oneDark]

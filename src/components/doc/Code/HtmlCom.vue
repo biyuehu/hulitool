@@ -40,7 +40,11 @@ import { Codemirror } from 'vue-codemirror'
 import { copyContent, tips } from '@/function'
 
 const formatHtml = (val: string, tabSize = 4): string => BeautifyJs.html(val, { indent_size: tabSize })
-const zipHtml = (val: string): string => val.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').trim()
+const zipHtml = (val: string): string =>
+  val
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/>\s+</g, '><')
+    .trim()
 
 const code = ref<string>('')
 const extensions = [html(), oneDark]

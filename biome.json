@@ -16,7 +16,8 @@
     "rules": {
       "preset": "recommended",
       "a11y": { "noLabelWithoutControl": "off", "useAltText": "off", "useKeyWithClickEvents": "off" },
-      "suspicious": { "noAssignInExpressions": "off" }
+      "suspicious": { "noAssignInExpressions": "off" },
+      "complexity": { "noCommaOperator": "off" }
     }
   },
   "javascript": {

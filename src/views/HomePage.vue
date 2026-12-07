@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { type ComponentInternalInstance, getCurrentInstance, ref } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { copyContent } from '@/function'
 
@@ -27,8 +27,6 @@ const router = useRouter()
 const sponsorOpen = ref(false)
 
 import data from '@/json/AboutData.json'
-
-const { proxy } = getCurrentInstance() as ComponentInternalInstance
 </script>
 
 <style scoped>

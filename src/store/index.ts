@@ -10,7 +10,6 @@ const settings = {
   },
 }
 
-/* 定义容器 */
 export const useMainStore = defineStore('main', {
   state: () => {
     return {
@@ -22,9 +21,7 @@ export const useMainStore = defineStore('main', {
   persist: {
     storage: localStorage,
   },
-
   getters: {},
-
   actions: {
     setDefaultTheme() {
       this.settings = JSON.parse(JSON.stringify(settings))

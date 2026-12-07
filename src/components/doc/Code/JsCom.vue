@@ -19,8 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import { javascript } from '@codemirror/lang-javascript'
-import { oneDark } from '@codemirror/theme-one-dark'
 import BeautifyJs from 'js-beautify'
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'

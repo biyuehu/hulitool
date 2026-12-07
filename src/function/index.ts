@@ -1,23 +1,27 @@
 import { setTheme } from 'mdui/functions/setTheme.js'
 import { snackbar } from 'mdui/functions/snackbar.js'
 
-export const copyContent = (content: string): void => {
-  navigator.clipboard.writeText(content).then(
-    () => snackbar({ message: '复制成功' }),
-    () => snackbar({ message: '复制失败' }),
+export const copyContent = (content: string): void =>
+  ((_) => void 0)(
+    navigator.clipboard.writeText(content).then(
+      () => snackbar({ message: '复制成功' }),
+      () => snackbar({ message: '复制失败' }),
+    ),
   )
-}
 
-export const tips = (code: number | string, _color?: string): void => {
-  const msgMap: Record<number, string> = { 1: '缺少必要参数!', 2: '参数错误!', 3: '接口错误' }
-  const msg = typeof code === 'number' ? (msgMap[code] ?? code) : code
-  snackbar({ message: String(msg) })
-}
+export const tips = (code: number | string, _color?: string): void =>
+  ((_) => void 0)(
+    snackbar({
+      message: String(
+        typeof code === 'number' ? ({ 1: '缺少必要参数!', 2: '参数错误!', 3: '接口错误' }[code] ?? code) : code,
+      ),
+    }),
+  )
 
-export const generateRandomString = (length: number): string => {
-  const chars = 'ABCDEFGHIJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz123456789'
-  return Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join('')
-}
+export const generateRandomString = (length: number): string =>
+  ((chars) => Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join(''))(
+    'ABCDEFGHIJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz123456789',
+  )
 
 export const randomColor = (): string =>
   `#${Array.from({ length: 6 }, () => '0123456789ABCDEF'[Math.floor(Math.random() * 16)]).join('')}`
@@ -36,6 +40,5 @@ export const downloadImg = (imageBase64: string, filename: string): void => {
   window.URL.revokeObjectURL(url)
 }
 
-export const setThemeLayout = (_classList: DOMTokenList, layout: string): void => {
+export const setThemeLayout = (_classList: DOMTokenList, layout: string): void =>
   setTheme(layout === 'auto' ? 'auto' : layout === 'dark' ? 'dark' : 'light')
-}

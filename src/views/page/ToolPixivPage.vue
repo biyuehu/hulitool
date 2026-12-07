@@ -158,7 +158,7 @@ input:disabled {
 }
 
 .app-title {
-  font-weight: 100 !important;
+  font-weight: 100;
   text-shadow: 2px 2px 4px #000;
 }
 
@@ -178,7 +178,7 @@ input:disabled {
 }
 
 .copy-magnet {
-  overflow: visible !important;
+  overflow: visible;
 }
 
 .copy-magnet::after {

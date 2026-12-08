@@ -4,7 +4,9 @@
       <h2>
         <strong>{{ data.msg }}</strong>
       </h2>
-      <h4 v-if="data.from && data.from !== ' '" style="text-align: right;">——{{ data.from }}</h4>
+      <h4 v-if="getHitokotoSource(data)" style="text-align: right;">
+        {{ getHitokotoSource(data) }}
+      </h4>
       <h4 style="text-align: right;">
         <small>类型：{{ HITOKOTO_TYPE_MAP[String(data.type)] ?? data.type }}</small>
       </h4>
@@ -17,6 +19,13 @@
 import { inject, ref } from 'vue'
 import { tips } from '@/function'
 import { getHitokoto, type HitokotoData } from '@/http'
+
+const getHitokotoSource = (hitokoto: HitokotoData): string => {
+  const source = [hitokoto.fromWho?.trim(), hitokoto.from?.trim() ? `「${hitokoto.from.trim()}」` : null]
+    .filter(Boolean)
+    .join('')
+  return source ? ` ——${source}` : ''
+}
 
 const HITOKOTO_TYPE_MAP: Record<string, string> = {
   1: '动漫',

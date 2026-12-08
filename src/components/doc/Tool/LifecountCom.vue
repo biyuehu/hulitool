@@ -81,7 +81,7 @@
           :class="[
             item.type,
             { retired: index === 323 && index >= results.length.past },
-            { flash: index === results.length.past - 1 },
+            { flash: index === Math.max(0, results.length.past - 1) },
           ]"
         ></div>
       </div>
@@ -136,22 +136,22 @@ const countLifeDate = (time: Date) => {
   const deathDate = date.add(TOTAL_AGE, 'year')
   return {
     past: {
-      year: thisDay.diff(date, 'year', true).toFixed(1),
-      month: thisDay.diff(date, 'month', true).toFixed(1),
-      week: thisDay.diff(date, 'week', true).toFixed(1),
-      day: thisDay.diff(date, 'day', true).toFixed(1),
-      hour: thisDay.diff(date, 'hour', true).toFixed(1),
-      minute: thisDay.diff(date, 'minute', true).toFixed(1),
-      second: parseFloat(thisDay.diff(date, 'second', true).toFixed(1)),
+      year: thisDay.diff(date, 'year'),
+      month: thisDay.diff(date, 'month'),
+      week: thisDay.diff(date, 'week'),
+      day: thisDay.diff(date, 'day'),
+      hour: thisDay.diff(date, 'hour'),
+      minute: thisDay.diff(date, 'minute'),
+      second: thisDay.diff(date, 'second'),
     },
     have: {
-      year: deathDate.diff(thisDay, 'year', true).toFixed(1),
-      month: deathDate.diff(thisDay, 'month', true).toFixed(1),
-      week: deathDate.diff(thisDay, 'week', true).toFixed(1),
-      day: deathDate.diff(thisDay, 'day', true).toFixed(1),
-      hour: deathDate.diff(thisDay, 'hour', true).toFixed(1),
-      minute: deathDate.diff(thisDay, 'minute', true).toFixed(1),
-      second: parseFloat(deathDate.diff(thisDay, 'second', true).toFixed(1)),
+      year: deathDate.diff(thisDay, 'year'),
+      month: deathDate.diff(thisDay, 'month'),
+      week: deathDate.diff(thisDay, 'week'),
+      day: deathDate.diff(thisDay, 'day'),
+      hour: deathDate.diff(thisDay, 'hour'),
+      minute: deathDate.diff(thisDay, 'minute'),
+      second: deathDate.diff(thisDay, 'second'),
     },
   }
 }
@@ -171,7 +171,7 @@ const countLifeBlock = (time: Date) => {
   const fromChildrenDate = babyrenDate.diff(thisDay, 'day')
   const parentsDate = date.add(80 - haveChildren, 'year')
   const fromParentsDate = parentsDate.diff(thisDay, 'day')
-  const past = ~~(pastDate / 72)
+  const past = Math.max(0, ~~(pastDate / 72))
   const sleep = ~~((8 * fromDeathDate) / oneBlockHour)
   const work = fromRetiredDate <= 0 ? 0 : ~~((8 * fromRetiredDate) / oneBlockHour)
   const baby = fromChildrenDate <= 0 ? 0 : ~~((5 * fromChildrenDate) / oneBlockHour)
@@ -187,7 +187,7 @@ const countLifeBlock = (time: Date) => {
 
 let timerId: unknown[] = []
 const route = useRoute()
-const birthDate = ref<Date>()
+const birthDate = ref<Date | undefined>(new Date(2005, 0, 1))
 const birthDateStr = computed(() => (birthDate.value ? dayjs(birthDate.value).format('YYYY-MM-DD') : ''))
 const onBirthInput = (val: string): void => {
   birthDate.value = val ? dayjs(val).toDate() : void 0
@@ -232,7 +232,7 @@ const setTimer = () => {
   timerId.push(
     setInterval(() => {
       if (!dateHandle.value) return
-      dateHandle.value.have.minute = String(Number(dateHandle.value.have.minute) - 1)
+      dateHandle.value.have.minute -= 1
     }, 60 * 1000),
   )
   timerId.push(
@@ -251,9 +251,9 @@ const clearAllTimer = () => {
 if (typeof route.query.s === 'string') {
   try {
     birthDate.value = new Date(parseInt(Base64.decode(route.query.s), 10))
-    dateHandler()
   } catch {}
 }
+dateHandler()
 
 watch(birthDate, () => dateHandler())
 watch(dateHandle, () => setTimer())

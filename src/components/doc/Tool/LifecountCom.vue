@@ -124,7 +124,8 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import { Base64 } from 'js-base64'
-import { type ComponentInternalInstance, getCurrentInstance, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { copyContent } from '@/function'
 
 const TOTAL_AGE = 80
@@ -185,7 +186,7 @@ const countLifeBlock = (time: Date) => {
 }
 
 let timerId: unknown[] = []
-const { proxy } = getCurrentInstance() as ComponentInternalInstance
+const route = useRoute()
 const birthDate = ref<Date>()
 const dateHandle = ref<ReturnType<typeof countLifeDate> | null>(null)
 const results = ref<ReturnType<typeof countLifeBlock>>()
@@ -239,10 +240,9 @@ const clearAllTimer = () => {
   timerId = []
 }
 
-if (typeof proxy?.$route.query.s === 'string') {
+if (typeof route.query.s === 'string') {
   try {
-    const date = new Date(parseInt(Base64.decode(proxy.$route.query.s), 10))
-    birthDate.value = date
+    birthDate.value = new Date(parseInt(Base64.decode(route.query.s), 10))
     dateHandler()
   } catch {}
 }

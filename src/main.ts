@@ -15,7 +15,6 @@ import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { createApp } from 'vue'
 import App from '@/App.vue'
-import * as Func from '@/function'
 /* 路由 */
 import Router from '@/router'
 /* 全局样式 */
@@ -25,8 +24,7 @@ import '@/style.css'
 const app = createApp(App)
 const pinia = createPinia()
 
-/* Vue挂载对象与装载插件 */
-app.config.globalProperties.$func = Func
+/* Vue装载插件 */
 app.use(Router)
 app.use(pinia)
 app.use(ElementPlus)

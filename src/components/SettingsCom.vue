@@ -1,5 +1,5 @@
 <template>
-  <mdui-dialog id="dialog-settings" headline="设置" close-on-overlay-click>
+  <mdui-dialog :open="open" headline="设置" close-on-overlay-click @close.self="emit('update:open', false)">
     <div style="display: flex; flex-direction: column; gap: 16px; min-width: 300px;">
       <mdui-text-field
         label="背景图片"
@@ -13,34 +13,43 @@
           :value="settings.theme.layout"
           @change="
             settings.theme.layout = ($event.target as HTMLInputElement).value;
-            method.setThemeLayout();
+            setThemeLayout(settings.theme.layout);
           "
         >
           <mdui-radio v-for="color in ThemeData.layout" :key="color" :value="color.toLowerCase()">
-            {{ color === 'Time' ? '根据时间' : color }}
+            {{ color }}
           </mdui-radio>
         </mdui-radio-group>
       </div>
     </div>
-    <mdui-button slot="action" variant="text" @click="mainStore.setDefaultTheme()">恢复默认设置</mdui-button>
-    <mdui-button slot="action" variant="tonal" @click="closeDialog">确定</mdui-button>
+    <mdui-button
+      slot="action"
+      variant="text"
+      @click="
+        mainStore.setDefaultTheme();
+        setThemeLayout(settings.theme.layout);
+      "
+    >
+      恢复默认设置
+    </mdui-button>
+    <mdui-button slot="action" variant="tonal" @click="saveAndClose">确定</mdui-button>
   </mdui-dialog>
 </template>
 
 <script setup lang="ts">
-import type { storeToRefs } from 'pinia'
-import { inject } from 'vue'
-import { tips } from '@/function'
+import { storeToRefs } from 'pinia'
+import { setThemeLayout, tips } from '@/function'
 import ThemeData from '@/json/ThemeData.json'
-import type { useMainStore } from '@/store'
+import { useMainStore } from '@/store'
 
-const settings = inject('settings') as ReturnType<typeof storeToRefs<ReturnType<typeof useMainStore>>>['settings']
-const mainStore = inject('mainStore') as ReturnType<typeof useMainStore>
-const method = inject('settingsMethod') as { setThemeLayout: () => void }
+defineProps<{ open: boolean }>()
+const emit = defineEmits<{ 'update:open': [value: boolean] }>()
 
-const closeDialog = (): void => {
-  const dialog = document.getElementById('dialog-settings') as (HTMLElement & { open: boolean }) | null
-  if (dialog) dialog.open = false
+const mainStore = useMainStore()
+const { settings } = storeToRefs(mainStore)
+
+const saveAndClose = (): void => {
+  emit('update:open', false)
   tips('保存成功')
 }
 </script>

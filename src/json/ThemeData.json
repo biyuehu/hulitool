@@ -1,5 +1,5 @@
 {
-  "layout": ["Auto", "Light", "Dark", "Time"],
+  "layout": ["Auto", "Light", "Dark"],
   "primary": [
     "Amber",
     "Blue",

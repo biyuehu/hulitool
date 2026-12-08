@@ -40,5 +40,5 @@ export const downloadImg = (imageBase64: string, filename: string): void => {
   window.URL.revokeObjectURL(url)
 }
 
-export const setThemeLayout = (_classList: DOMTokenList, layout: string): void =>
+export const setThemeLayout = (layout: string): void =>
   setTheme(layout === 'auto' ? 'auto' : layout === 'dark' ? 'dark' : 'light')

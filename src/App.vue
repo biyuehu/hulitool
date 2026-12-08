@@ -12,11 +12,11 @@
     :style="`--background-image: url(${settings.background ? settings.background : '/background.png'}); min-height: 100vh;`"
     class="bg"
   >
-    <HeaderCom />
+    <HeaderCom @open-settings="settingsOpen = true" />
     <mdui-layout-main>
       <router-view />
     </mdui-layout-main>
-    <SettingsCom />
+    <SettingsCom v-model:open="settingsOpen" />
   </mdui-layout>
 </template>
 
@@ -28,48 +28,16 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import {
-  type ComponentInternalInstance,
-  type ComponentPublicInstance,
-  getCurrentInstance,
-  onMounted,
-  provide,
-  ref,
-  watch,
-} from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import HeaderCom from '@/components/HeaderCom.vue'
 import SettingsCom from '@/components/SettingsCom.vue'
 import { setThemeLayout } from '@/function'
-
 import { useMainStore } from '@/store'
 
-const router = useRoute()
-const denpendPage = ref<boolean>(false)
-watch(
-  router,
-  () => {
-    if (router.meta.page) denpendPage.value = true
-  },
-  { deep: true },
-)
-
-const { proxy } = <ComponentInternalInstance>getCurrentInstance()
-
-/* 加载用户设置 */
-const mainStore = useMainStore()
-const { settings } = storeToRefs(mainStore)
-onMounted(() =>
-  setThemeLayout((<ComponentPublicInstance>proxy).$el.offsetParent.classList, settings.value.theme.layout),
-)
-provide('settings', settings)
-provide('mainStore', mainStore)
-provide('settingsMethod', {
-  setThemeLayout: () =>
-    setThemeLayout(
-      (<ComponentPublicInstance>proxy).$el.offsetParent.classList,
-      settings.value.theme
-        .layout /* === 'light' ? settings.value.theme.primary.toLowerCase().replace(' ', '') : settings.value.theme.layout */,
-    ),
-})
+const route = useRoute()
+const denpendPage = computed(() => Boolean(route.meta.page))
+const settingsOpen = ref(false)
+const { settings } = storeToRefs(useMainStore())
+onMounted(() => setThemeLayout(settings.value.theme.layout))
 </script>

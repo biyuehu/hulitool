@@ -5,7 +5,7 @@
       <router-link to="/" style="color: inherit; text-decoration: none;">HULITool</router-link>
     </mdui-top-app-bar-title>
     <mdui-tooltip content="设置">
-      <mdui-button-icon icon="settings" @click="openSettings"></mdui-button-icon>
+      <mdui-button-icon icon="settings" @click="emit('openSettings')"></mdui-button-icon>
     </mdui-tooltip>
     <mdui-tooltip content="关于">
       <router-link to="/about" style="color: inherit;">
@@ -35,22 +35,14 @@
       </mdui-list-item>
       <mdui-collapse accordion>
         <mdui-collapse-item v-for="group in docGroups" :key="group.name">
-          <mdui-list-item
-            slot="header"
-            end-icon="keyboard_arrow_down"
-          >
+          <mdui-list-item slot="header" end-icon="keyboard_arrow_down">
             <mdui-icon
               v-if="group.icon.length < 20"
               slot="icon"
               :name="group.icon"
               style="color: rgb(var(--mdui-color-primary));"
             ></mdui-icon>
-            <span
-              v-else
-              slot="icon"
-              class="svg-icon"
-              v-html="group.icon"
-            ></span>
+            <span v-else slot="icon" class="svg-icon" v-html="group.icon"></span>
             {{ group.name }}
           </mdui-list-item>
           <div style="padding-left: 16px;">
@@ -85,15 +77,12 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { docGroups } from '@/router/docRoutes'
 
+const emit = defineEmits<{ openSettings: [] }>()
 const router = useRouter()
 const drawerOpen = ref(false)
 const go = (path: string): void => {
   drawerOpen.value = false
   router.push(path)
-}
-const openSettings = (): void => {
-  const dialog = document.getElementById('dialog-settings') as (HTMLElement & { open: boolean }) | null
-  if (dialog) dialog.open = true
 }
 </script>
 

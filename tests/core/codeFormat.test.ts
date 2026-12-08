@@ -1,9 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  decodeJsonUnicode,
+  encodeJsonUnicode,
   formatCss,
   formatHtml,
   formatJs,
   formatJson,
+  obfuscateJs,
   validateJson,
   zipCss,
   zipHtml,
@@ -64,5 +67,32 @@ describe('codeFormat', () => {
 
   test('zipJson strips whitespace when input is invalid JSON', () => {
     expect(zipJson('{ a : 1 }')).toBe('{a:1}')
+  })
+
+  test('obfuscateJs returns empty string for empty input', () => {
+    expect(obfuscateJs('')).toBe('')
+  })
+
+  test('obfuscateJs hides source literal and executes identically', () => {
+    const out = obfuscateJs('globalThis.__foxtoolObfTest = "你好foxtool"')
+    expect(out).not.toContain('你好foxtool')
+    new Function(out)()
+    expect((globalThis as Record<string, unknown>).__foxtoolObfTest).toBe('你好foxtool')
+    delete (globalThis as Record<string, unknown>).__foxtoolObfTest
+  })
+
+  test('encodeJsonUnicode escapes non-ASCII chars including surrogate pairs in keys and values', () => {
+    expect(encodeJsonUnicode('{"键":"值a1🦊"}')).toBe('{"\\u952e":"\\u503ca1\\ud83e\\udd8a"}')
+  })
+
+  test('decodeJsonUnicode restores unicode escapes while preserving escaped backslashes, quotes, and control chars', () => {
+    expect(decodeJsonUnicode('{"\\u952e":"\\u503c\\ud83e\\udd8a\\\\u952e\\u0022\\u000a"}')).toBe(
+      '{"键":"值🦊\\\\u952e\\u0022\\u000a"}',
+    )
+  })
+
+  test('encodeJsonUnicode and decodeJsonUnicode throw on invalid JSON', () => {
+    expect(() => encodeJsonUnicode('{bad}')).toThrow()
+    expect(() => decodeJsonUnicode('{bad}')).toThrow()
   })
 })

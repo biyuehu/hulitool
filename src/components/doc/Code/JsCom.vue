@@ -5,6 +5,11 @@
       >运行</mdui-button
     >
   </mdui-tooltip>
+  <mdui-tooltip content="加密JavaScript代码并压缩">
+    <mdui-button variant="elevated" class="child" @click="code ? (code = obfuscateJs(code)) : tips(TIP_MISSING_PARAM)"
+      >混淆</mdui-button
+    >
+  </mdui-tooltip>
   <mdui-button variant="filled" class="child" @click="code ? (code = formatJs(code)) : tips(TIP_MISSING_PARAM)"
     >格式化</mdui-button
   >
@@ -24,22 +29,23 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
-import { formatJs, zipJs } from '@/core/codeFormat'
+import { formatJs, obfuscateJs, zipJs } from '@/core/codeFormat'
 import { copyContent, TIP_MISSING_PARAM, tips } from '@/utils/browser'
 
 const sandboxRef = ref<HTMLIFrameElement>()
+const escapeHtml = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
 const runJs = (val: string): string => {
-  const ifrw = sandboxRef.value?.contentWindow
+  const ifrw = sandboxRef.value ? sandboxRef.value.contentWindow : null
   if (!ifrw) return ''
+  const safeCode = JSON.stringify(val).replace(/</g, '\\u003c')
   ifrw.document.open()
   const wrapped =
-    `<script>for(let key in console){console[key]=(...params)=>document.write(params + '<br>');};try{${val}}catch(error){console.log(error)}</` +
+    `<script>(()=>{const _esc=${escapeHtml.toString()};for(const key in console){console[key]=(...params)=>document.write(_esc(params.join(' '))+'<br>');}try{(0,eval)(${safeCode})}catch(error){document.write('<span style="color:red">'+_esc(String(error))+'</span>')}})()</` +
     'script>'
   ifrw.document.write(wrapped)
   ifrw.document.close()
-  let out: string = ifrw.document.body.innerHTML
-  if (out.toLowerCase().includes('error')) out = `<span style="color:red">${out}</span>`
-  return out
+  return ifrw.document.body.innerHTML
 }
 
 const code = ref<string>(''),

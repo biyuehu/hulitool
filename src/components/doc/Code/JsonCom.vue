@@ -5,6 +5,16 @@
       >校验</mdui-button
     >
   </mdui-tooltip>
+  <mdui-tooltip content="将值里的字符进行Unicode编码">
+    <mdui-button variant="elevated" class="child" @click="code ? encodeJson(code) : tips(TIP_MISSING_PARAM)"
+      >编码</mdui-button
+    >
+  </mdui-tooltip>
+  <mdui-tooltip content="从Unicode解码">
+    <mdui-button variant="elevated" class="child" @click="code ? decodeJson(code) : tips(TIP_MISSING_PARAM)"
+      >解码</mdui-button
+    >
+  </mdui-tooltip>
   <mdui-button variant="filled" class="child" @click="code ? (code = formatJson(code)) : tips(TIP_MISSING_PARAM)"
     >格式化</mdui-button
   >
@@ -14,17 +24,48 @@
     >
   </mdui-tooltip>
   <mdui-button variant="filled" class="child" @click="copyContent(code)">复制</mdui-button>
+  <mdui-card v-if="checkResult" style="width: 100%; padding: 16px; margin-top: 12px;">
+    <h4 style="margin: 0 0 8px;">校验结果</h4>
+    <span :style="{ color: checkResult.ok ? 'green' : 'red' }">{{ checkResult.message }}</span>
+  </mdui-card>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
-import { formatJson, validateJson, zipJson } from '@/core/codeFormat'
+import { decodeJsonUnicode, encodeJsonUnicode, formatJson, validateJson, zipJson } from '@/core/codeFormat'
 import { copyContent, TIP_MISSING_PARAM, tips } from '@/utils/browser'
+
+interface CheckResult {
+  ok: boolean
+  message: string
+}
+
+const checkResult = ref<CheckResult | null>(null)
 
 const checkJson = (val: string): void => {
   const res = validateJson(val)
-  tips(res.ok ? 'JSON格式正确' : `JSON格式错误：${res.error}`)
+  checkResult.value = res.ok
+    ? { ok: true, message: 'JSON格式正确' }
+    : { ok: false, message: `JSON格式错误：${res.error}` }
+}
+
+const encodeJson = (val: string): void => {
+  try {
+    code.value = encodeJsonUnicode(val)
+    checkResult.value = null
+  } catch (err) {
+    checkResult.value = { ok: false, message: `JSON格式错误：${err}` }
+  }
+}
+
+const decodeJson = (val: string): void => {
+  try {
+    code.value = decodeJsonUnicode(val)
+    checkResult.value = null
+  } catch (err) {
+    checkResult.value = { ok: false, message: `JSON格式错误：${err}` }
+  }
 }
 
 const code = ref<string>('')

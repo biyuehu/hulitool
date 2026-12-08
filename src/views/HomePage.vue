@@ -21,12 +21,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { copyContent } from '@/function'
+import { copyContent } from '@/utils/browser'
 
 const router = useRouter()
 const sponsorOpen = ref(false)
 
-import data from '@/json/AboutData.json'
+import data from '@/data/AboutData.json'
 </script>
 
 <style scoped>

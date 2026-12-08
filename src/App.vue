@@ -32,8 +32,8 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import HeaderCom from '@/components/HeaderCom.vue'
 import SettingsCom from '@/components/SettingsCom.vue'
-import { setThemeLayout } from '@/function'
 import { useMainStore } from '@/store'
+import { setThemeLayout } from '@/utils/browser'
 
 const route = useRoute()
 const denpendPage = computed(() => Boolean(route.meta.page))

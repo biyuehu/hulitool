@@ -1,5 +1,5 @@
 import { inject, ref } from 'vue'
-import { tips } from '@/function'
+import { tips } from '@/utils/browser'
 
 export const useAsyncTask = () => {
   const setProgress = inject<((v: boolean) => void) | null>('setProgress', null)

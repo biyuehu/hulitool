@@ -25,8 +25,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useAsyncTask } from '@/composables/useAsyncTask'
-import { tips } from '@/function'
 import { getMcskin, type McskinData } from '@/http'
+import { tips } from '@/utils/browser'
 
 const { run } = useAsyncTask()
 const data = ref<McskinData | null>(null)

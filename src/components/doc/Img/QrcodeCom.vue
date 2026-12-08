@@ -59,7 +59,7 @@
 <script setup lang="ts">
 import QrcodeVue from 'qrcode.vue'
 import { ref } from 'vue'
-import { generateRandomString } from '@/function'
+import { generateRandomString } from '@/core/random'
 
 const content = ref<string>('解封、自由、人命'),
   size = ref<number>(200),

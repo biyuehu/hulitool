@@ -26,7 +26,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { downloadImg, generateRandomString, tips } from '@/function'
+import { generateRandomString } from '@/core/random'
+import { downloadImg, tips } from '@/utils/browser'
 
 const imgToBase64 = (imgFile: Blob): Promise<string | ArrayBuffer | null> =>
   new Promise((resolve, reject) => {

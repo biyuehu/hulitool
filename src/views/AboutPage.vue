@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import data from '@/json/AboutData.json'
+import data from '@/data/AboutData.json'
 </script>
 
 <style scoped>

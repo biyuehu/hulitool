@@ -38,9 +38,9 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { setThemeLayout, tips } from '@/function'
-import ThemeData from '@/json/ThemeData.json'
+import ThemeData from '@/data/ThemeData.json'
 import { type ThemeLayout, useMainStore } from '@/store'
+import { setThemeLayout, tips } from '@/utils/browser'
 
 defineProps<{ open: boolean }>()
 const emit = defineEmits<{ 'update:open': [value: boolean] }>()

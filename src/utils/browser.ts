@@ -21,14 +21,6 @@ export const tips = (code: number | string): void => {
   })
 }
 
-export const generateRandomString = (length: number): string =>
-  ((chars) => Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join(''))(
-    'ABCDEFGHIJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz123456789',
-  )
-
-export const randomColor = (): string =>
-  `#${Array.from({ length: 6 }, () => '0123456789ABCDEF'[Math.floor(Math.random() * 16)]).join('')}`
-
 export const downloadImg = (imageBase64: string, filename: string): void => {
   const byteString = atob(imageBase64.split(',')[1])
   const ia = new Uint8Array(byteString.length)

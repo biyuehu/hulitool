@@ -78,28 +78,21 @@
 
 <script setup lang="ts">
 import { alert } from 'mdui/functions/alert.js'
-import { snackbar } from 'mdui/functions/snackbar.js'
 import { ref } from 'vue'
+import { useAsyncTask } from '@/composables/useAsyncTask'
 import { getSeimg, type SeimgItem } from '@/http'
 
+const { loading: progress, run } = useAsyncTask()
 const keyword = ref<string>(''),
-  progress = ref<boolean>(false),
   searchError = ref<boolean>(false),
   resultData = ref<SeimgItem[]>([])
 
-const getImgsData = () => {
-  progress.value = true
+const getImgsData = async () => {
   searchError.value = false
-  getSeimg({ r18: 2, tag: keyword.value })
-    .then((res) => {
-      if (res.length > 0 && res[0].pid !== null) resultData.value.push(res[0])
-      else searchError.value = true
-      progress.value = false
-    })
-    .catch((err) => {
-      snackbar({ message: `Error: ${err}`, action: 'Retry' })
-      progress.value = false
-    })
+  const res = await run(() => getSeimg({ r18: 2, tag: keyword.value }))
+  if (!res) return
+  if (res.length > 0 && res[0].pid !== null) resultData.value.push(res[0])
+  else searchError.value = true
 }
 </script>
 

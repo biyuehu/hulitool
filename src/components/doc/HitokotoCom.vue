@@ -16,8 +16,8 @@
 </template>
 
 <script setup lang="ts">
-import { inject, ref } from 'vue'
-import { tips } from '@/function'
+import { ref } from 'vue'
+import { useAsyncTask } from '@/composables/useAsyncTask'
 import { getHitokoto, type HitokotoData } from '@/http'
 
 const getHitokotoSource = (hitokoto: HitokotoData): string => {
@@ -40,14 +40,11 @@ const HITOKOTO_TYPE_MAP: Record<string, string> = {
   10: '其它',
 }
 
-const setProgress = inject<(v: boolean) => void>('setProgress', () => {})
+const { run } = useAsyncTask()
 const data = ref<HitokotoData | null>(null)
-const load = () => {
-  setProgress(true)
-  getHitokoto()
-    .then((res) => (data.value = res))
-    .catch((err) => tips(`错误：${err}`, 'red'))
-    .finally(() => setProgress(false))
+const load = async () => {
+  const res = await run(getHitokoto)
+  if (res) data.value = res
 }
 load()
 </script>

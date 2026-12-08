@@ -22,7 +22,6 @@
     <mdui-card v-if="data" style="width: 100%; padding: 16px;">
       <h4 style="margin: 0 0 8px;">查询结果</h4>
       <div v-if="data.online">
-        {{ tips('服务器在线', 'lightgreen') }}
         <span><strong>状态：</strong><span style="color: green;">在线</span><br></span>
         <span><strong>域名/IP：</strong>{{ ip }}</span>
         <span><strong>端口：</strong>{{ port || '默认' }}<br></span>
@@ -30,29 +29,34 @@
         <span><strong>游戏版本：</strong>{{ data.version }}<br></span>
         <span><strong>在线人数：</strong>{{ data.players_online }} / {{ data.players_max }}</span>
       </div>
-      <div v-else>
-        {{ (tips('服务器离线！', 'red'), (data = null)) }}
-        状态：<span style="color: red;">离线</span><br>
-        <strong>域名/IP：</strong>{{ ip }}
-        <strong>端口：</strong>{{ port }}
-      </div>
     </mdui-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { inject, ref } from 'vue'
+import { ref } from 'vue'
+import { useAsyncTask } from '@/composables/useAsyncTask'
 import { tips } from '@/function'
 import { getMcmotd, type MotdData } from '@/http'
 
-const setProgress = inject<(v: boolean) => void>('setProgress', () => {})
+const { run } = useAsyncTask()
 const data = ref<MotdData | null>(null)
-const load = () => {
-  setProgress(true)
-  getMcmotd({ host: ip.value, port: port.value ? port.value : type.value === 'be' ? 19132 : 25565, type: type.value })
-    .then((res) => (data.value = res))
-    .catch((err) => tips(`错误：${err}`, 'red'))
-    .finally(() => setProgress(false))
+const load = async () => {
+  const res = await run(() =>
+    getMcmotd({
+      host: ip.value,
+      port: port.value ? port.value : type.value === 'be' ? 19132 : 25565,
+      type: type.value,
+    }),
+  )
+  if (!res) return
+  if (res.online) {
+    data.value = res
+    tips('服务器在线')
+  } else {
+    data.value = null
+    tips('服务器离线！')
+  }
 }
 const type = ref('be'),
   ip = ref(''),

@@ -23,18 +23,15 @@
 </template>
 
 <script setup lang="ts">
-import { inject, ref } from 'vue'
-import { tips } from '@/function'
+import { ref } from 'vue'
+import { useAsyncTask } from '@/composables/useAsyncTask'
 import { getSeimg, type SeimgData } from '@/http'
 
-const setProgress = inject<(v: boolean) => void>('setProgress', () => {})
+const { run } = useAsyncTask()
 const data = ref<SeimgData>([])
-const load = () => {
-  setProgress(true)
-  getSeimg({})
-    .then((res) => (data.value = res))
-    .catch((err) => tips(`错误：${err}`, 'red'))
-    .finally(() => setProgress(false))
+const load = async () => {
+  const res = await run(() => getSeimg({}))
+  if (res) data.value = res
 }
 load()
 </script>

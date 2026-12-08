@@ -1,14 +1,14 @@
 <template>
   <div style="margin-top: 20px;">
     <mdui-card style="width: 100%; padding: 16px;" class="picker">
-      <el-date-picker
+      <mdui-text-field
         style="width: 95%;"
-        v-model="birthDate"
-        :default-value="new Date(2010, 9, 1)"
         type="date"
-        placeholder="选择你的出生日期"
-        :disabled-date="disabledLifeDate"
-      />
+        label="选择你的出生日期"
+        :value="birthDateStr"
+        :max="todayStr"
+        @input="onBirthInput(($event.target as HTMLInputElement).value)"
+      ></mdui-text-field>
     </mdui-card>
 
     <mdui-card v-if="birthDate && dateHandle" style="width: 100%; padding: 16px; margin-top: 16px;">
@@ -124,12 +124,12 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import { Base64 } from 'js-base64'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { copyContent } from '@/function'
 
 const TOTAL_AGE = 80
-const disabledLifeDate = (time: Date): boolean => time.getTime() > Date.now()
+const todayStr = dayjs().format('YYYY-MM-DD')
 const countLifeDate = (time: Date) => {
   const date = dayjs(time)
   const thisDay = dayjs()
@@ -188,11 +188,19 @@ const countLifeBlock = (time: Date) => {
 let timerId: unknown[] = []
 const route = useRoute()
 const birthDate = ref<Date>()
+const birthDateStr = computed(() => (birthDate.value ? dayjs(birthDate.value).format('YYYY-MM-DD') : ''))
+const onBirthInput = (val: string): void => {
+  birthDate.value = val ? dayjs(val).toDate() : void 0
+}
 const dateHandle = ref<ReturnType<typeof countLifeDate> | null>(null)
 const results = ref<ReturnType<typeof countLifeBlock>>()
 
 const dateHandler = () => {
-  if (!birthDate.value) return
+  if (!birthDate.value) {
+    dateHandle.value = null
+    results.value = void 0
+    return
+  }
   dateHandle.value = countLifeDate(birthDate.value)
   results.value = blockHandler()
 }

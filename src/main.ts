@@ -8,8 +8,6 @@
 /* Mdui样式库 */
 import 'mdui/mdui.css'
 import 'mdui'
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
 /* Pinia与持久化存储 */
 import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
@@ -27,7 +25,6 @@ const pinia = createPinia()
 /* Vue装载插件 */
 app.use(Router)
 app.use(pinia)
-app.use(ElementPlus)
 
 /* Pinia装载插件 */
 pinia.use(piniaPluginPersistedstate)

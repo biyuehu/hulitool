@@ -1,7 +1,15 @@
 <template>
   <div
     ref="editorRef"
-    style="height: 400px; width: 100%; background-color: #282c34; color: #abb2bf; border-radius: 4px; overflow: hidden;"
+    :style="{
+      height: '400px',
+      width: '100%',
+      backgroundColor: isDark ? '#282c34' : '#ffffff',
+      color: isDark ? '#abb2bf' : '#24292f',
+      border: isDark ? 'none' : '1px solid rgb(var(--mdui-color-outline-variant))',
+      borderRadius: '4px',
+      overflow: 'hidden',
+    }"
   ></div>
 </template>
 
@@ -10,10 +18,12 @@ import { css } from '@codemirror/lang-css'
 import { html } from '@codemirror/lang-html'
 import { javascript } from '@codemirror/lang-javascript'
 import { json } from '@codemirror/lang-json'
-import type { Extension } from '@codemirror/state'
+import { Compartment, type Extension } from '@codemirror/state'
 import { oneDark } from '@codemirror/theme-one-dark'
 import { basicSetup, EditorView } from 'codemirror'
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useMainStore } from '@/store'
 
 type LangType = 'html' | 'css' | 'javascript' | 'json'
 
@@ -22,9 +32,20 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
 const langMap: Record<LangType, () => Extension> = { html, css, javascript, json }
 const editorRef = ref<HTMLDivElement>()
+const themeCompartment = new Compartment()
 let view: EditorView | null = null
 
-const baseTheme = EditorView.theme(
+const { settings } = storeToRefs(useMainStore())
+const darkMedia = window.matchMedia('(prefers-color-scheme: dark)')
+const prefersDark = ref(darkMedia.matches)
+const onMediaChange = (e: MediaQueryListEvent): void => {
+  prefersDark.value = e.matches
+}
+const isDark = computed(
+  () => settings.value.theme.layout === 'dark' || (settings.value.theme.layout === 'auto' && prefersDark.value),
+)
+
+const darkBaseTheme = EditorView.theme(
   {
     '&': { height: '400px', backgroundColor: '#282c34', color: '#abb2bf' },
     '.cm-scroller': { overflow: 'auto' },
@@ -35,15 +56,28 @@ const baseTheme = EditorView.theme(
   { dark: true },
 )
 
+const lightBaseTheme = EditorView.theme(
+  {
+    '&': { height: '400px', backgroundColor: '#ffffff', color: '#24292f' },
+    '.cm-scroller': { overflow: 'auto' },
+    '.cm-gutters': { backgroundColor: '#f6f8fa', color: '#6e7781', borderRight: '1px solid #d0d7de' },
+    '.cm-content': { caretColor: '#0969da' },
+    '.cm-cursor, .cm-dropCursor': { borderLeftColor: '#0969da' },
+  },
+  { dark: false },
+)
+
+const getThemeExtension = (dark: boolean): Extension => (dark ? [oneDark, darkBaseTheme] : lightBaseTheme)
+
 onMounted(() => {
+  darkMedia.addEventListener('change', onMediaChange)
   if (!editorRef.value) return
   view = new EditorView({
     doc: props.modelValue,
     extensions: [
       basicSetup,
       langMap[props.lang](),
-      oneDark,
-      baseTheme,
+      themeCompartment.of(getThemeExtension(isDark.value)),
       EditorView.updateListener.of((u) => {
         if (u.docChanged) emit('update:modelValue', u.state.doc.toString())
       }),
@@ -51,6 +85,10 @@ onMounted(() => {
     parent: editorRef.value,
     root: document,
   })
+})
+
+watch(isDark, (dark) => {
+  if (view) view.dispatch({ effects: themeCompartment.reconfigure(getThemeExtension(dark)) })
 })
 
 watch(
@@ -62,5 +100,8 @@ watch(
   },
 )
 
-onBeforeUnmount(() => view?.destroy())
+onBeforeUnmount(() => {
+  darkMedia.removeEventListener('change', onMediaChange)
+  if (view) view.destroy()
+})
 </script>

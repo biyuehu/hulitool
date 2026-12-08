@@ -1,11 +1,3 @@
-:root {
-  --background-color: ;
-}
-
-body {
-  background-color: var(--background-color);
-}
-
 /* biome-ignore lint/correctness/noUnknownTypeSelector: custom <card> tag used in LifecountCom and TomatoCom */
 card {
   display: block;
@@ -49,16 +41,6 @@ body {
   margin-bottom: 20px;
 }
 
-.mdui-select-menu-item {
-  height: 48px;
-  padding: 0 16px;
-  line-height: 48px;
-  cursor: pointer;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 a {
   color: rgb(66, 165, 245);
   text-decoration: none;
@@ -74,19 +56,4 @@ a {
   border: 4px;
   border-color: deepskyblue;
   color: deepskyblue;
-}
-
-.snackbar-me {
-  text-align: right;
-  background-color: rgb(18, 183, 245);
-  color: white;
-  padding: 8px;
-  border-radius: 9%;
-}
-
-.snackbar-bot {
-  text-align: right;
-  background-color: rgb(229, 227, 225);
-  padding: 8px;
-  border-radius: 9%;
 }

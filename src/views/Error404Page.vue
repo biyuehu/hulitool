@@ -1,13 +1,15 @@
 <template>
-  <div style="padding: 24px;">
-    <h3>CodeMirror 控制变量测试</h3>
-    <CodemirrorCom v-model="code" lang="javascript" />
+  <div
+    style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; gap: 16px; text-align: center;"
+  >
+    <h1 style="font-size: 4rem; margin: 0;">404</h1>
+    <p style="margin: 0; opacity: 0.7;">页面不存在</p>
+    <mdui-button variant="filled" icon="home" @click="router.push('/')">返回首页</mdui-button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import CodemirrorCom from '@/components/CodemirrorCom.vue'
+import { useRouter } from 'vue-router'
 
-const code = ref('console.log("hello codemirror")')
+const router = useRouter()
 </script>

@@ -3,9 +3,6 @@
   <mdui-tooltip content="浏览器环境运行JS">
     <mdui-button variant="elevated" class="child" @click="code ? (result = runJs(code)) : tips(1)">运行</mdui-button>
   </mdui-tooltip>
-  <mdui-tooltip content="加密JavaScript代码并压缩">
-    <mdui-button variant="elevated" class="child" @click="code ? code : tips(1)">混淆</mdui-button>
-  </mdui-tooltip>
   <mdui-button variant="filled" class="child" @click="code ? (code = formatJs(code)) : tips(1)">格式化</mdui-button>
   <mdui-tooltip content="将代码压缩成一行">
     <mdui-button variant="filled" class="child" @click="code ? (code = zipJs(code)) : tips(1)">压缩</mdui-button>
@@ -15,7 +12,7 @@
     <h4 style="margin: 0 0 8px;">Output</h4>
     <span v-html="result"></span>
   </mdui-card>
-  <iframe v-show="false" title="JS 运行沙箱"></iframe>
+  <iframe ref="sandboxRef" v-show="false" title="JS 运行沙箱"></iframe>
 </template>
 
 <script setup lang="ts">
@@ -33,8 +30,10 @@ const zipJs = (val: string): string => {
     .replace(/;+/g, ';')
     .replace(/\n/g, '')
 }
+const sandboxRef = ref<HTMLIFrameElement>()
 const runJs = (val: string): string => {
-  const ifrw = <Window>(<HTMLIFrameElement>document.querySelector('iframe')).contentWindow
+  const ifrw = sandboxRef.value?.contentWindow
+  if (!ifrw) return ''
   ifrw.document.open()
   const wrapped =
     `<script>for(let key in console){console[key]=(...params)=>document.write(params + '<br>');};try{${val}}catch(error){console.log(error)}</` +

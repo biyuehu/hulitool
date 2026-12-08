@@ -12,7 +12,7 @@
         <mdui-radio-group
           :value="settings.theme.layout"
           @change="
-            settings.theme.layout = ($event.target as HTMLInputElement).value;
+            settings.theme.layout = ($event.target as HTMLInputElement).value as ThemeLayout;
             setThemeLayout(settings.theme.layout);
           "
         >
@@ -40,7 +40,7 @@
 import { storeToRefs } from 'pinia'
 import { setThemeLayout, tips } from '@/function'
 import ThemeData from '@/json/ThemeData.json'
-import { useMainStore } from '@/store'
+import { type ThemeLayout, useMainStore } from '@/store'
 
 defineProps<{ open: boolean }>()
 const emit = defineEmits<{ 'update:open': [value: boolean] }>()

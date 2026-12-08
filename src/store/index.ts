@@ -1,6 +1,25 @@
 import { defineStore } from 'pinia'
 
-const settings = {
+export type ThemeLayout = 'auto' | 'light' | 'dark'
+
+export interface ThemeSettings {
+  layout: ThemeLayout
+  primary: string
+  accent: string
+}
+
+export interface UserSettings {
+  skey: string
+  background: string
+  theme: ThemeSettings
+}
+
+export interface MainState {
+  emuyu: number
+  settings: UserSettings
+}
+
+const createDefaultSettings = (): UserSettings => ({
   skey: '',
   background: '',
   theme: {
@@ -8,23 +27,20 @@ const settings = {
     primary: 'cyan',
     accent: 'blue',
   },
-}
+})
 
 export const useMainStore = defineStore('main', {
-  state: () => {
-    return {
-      chatgpt: [],
-      emuyu: 0,
-      settings: JSON.parse(JSON.stringify(settings)),
-    }
-  },
+  state: (): MainState => ({
+    emuyu: 0,
+    settings: createDefaultSettings(),
+  }),
   persist: {
     storage: localStorage,
   },
   getters: {},
   actions: {
     setDefaultTheme() {
-      this.settings = JSON.parse(JSON.stringify(settings))
+      this.settings = createDefaultSettings()
     },
   },
 })

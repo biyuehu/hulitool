@@ -51,7 +51,7 @@ const convert = async () => {
 
 const download = () => {
   if (!imageData.value) {
-    tips('没上传下你妈', 'orange')
+    tips('请先上传图片')
     return
   }
   downloadImg(imageData.value, `icon_${generateRandomString(5)}.ico`)

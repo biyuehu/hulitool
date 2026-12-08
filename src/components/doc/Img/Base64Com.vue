@@ -48,7 +48,7 @@ const onFileChange = (event: Event) => {
 
 const download = () => {
   if (!imageData.value) {
-    tips('请先写入URI/Base64数据！', 'orange')
+    tips('请先写入URI/Base64数据！')
     return
   }
   downloadImg(imageData.value, `base64_${generateRandomString(5)}.png`)

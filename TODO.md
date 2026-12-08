@@ -1,10 +1,7 @@
 # TODO
 
 - [ ] 全局错误提示优化、管控
-- [ ] 遗留的页面切换问题（包括randomcolor页面）
-- [ ] 黑白 codemirror
 - [ ] 标题等文字地方该改改了
-- [ ] 更改 license
 - [ ] tomato 文本排版问题
 - [ ] 新增
 

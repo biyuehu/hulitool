@@ -29,14 +29,8 @@
   </div>
 </template>
 
-<style scoped>
-:root {
-  --background-color: var(--background-color2);
-}
-</style>
-
 <script setup lang="ts">
-import { reactive, ref, watch } from 'vue'
+import { onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { randomColor } from '@/core/random'
 
 const rgbToHex = (r: number, g: number, b: number): string =>
@@ -50,9 +44,17 @@ const hexToRgb = (hex: string) => {
 const msg_before = ref<string>(randomColor()),
   rgb = reactive(hexToRgb(msg_before.value) as { r: number; g: number; b: number })
 
+const prevBg = document.body.style.backgroundColor
 document.body.style.backgroundColor = msg_before.value
+onBeforeUnmount(() => {
+  document.body.style.backgroundColor = prevBg
+})
 watch(msg_before, () => {
+  const prevBg = document.body.style.backgroundColor
   document.body.style.backgroundColor = msg_before.value
+  onBeforeUnmount(() => {
+    document.body.style.backgroundColor = prevBg
+  })
   const rgb2 = hexToRgb(msg_before.value)
   if (rgb2 !== null) {
     rgb.r = rgb2.r

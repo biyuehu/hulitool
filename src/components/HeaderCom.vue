@@ -33,8 +33,8 @@
         <mdui-icon slot="icon" name="home" style="color: #2196f3;"></mdui-icon>
         主页
       </mdui-list-item>
-      <mdui-collapse accordion>
-        <mdui-collapse-item v-for="group in docGroups" :key="group.name">
+      <mdui-collapse>
+        <mdui-collapse-item v-for="group in docGroups" :key="group.name" :value="group.name">
           <mdui-list-item slot="header" end-icon="keyboard_arrow_down">
             <mdui-icon
               v-if="group.icon.length < 20"

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "biome lint .",
     "format": "biome format --write .",
-    "check": "vue-tsc && biome check --write ."
+    "check": "vue-tsc && biome check --write .",
+    "test": "bun test"
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.2.1",

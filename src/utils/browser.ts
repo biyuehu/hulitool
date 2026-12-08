@@ -2,11 +2,7 @@ import { setTheme } from 'mdui/functions/setTheme.js'
 import { snackbar } from 'mdui/functions/snackbar.js'
 import type { ThemeLayout } from '@/store'
 
-const TIP_CODE_MAP: Record<number, string> = {
-  1: '缺少必要参数!',
-  2: '参数错误!',
-  3: '接口错误',
-}
+export const TIP_MISSING_PARAM = '缺少必要参数'
 
 export const copyContent = (content: string): void => {
   navigator.clipboard.writeText(content).then(
@@ -15,10 +11,8 @@ export const copyContent = (content: string): void => {
   )
 }
 
-export const tips = (code: number | string): void => {
-  snackbar({
-    message: String(typeof code === 'number' ? (TIP_CODE_MAP[code] ?? code) : code),
-  })
+export const tips = (message: string): void => {
+  snackbar({ message })
 }
 
 export const downloadImg = (imageBase64: string, filename: string): void => {

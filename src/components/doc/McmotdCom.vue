@@ -18,7 +18,7 @@
       maxlength="6"
       @input="port = ($event.target as HTMLInputElement).value"
     ></mdui-text-field>
-    <mdui-button full-width variant="filled" @click="ip ? load() : tips(1)">点击查询</mdui-button>
+    <mdui-button full-width variant="filled" @click="ip ? load() : tips(TIP_MISSING_PARAM)">点击查询</mdui-button>
     <mdui-card v-if="data" style="width: 100%; padding: 16px;">
       <h4 style="margin: 0 0 8px;">查询结果</h4>
       <div v-if="data.online">
@@ -37,7 +37,7 @@
 import { ref } from 'vue'
 import { useAsyncTask } from '@/composables/useAsyncTask'
 import { getMcmotd, type MotdData } from '@/http'
-import { tips } from '@/utils/browser'
+import { TIP_MISSING_PARAM, tips } from '@/utils/browser'
 
 const { run } = useAsyncTask()
 const data = ref<MotdData | null>(null)

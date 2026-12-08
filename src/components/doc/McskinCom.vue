@@ -7,7 +7,7 @@
       maxlength="30"
       @input="name = ($event.target as HTMLInputElement).value"
     ></mdui-text-field>
-    <mdui-button full-width variant="filled" @click="name ? load() : tips(1)">让我查查！</mdui-button>
+    <mdui-button full-width variant="filled" @click="name ? load() : tips(TIP_MISSING_PARAM)">让我查查！</mdui-button>
     <mdui-card v-if="data" style="width: 100%; padding: 16px;">
       <h4 style="margin: 0 0 8px;">查询结果</h4>
       <div>
@@ -26,7 +26,7 @@
 import { ref } from 'vue'
 import { useAsyncTask } from '@/composables/useAsyncTask'
 import { getMcskin, type McskinData } from '@/http'
-import { tips } from '@/utils/browser'
+import { TIP_MISSING_PARAM, tips } from '@/utils/browser'
 
 const { run } = useAsyncTask()
 const data = ref<McskinData | null>(null)

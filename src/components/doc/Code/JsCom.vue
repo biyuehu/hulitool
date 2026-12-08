@@ -1,11 +1,17 @@
 <template>
   <CodemirrorCom v-model="code" lang="javascript" />
   <mdui-tooltip content="浏览器环境运行JS">
-    <mdui-button variant="elevated" class="child" @click="code ? (result = runJs(code)) : tips(1)">运行</mdui-button>
+    <mdui-button variant="elevated" class="child" @click="code ? (result = runJs(code)) : tips(TIP_MISSING_PARAM)"
+      >运行</mdui-button
+    >
   </mdui-tooltip>
-  <mdui-button variant="filled" class="child" @click="code ? (code = formatJs(code)) : tips(1)">格式化</mdui-button>
+  <mdui-button variant="filled" class="child" @click="code ? (code = formatJs(code)) : tips(TIP_MISSING_PARAM)"
+    >格式化</mdui-button
+  >
   <mdui-tooltip content="将代码压缩成一行">
-    <mdui-button variant="filled" class="child" @click="code ? (code = zipJs(code)) : tips(1)">压缩</mdui-button>
+    <mdui-button variant="filled" class="child" @click="code ? (code = zipJs(code)) : tips(TIP_MISSING_PARAM)"
+      >压缩</mdui-button
+    >
   </mdui-tooltip>
   <mdui-button variant="filled" class="child" @click="copyContent(code)">复制</mdui-button>
   <mdui-card style="width: 100%; padding: 16px; margin-top: 12px;">
@@ -19,7 +25,7 @@
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
 import { formatJs, zipJs } from '@/core/codeFormat'
-import { copyContent, tips } from '@/utils/browser'
+import { copyContent, TIP_MISSING_PARAM, tips } from '@/utils/browser'
 
 const sandboxRef = ref<HTMLIFrameElement>()
 const runJs = (val: string): string => {

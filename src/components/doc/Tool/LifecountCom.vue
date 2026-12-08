@@ -147,13 +147,9 @@ const dateHandler = () => {
     results.value = void 0
     return
   }
-  dateHandle.value = countLifeDate(birthDate.value)
-  results.value = blockHandler()
-}
-
-const blockHandler = () => {
-  if (!birthDate.value) return
-  return countLifeBlock(birthDate.value)
+  const now = new Date()
+  dateHandle.value = countLifeDate(birthDate.value, now)
+  results.value = countLifeBlock(birthDate.value, now)
 }
 
 const share = () => {

@@ -31,9 +31,9 @@ export interface LifeBlockStats {
   }
 }
 
-export const countLifeDate = (time: Date): LifeDateStats => {
+export const countLifeDate = (time: Date, now: Date): LifeDateStats => {
   const date = dayjs(time)
-  const thisDay = dayjs()
+  const thisDay = dayjs(now)
   const deathDate = date.add(TOTAL_AGE, 'year')
   return {
     past: {
@@ -57,10 +57,10 @@ export const countLifeDate = (time: Date): LifeDateStats => {
   }
 }
 
-export const countLifeBlock = (time: Date): LifeBlockStats => {
+export const countLifeBlock = (time: Date, now: Date): LifeBlockStats => {
   const blockArr: { type: string }[] = []
   const date = dayjs(time)
-  const thisDay = dayjs()
+  const thisDay = dayjs(now)
   const pastDate = thisDay.diff(date, 'day')
   const fromDeathDate = date.add(TOTAL_AGE, 'year').diff(thisDay, 'day')
   const fromRetiredDate = date.add(65, 'year').diff(thisDay, 'day')

@@ -62,14 +62,4 @@ export const encodeUnicode = (code: string, mode: 0 | 1, isDecimal: boolean, all
     .join('')
 
 export const decodeUnicode = (code: string): string =>
-  JSON.parse(
-    `{"text": "${code
-      .replace(/\\/g, '\\\\')
-      .replace(/\r/g, '\\r')
-      .replace(/\n/g, '\\n')
-      .replace(/\t/g, '\\t')
-      .replace(/\b/g, '\\b')
-      .replace(/"/g, '\\"')
-      .replace(/'/g, "\\'")
-      .replace(/\\\\u/g, '\\u')}"}`,
-  ).text
+  code.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))

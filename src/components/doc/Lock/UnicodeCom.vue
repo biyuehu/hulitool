@@ -1,16 +1,15 @@
 <template>
-  <div style="display: flex; flex-direction: column; gap: 12px;">
-    <mdui-text-field
-      label="编码前"
-      rows="8"
-      :value="msg_before"
-      @input="msg_before = ($event.target as HTMLInputElement).value"
-    ></mdui-text-field>
-    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <mdui-button variant="filled" @click="msg_after = encodeUnicode(msg_before, type, decimal, allcode)"
-        >编码</mdui-button
-      >
-      <mdui-button variant="elevated" @click="msg_before = decodeUnicode(msg_after)">解码</mdui-button>
+  <CodecPanel
+    before-label="编码前"
+    after-label="编码后"
+    encode-text="编码"
+    decode-text="解码"
+    :rows="8"
+    :initial-before="initialBefore"
+    :encode="(val) => encodeUnicode(val, type, decimal, allcode)"
+    :decode="decodeUnicode"
+  >
+    <template #controls>
       <mdui-select
         :value="String(type)"
         @change="type = Number(($event.target as HTMLInputElement).value) as 0 | 1"
@@ -30,18 +29,13 @@
         @change="decimal = ($event.target as HTMLInputElement).checked"
         >十进制编码</mdui-checkbox
       >
-    </div>
-    <mdui-text-field
-      label="编码后"
-      rows="8"
-      :value="msg_after"
-      @input="msg_after = ($event.target as HTMLInputElement).value"
-    ></mdui-text-field>
-  </div>
+    </template>
+  </CodecPanel>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import CodecPanel from '@/components/CodecPanel.vue'
 
 const encodeUnicode = (code: string, mode: 0 | 1, isDecimal: boolean, all: boolean): string => {
   const ASCLL = ` !"#&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^—·abcdefghijklmnopqrstuvwxyz{|}~\n`
@@ -69,9 +63,8 @@ const decodeUnicode = (code: string): string =>
       .replace(/\\\\u/g, '\\u')}"}`,
   ).text
 
-const msg_before = ref(`The universe said I love you,and because you are love\n宇宙说我爱你，因为你就是爱`),
-  msg_after = ref(''),
-  type = ref<0 | 1>(0),
-  decimal = ref<boolean>(false),
-  allcode = ref<boolean>(false)
+const initialBefore = `The universe said I love you,and because you are love\n宇宙说我爱你，因为你就是爱`
+const type = ref<0 | 1>(0)
+const decimal = ref(false)
+const allcode = ref(false)
 </script>

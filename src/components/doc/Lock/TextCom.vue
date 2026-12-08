@@ -1,26 +1,18 @@
 <template>
-  <div style="display: flex; flex-direction: column; gap: 12px;">
-    <mdui-text-field
-      label="转义前"
-      rows="8"
-      :value="msg_before"
-      @input="msg_before = ($event.target as HTMLInputElement).value"
-    ></mdui-text-field>
-    <div>
-      <mdui-button variant="filled" class="child" @click="msg_after = encodeText(msg_before)">转义</mdui-button>
-      <mdui-button variant="elevated" class="child" @click="msg_before = decodeText(msg_after)">去转义</mdui-button>
-    </div>
-    <mdui-text-field
-      label="转义后"
-      rows="8"
-      :value="msg_after"
-      @input="msg_after = ($event.target as HTMLInputElement).value"
-    ></mdui-text-field>
-  </div>
+  <CodecPanel
+    before-label="转义前"
+    after-label="转义后"
+    encode-text="转义"
+    decode-text="去转义"
+    :rows="8"
+    :initial-before="initialBefore"
+    :encode="encodeText"
+    :decode="decodeText"
+  />
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import CodecPanel from '@/components/CodecPanel.vue'
 
 const replaceByMap = (code: string, map: Record<string, string>, pattern: RegExp): string =>
   code.length === 0 ? '' : code.replace(pattern, (m) => map[m])
@@ -37,12 +29,11 @@ const decodeText = (code: string): string =>
     /\\[rntb\\'"]/g,
   )
 
-const msg_before = ref(`[
+const initialBefore = `[
     {
         "path": "/doc/bilicomponent",
         "icon": "<svg class="icon" style="width: 1em;" fill="#EB5480" p-id="1511"></svg>",
         "name": "B站查成分"
     }
-]`),
-  msg_after = ref('')
+]`
 </script>

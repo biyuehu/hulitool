@@ -23,8 +23,14 @@ describe('crypto', () => {
     }
   })
 
-  test('decryptText returns empty string with wrong key', () => {
-    const cipher = encryptText('foxtool', 'AES', 'right-key')
-    expect(decryptText(cipher, 'AES', 'wrong-key')).toBe('')
+  test('decryptText returns empty string with wrong key across all LOCK_TYPES', () => {
+    for (const type of LOCK_TYPES) {
+      const cipher = encryptText('foxtool', type, 'right-key')
+      expect(decryptText(cipher, type, 'wrong-key')).toBe('')
+    }
+  })
+
+  test('decryptText returns empty string for malformed ciphertext', () => {
+    for (const type of LOCK_TYPES) expect(decryptText('not-valid-ciphertext', type, 'k123')).toBe('')
   })
 })

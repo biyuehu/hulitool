@@ -34,5 +34,10 @@ export type LockType = (typeof LOCK_TYPES)[number]
 export const encryptText = (code: string, lockType: LockType, lockKey: string): string =>
   CryptoJS[lockType].encrypt(code, lockKey).toString()
 
-export const decryptText = (code: string, lockType: LockType, lockKey: string): string =>
-  CryptoJS[lockType].decrypt(code, lockKey).toString(CryptoJS.enc.Utf8)
+export const decryptText = (code: string, lockType: LockType, lockKey: string): string => {
+  try {
+    return CryptoJS[lockType].decrypt(code, lockKey).toString(CryptoJS.enc.Utf8)
+  } catch {
+    return ''
+  }
+}

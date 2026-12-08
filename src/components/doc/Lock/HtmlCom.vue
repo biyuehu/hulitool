@@ -13,19 +13,5 @@
 
 <script setup lang="ts">
 import CodecPanel from '@/components/CodecPanel.vue'
-
-const replaceByMap = (code: string, map: Record<string, string>, pattern: RegExp): string =>
-  code.length === 0 ? '' : code.replace(pattern, (m) => map[m])
-const encodeHtml = (code: string): string =>
-  replaceByMap(
-    code,
-    { '&': '&amp;', '<': '&lt;', '>': '&gt;', ' ': '&nbsp;', "'": '&#39;', '"': '&quot;' },
-    /[&<> '"]/g,
-  )
-const decodeHtml = (code: string): string =>
-  replaceByMap(
-    code,
-    { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&nbsp;': ' ', '&#39;': "'", '&quot;': '"' },
-    /&(amp|lt|gt|nbsp|#39|quot);/g,
-  )
+import { decodeHtml, encodeHtml } from '@/core/codec'
 </script>

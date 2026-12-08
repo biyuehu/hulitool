@@ -11,26 +11,14 @@
 </template>
 
 <script setup lang="ts">
-import BeautifyJs from 'js-beautify'
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
-import { copyContent, tips } from '@/function'
+import { formatJson, validateJson, zipJson } from '@/core/codeFormat'
+import { copyContent, tips } from '@/utils/browser'
 
 const checkJson = (val: string): void => {
-  try {
-    JSON.parse(val)
-    tips('JSON格式正确')
-  } catch (err) {
-    tips(`JSON格式错误：${err}`)
-  }
-}
-const formatJson = (val: string, tabSize = 4): string => BeautifyJs.js(val, { indent_size: tabSize })
-const zipJson = (val: string): string => {
-  try {
-    return JSON.stringify(JSON.parse(val))
-  } catch {
-    return val.replace(/\s+/g, '')
-  }
+  const res = validateJson(val)
+  tips(res.ok ? 'JSON格式正确' : `JSON格式错误：${res.error}`)
 }
 
 const code = ref<string>('')

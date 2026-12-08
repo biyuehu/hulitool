@@ -36,32 +36,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import CodecPanel from '@/components/CodecPanel.vue'
-
-const encodeUnicode = (code: string, mode: 0 | 1, isDecimal: boolean, all: boolean): string => {
-  const ASCLL = ` !"#&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^—·abcdefghijklmnopqrstuvwxyz{|}~\n`
-  return code
-    .split('')
-    .map((key) =>
-      ASCLL.includes(key) && !all
-        ? key
-        : mode === 1
-          ? `&#${key.charCodeAt(0).toString(isDecimal ? 10 : 16)}`.toUpperCase()
-          : `\\u${key.charCodeAt(0).toString(16).padStart(4, '0')}`,
-    )
-    .join('')
-}
-const decodeUnicode = (code: string): string =>
-  JSON.parse(
-    `{"text": "${code
-      .replace(/\\/g, '\\\\')
-      .replace(/\r/g, '\\r')
-      .replace(/\n/g, '\\n')
-      .replace(/\t/g, '\\t')
-      .replace(/\b/g, '\\b')
-      .replace(/"/g, '\\"')
-      .replace(/'/g, "\\'")
-      .replace(/\\\\u/g, '\\u')}"}`,
-  ).text
+import { decodeUnicode, encodeUnicode } from '@/core/codec'
 
 const initialBefore = `The universe said I love you,and because you are love\n宇宙说我爱你，因为你就是爱`
 const type = ref<0 | 1>(0)

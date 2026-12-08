@@ -16,20 +16,11 @@
 </template>
 
 <script setup lang="ts">
-import BeautifyJs from 'js-beautify'
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
-import { copyContent, tips } from '@/function'
+import { formatJs, zipJs } from '@/core/codeFormat'
+import { copyContent, tips } from '@/utils/browser'
 
-const formatJs = (val: string, tabSize = 4): string => BeautifyJs.js(val, { indent_size: tabSize })
-const zipJs = (val: string): string => {
-  if (val.length === 0) return ''
-  return val
-    .replace(/( * )/g, ' ')
-    .replace(/\/\*[\s\S]*?\*\/|([^\\:]|^)\/\/.*$/gm, '$1')
-    .replace(/;+/g, ';')
-    .replace(/\n/g, '')
-}
 const sandboxRef = ref<HTMLIFrameElement>()
 const runJs = (val: string): string => {
   const ifrw = sandboxRef.value?.contentWindow

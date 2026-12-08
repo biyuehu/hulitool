@@ -126,64 +126,10 @@ import dayjs from 'dayjs'
 import { Base64 } from 'js-base64'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { copyContent } from '@/function'
+import { countLifeBlock, countLifeDate, type LifeBlockStats, type LifeDateStats } from '@/core/lifecount'
+import { copyContent } from '@/utils/browser'
 
-const TOTAL_AGE = 80
 const todayStr = dayjs().format('YYYY-MM-DD')
-const countLifeDate = (time: Date) => {
-  const date = dayjs(time)
-  const thisDay = dayjs()
-  const deathDate = date.add(TOTAL_AGE, 'year')
-  return {
-    past: {
-      year: thisDay.diff(date, 'year'),
-      month: thisDay.diff(date, 'month'),
-      week: thisDay.diff(date, 'week'),
-      day: thisDay.diff(date, 'day'),
-      hour: thisDay.diff(date, 'hour'),
-      minute: thisDay.diff(date, 'minute'),
-      second: thisDay.diff(date, 'second'),
-    },
-    have: {
-      year: deathDate.diff(thisDay, 'year'),
-      month: deathDate.diff(thisDay, 'month'),
-      week: deathDate.diff(thisDay, 'week'),
-      day: deathDate.diff(thisDay, 'day'),
-      hour: deathDate.diff(thisDay, 'hour'),
-      minute: deathDate.diff(thisDay, 'minute'),
-      second: deathDate.diff(thisDay, 'second'),
-    },
-  }
-}
-
-const countLifeBlock = (time: Date) => {
-  const blockArr: { type: string }[] = []
-  const date = dayjs(time)
-  const thisDay = dayjs()
-  const oneBlockHour = 24 * 72
-  const haveChildren = 28
-  const pastDate = thisDay.diff(date, 'day')
-  const deathDate = date.add(80, 'year')
-  const fromDeathDate = deathDate.diff(thisDay, 'day')
-  const retiredDate = date.add(65, 'year')
-  const fromRetiredDate = retiredDate.diff(thisDay, 'day')
-  const babyrenDate = date.add(18 + haveChildren, 'year')
-  const fromChildrenDate = babyrenDate.diff(thisDay, 'day')
-  const parentsDate = date.add(80 - haveChildren, 'year')
-  const fromParentsDate = parentsDate.diff(thisDay, 'day')
-  const past = Math.max(0, ~~(pastDate / 72))
-  const sleep = ~~((8 * fromDeathDate) / oneBlockHour)
-  const work = fromRetiredDate <= 0 ? 0 : ~~((8 * fromRetiredDate) / oneBlockHour)
-  const baby = fromChildrenDate <= 0 ? 0 : ~~((5 * fromChildrenDate) / oneBlockHour)
-  const parents = fromParentsDate <= 0 ? 0 : ~~(((fromParentsDate / 31) * 24) / oneBlockHour)
-  let surplus = 400 - (sleep + past + work + baby + parents)
-  if (surplus <= 0) surplus = 0
-  const data = { past, sleep, work, baby, parents, surplus }
-  for (const e of Object.keys(data)) {
-    for (let i = 0; i < data[e as keyof typeof data]; i++) blockArr.push({ type: e })
-  }
-  return { blockArr, length: data }
-}
 
 let timerId: unknown[] = []
 const route = useRoute()
@@ -192,8 +138,8 @@ const birthDateStr = computed(() => (birthDate.value ? dayjs(birthDate.value).fo
 const onBirthInput = (val: string): void => {
   birthDate.value = val ? dayjs(val).toDate() : void 0
 }
-const dateHandle = ref<ReturnType<typeof countLifeDate> | null>(null)
-const results = ref<ReturnType<typeof countLifeBlock>>()
+const dateHandle = ref<LifeDateStats | null>(null)
+const results = ref<LifeBlockStats>()
 
 const dateHandler = () => {
   if (!birthDate.value) {

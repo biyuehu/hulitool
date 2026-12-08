@@ -8,25 +8,10 @@
 </template>
 
 <script setup lang="ts">
-import BeautifyJs from 'js-beautify'
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
-import { copyContent, tips } from '@/function'
-
-const formatHtml = (val: string, tabSize = 4): string => BeautifyJs.html(val, { indent_size: tabSize })
-const zipHtml = (val: string): string => {
-  if (val.length === 0) return ''
-  return val
-    .replace(/<!--([\s\S]*?)-->|<!--/g, '')
-    .replace(/( * )/g, ' ')
-    .replace(/\/\*[\s\S]*?\*\/|([^\\:]|^)\/\/.*$/gm, '$1')
-    .replace(/;+/g, ';')
-    .replace(/\n/g, '')
-    .replace(', ', ',')
-    .replace('> <', '><')
-    .replace('" ', '"')
-    .replace(', ', ',')
-}
+import { formatHtml, zipHtml } from '@/core/codeFormat'
+import { copyContent, tips } from '@/utils/browser'
 
 const code = ref<string>('')
 </script>

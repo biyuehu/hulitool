@@ -7,13 +7,14 @@
       @input="before = ($event.target as HTMLInputElement).value"
     ></mdui-text-field>
     <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <mdui-button variant="filled" @click="after = encode(before)">{{ encodeText }}</mdui-button>
+      <mdui-button variant="filled" @click="runEncode">{{ encodeText }}</mdui-button>
       <mdui-tooltip v-if="decodeTooltip" :content="decodeTooltip">
-        <mdui-button variant="elevated" @click="before = decode(after)">{{ decodeText }}</mdui-button>
+        <mdui-button variant="elevated" @click="runDecode">{{ decodeText }}</mdui-button>
       </mdui-tooltip>
-      <mdui-button v-else variant="elevated" @click="before = decode(after)">{{ decodeText }}</mdui-button>
+      <mdui-button v-else variant="elevated" @click="runDecode">{{ decodeText }}</mdui-button>
       <slot name="controls" />
     </div>
+    <slot name="extra" />
     <mdui-text-field
       :label="afterLabel"
       :rows="rows"
@@ -25,6 +26,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { tips } from '@/utils/browser'
 
 const props = defineProps<{
   beforeLabel: string
@@ -40,4 +42,20 @@ const props = defineProps<{
 
 const before = ref(props.initialBefore)
 const after = ref('')
+
+const runEncode = (): void => {
+  try {
+    after.value = props.encode(before.value)
+  } catch (err) {
+    tips(`处理失败：${err}`)
+  }
+}
+
+const runDecode = (): void => {
+  try {
+    before.value = props.decode(after.value)
+  } catch (err) {
+    tips(`处理失败：${err}`)
+  }
+}
 </script>

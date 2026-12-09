@@ -97,6 +97,16 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/code/DiffCom.vue'),
         meta: { name: '文本对比', descr: '纯本地行级 Diff' },
       },
+      {
+        path: 'table-convert',
+        component: () => import('@/views/tools/code/TableConvertCom.vue'),
+        meta: { name: '表格互转', descr: 'CSV / TSV / Markdown / JSON 互转' },
+      },
+      {
+        path: 'structured',
+        component: () => import('@/views/tools/code/StructuredCom.vue'),
+        meta: { name: 'YAML/TOML 互转', descr: 'JSON / YAML / TOML 互转与 JSONPath 提取' },
+      },
     ],
   },
   {
@@ -143,6 +153,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/security/JwtCom.vue'),
         meta: { name: 'JWT 解析', descr: '纯本地解码 / 过期检查 / HS256 验签' },
       },
+      {
+        path: 'cipher-stats',
+        component: () => import('@/views/tools/security/CipherStatsCom.vue'),
+        meta: { name: '经典密码与词频', descr: '莫尔斯电码 / 盲文 / 凯撒密码 / 词频统计' },
+      },
     ],
   },
   {
@@ -179,6 +194,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/media/AudioCom.vue'),
         meta: { name: '节拍器与噪音', descr: 'Web Audio 本地合成' },
       },
+      {
+        path: 'wallpaper',
+        component: () => import('@/views/tools/media/WallpaperCom.vue'),
+        meta: { name: '底图生成', descr: '纯色 / 渐变 / 网格 / 点阵壁纸导出' },
+      },
     ],
   },
   {
@@ -208,9 +228,30 @@ export const toolGroups: ToolGroup[] = [
         meta: { name: '时间检视', descr: '时间戳 / 时区 / 相对时间 / 批量转换' },
       },
       {
+        path: 'cron',
+        component: () => import('@/views/tools/life/CronCom.vue'),
+        meta: { name: 'Cron 预览', descr: '表达式说明与未来触发时间' },
+      },
+      {
         path: 'random',
         component: () => import('@/views/tools/life/RandomCom.vue'),
         meta: { name: '随机数生成' },
+      },
+    ],
+  },
+  {
+    name: '兴趣实验室',
+    icon: 'science',
+    items: [
+      {
+        path: 'kana',
+        component: () => import('@/views/tools/lab/KanaCom.vue'),
+        meta: { name: '日语假名实验室', descr: '平片假名 / Hepburn 罗马字 / 五十音 / 测验' },
+      },
+      {
+        path: 'music',
+        component: () => import('@/views/tools/lab/MusicCom.vue'),
+        meta: { name: '乐理小工具', descr: '音程 / 音阶 / 和弦 / 五度圈 / 试听' },
       },
     ],
   },

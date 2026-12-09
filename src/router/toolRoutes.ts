@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 
-export interface DocRouteMeta {
+export interface ToolRouteMeta {
   name: string
   descr?: string
   icon?: string
@@ -8,23 +8,23 @@ export interface DocRouteMeta {
 }
 
 declare module 'vue-router' {
-  interface RouteMeta extends Partial<DocRouteMeta> {}
+  interface RouteMeta extends Partial<ToolRouteMeta> {}
 }
 
-export interface DocGroup {
+export interface ToolGroup {
   name: string
   icon: string
-  items: (RouteRecordRaw & { meta: DocRouteMeta })[]
+  items: (RouteRecordRaw & { meta: ToolRouteMeta })[]
 }
 
-export const docGroups: DocGroup[] = [
+export const toolGroups: ToolGroup[] = [
   {
     name: '在线接口',
     icon: 'cloud_circle',
     items: [
       {
         path: 'seimg',
-        component: () => import('@/components/doc/SeimgCom.vue'),
+        component: () => import('@/views/tools/api/SeimgCom.vue'),
         meta: {
           name: '随机色图',
           icon: 'collections',
@@ -32,7 +32,7 @@ export const docGroups: DocGroup[] = [
       },
       {
         path: 'hitokoto',
-        component: () => import('@/components/doc/HitokotoCom.vue'),
+        component: () => import('@/views/tools/api/HitokotoCom.vue'),
         meta: {
           name: '糊狸一言',
           icon: 'announcement',
@@ -40,7 +40,7 @@ export const docGroups: DocGroup[] = [
       },
       {
         path: 'mcmotd',
-        component: () => import('@/components/doc/McmotdCom.vue'),
+        component: () => import('@/views/tools/api/McmotdCom.vue'),
         meta: {
           name: 'MCMOTD',
           descr: 'MCBE&JE服务器状态查询',
@@ -49,7 +49,7 @@ export const docGroups: DocGroup[] = [
       },
       {
         path: 'mcskin',
-        component: () => import('@/components/doc/McskinCom.vue'),
+        component: () => import('@/views/tools/api/McskinCom.vue'),
         meta: {
           name: 'MC皮肤查询',
           descr: '获取MinecraftJava正版用户的皮肤与披风',
@@ -63,23 +63,23 @@ export const docGroups: DocGroup[] = [
     icon: 'code',
     items: [
       {
-        path: 'code_html',
-        component: () => import('@/components/doc/code/HtmlCom.vue'),
+        path: 'html',
+        component: () => import('@/views/tools/code/HtmlCom.vue'),
         meta: { name: 'HTML&XML', descr: '格式化 / 压缩' },
       },
       {
-        path: 'code_css',
-        component: () => import('@/components/doc/code/CssCom.vue'),
+        path: 'css',
+        component: () => import('@/views/tools/code/CssCom.vue'),
         meta: { name: 'CSS', descr: '格式化 / 压缩' },
       },
       {
-        path: 'code_js',
-        component: () => import('@/components/doc/code/JsCom.vue'),
+        path: 'js',
+        component: () => import('@/views/tools/code/JsCom.vue'),
         meta: { name: 'JS', descr: '运行 / 格式化 / 压缩 / 混淆' },
       },
       {
-        path: 'code_json',
-        component: () => import('@/components/doc/code/JsonCom.vue'),
+        path: 'json',
+        component: () => import('@/views/tools/code/JsonCom.vue'),
         meta: { name: 'JSON', descr: '检验 / 格式化 / 压缩 / 编码' },
       },
     ],
@@ -89,38 +89,38 @@ export const docGroups: DocGroup[] = [
     icon: 'lock_outline',
     items: [
       {
-        path: 'lock_unicode',
-        component: () => import('@/components/doc/lock/UnicodeCom.vue'),
+        path: 'unicode',
+        component: () => import('@/views/tools/lock/UnicodeCom.vue'),
         meta: { name: 'Unicode', descr: '万国码转换' },
       },
       {
-        path: 'lock_base64',
-        component: () => import('@/components/doc/lock/Base64Com.vue'),
+        path: 'base64',
+        component: () => import('@/views/tools/lock/Base64Com.vue'),
         meta: { name: 'Base64', descr: 'Base64()' },
       },
       {
-        path: 'lock_html',
-        component: () => import('@/components/doc/lock/HtmlCom.vue'),
+        path: 'html-entity',
+        component: () => import('@/views/tools/lock/HtmlCom.vue'),
         meta: { name: 'HTML实体', descr: 'HTML实体转义' },
       },
       {
-        path: 'lock_url',
-        component: () => import('@/components/doc/lock/UrlCom.vue'),
+        path: 'url',
+        component: () => import('@/views/tools/lock/UrlCom.vue'),
         meta: { name: 'URL', descr: '地址链接编码' },
       },
       {
-        path: 'lock_text',
-        component: () => import('@/components/doc/lock/TextCom.vue'),
+        path: 'text',
+        component: () => import('@/views/tools/lock/TextCom.vue'),
         meta: { name: '文本转义', descr: '经典的反斜杠' },
       },
       {
-        path: 'lock_hash',
-        component: () => import('@/components/doc/lock/HashCom.vue'),
+        path: 'hash',
+        component: () => import('@/views/tools/lock/HashCom.vue'),
         meta: { name: '哈希', descr: 'MD5 / SHA256...' },
       },
       {
-        path: 'lock_lock',
-        component: () => import('@/components/doc/lock/LockCom.vue'),
+        path: 'cipher',
+        component: () => import('@/views/tools/lock/LockCom.vue'),
         meta: { name: '加密', descr: 'AES / DES...' },
       },
     ],
@@ -130,18 +130,18 @@ export const docGroups: DocGroup[] = [
     icon: 'image',
     items: [
       {
-        path: 'img_png2ico',
-        component: () => import('@/components/doc/img/Png2icoCom.vue'),
+        path: 'png2ico',
+        component: () => import('@/views/tools/img/Png2icoCom.vue'),
         meta: { name: 'ICO', descr: 'PNG转ICO' },
       },
       {
-        path: 'img_base64',
-        component: () => import('@/components/doc/img/Base64Com.vue'),
+        path: 'img-base64',
+        component: () => import('@/views/tools/img/Base64Com.vue'),
         meta: { name: 'Base64&Img', descr: '图片转Base64' },
       },
       {
-        path: 'img_qrcode',
-        component: () => import('@/components/doc/img/QrcodeCom.vue'),
+        path: 'qrcode',
+        component: () => import('@/views/tools/img/QrcodeCom.vue'),
         meta: { name: 'QR Code', descr: '二维码生成' },
       },
     ],
@@ -151,31 +151,31 @@ export const docGroups: DocGroup[] = [
     icon: 'extension',
     items: [
       {
-        path: 'tool_lifecount',
-        component: () => import('@/components/doc/tool/LifecountCom.vue'),
+        path: 'lifecount',
+        component: () => import('@/views/tools/tool/LifecountCom.vue'),
         meta: { name: '人生小格' },
       },
-      { path: 'tool_emuyu', component: () => import('@/components/doc/tool/EmuyuCom.vue'), meta: { name: '电子木鱼' } },
+      { path: 'emuyu', component: () => import('@/views/tools/tool/EmuyuCom.vue'), meta: { name: '电子木鱼' } },
       {
-        path: 'tool_tomato',
-        component: () => import('@/components/doc/tool/TomatoCom.vue'),
+        path: 'tomato',
+        component: () => import('@/views/tools/tool/TomatoCom.vue'),
         meta: { name: '番茄时钟' },
       },
       {
-        path: 'tool_pixiv',
+        path: 'pixiv',
         component: () => import('@/views/standalone/ToolPixivPage.vue'),
         meta: { name: 'Pixiv搜图', page: true },
       },
-      { path: 'tool_ua', component: () => import('@/components/doc/tool/UaCom.vue'), meta: { name: 'UA标识解析' } },
-      { path: 'tool_color', component: () => import('@/components/doc/tool/ColorCom.vue'), meta: { name: '随机颜色' } },
-      { path: 'tool_time', component: () => import('@/components/doc/tool/TimeCom.vue'), meta: { name: '时间转换' } },
+      { path: 'ua', component: () => import('@/views/tools/tool/UaCom.vue'), meta: { name: 'UA标识解析' } },
+      { path: 'color', component: () => import('@/views/tools/tool/ColorCom.vue'), meta: { name: '随机颜色' } },
+      { path: 'time', component: () => import('@/views/tools/tool/TimeCom.vue'), meta: { name: '时间转换' } },
       {
-        path: 'tool_random',
-        component: () => import('@/components/doc/tool/RandomCom.vue'),
+        path: 'random',
+        component: () => import('@/views/tools/tool/RandomCom.vue'),
         meta: { name: '随机数生成' },
       },
     ],
   },
 ]
 
-export const docRoutes: (RouteRecordRaw & { meta: DocRouteMeta })[] = docGroups.flatMap((g) => g.items)
+export const toolRoutes: (RouteRecordRaw & { meta: ToolRouteMeta })[] = toolGroups.flatMap((g) => g.items)

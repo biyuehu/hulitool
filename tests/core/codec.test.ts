@@ -1,5 +1,13 @@
 import { describe, expect, test } from 'bun:test'
-import { decodeHtml, decodeText, decodeUnicode, encodeHtml, encodeText, encodeUnicode } from '@/core/codec'
+import {
+  decodeHtml,
+  decodeText,
+  decodeUnicode,
+  encodeHtml,
+  encodeText,
+  encodeUnicode,
+  inspectUnicodeChars,
+} from '@/core/codec'
 
 describe('codec', () => {
   test('encodeHtml escapes HTML special characters', () => {
@@ -28,11 +36,27 @@ describe('codec', () => {
   })
 
   test('encodeUnicode formats HTML numeric entities in mode 1', () => {
-    expect(encodeUnicode('A', 1, true, true)).toBe('&#65')
-    expect(encodeUnicode('A', 1, false, true)).toBe('&#41')
+    expect(encodeUnicode('A', 1, true, true)).toBe('&#65;')
+    expect(encodeUnicode('A', 1, false, true)).toBe('&#x41;')
   })
 
-  test('decodeUnicode restores escaped unicode sequences and newlines', () => {
-    expect(decodeUnicode('hi\\u5b87\\u5b99\n!')).toBe('hi宇宙\n!')
+  test('decodeUnicode restores escaped unicode sequences, code points, and HTML entities', () => {
+    expect(decodeUnicode('hi\\u5b87\\u5b99\\u{1f98a}&#65;&#x42;\n!')).toBe('hi宇宙🦊AB\n!')
+  })
+
+  test('inspectUnicodeChars returns code point, UTF-8/16 hex, and truncation flag', () => {
+    const res = inspectUnicodeChars('A🦊!', 2)
+    expect(res.truncated).toBe(true)
+    expect(res.chars).toHaveLength(2)
+    expect(res.chars[1]).toEqual({
+      char: '🦊',
+      codePoint: 'U+1F98A',
+      decimal: 129418,
+      utf8Hex: 'F0 9F A6 8A',
+      utf16Hex: 'D83E DD8A',
+      jsEscape: '\\u{1f98a}',
+      htmlDec: '&#129418;',
+      htmlHex: '&#x1F98A;',
+    })
   })
 })

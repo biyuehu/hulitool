@@ -161,7 +161,7 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'jwt',
         component: () => import('@/views/tools/security/JwtCom.vue'),
-        meta: { name: 'JWT 解析', descr: '纯本地解码 / 过期检查 / HS256 验签' },
+        meta: { name: 'JWT 解析', descr: '过期检查 / HS256 验签' },
       },
       {
         path: 'classic-cipher',
@@ -207,7 +207,7 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'wallpaper',
         component: () => import('@/views/tools/media/WallpaperCom.vue'),
-        meta: { name: '底图生成', descr: '纯色 / 渐变 / 网格 / 点阵壁纸导出' },
+        meta: { name: '底图生成', descr: '纯色 / 渐变 / 网格 / 点阵壁纸' },
       },
     ],
   },
@@ -218,15 +218,23 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'lifecount',
         component: () => import('@/views/tools/life/LifecountCom.vue'),
-        meta: { name: '人生小格' },
+        meta: { name: '人生小格', descr: '人生进度 400 格可视化' },
       },
-      { path: 'emuyu', component: () => import('@/views/tools/life/EmuyuCom.vue'), meta: { name: '电子木鱼' } },
+      {
+        path: 'emuyu',
+        component: () => import('@/views/tools/life/EmuyuCom.vue'),
+        meta: { name: '电子木鱼', descr: '敲击积攒电子功德' },
+      },
       {
         path: 'tomato',
         component: () => import('@/views/tools/life/TomatoCom.vue'),
-        meta: { name: '番茄时钟' },
+        meta: { name: '番茄时钟', descr: '专注工作与休息计时' },
       },
-      { path: 'ua', component: () => import('@/views/tools/life/UaCom.vue'), meta: { name: 'UA标识解析' } },
+      {
+        path: 'ua',
+        component: () => import('@/views/tools/life/UaCom.vue'),
+        meta: { name: 'UA标识解析', descr: '浏览器与设备 User-Agent 解析' },
+      },
       {
         path: 'color',
         component: () => import('@/views/tools/life/ColorCom.vue'),
@@ -245,7 +253,7 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'random',
         component: () => import('@/views/tools/life/RandomCom.vue'),
-        meta: { name: '随机数生成' },
+        meta: { name: '随机数生成', descr: '区间整数与随机字符串' },
       },
     ],
   },

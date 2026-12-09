@@ -105,42 +105,42 @@ export const toolGroups: ToolGroup[] = [
     items: [
       {
         path: 'unicode',
-        component: () => import('@/views/tools/lock/UnicodeCom.vue'),
+        component: () => import('@/views/tools/security/UnicodeCom.vue'),
         meta: { name: 'Unicode', descr: '万国码转换' },
       },
       {
         path: 'base64',
-        component: () => import('@/views/tools/lock/Base64Com.vue'),
+        component: () => import('@/views/tools/security/Base64Com.vue'),
         meta: { name: 'Base64', descr: 'Base64()' },
       },
       {
         path: 'html-entity',
-        component: () => import('@/views/tools/lock/HtmlCom.vue'),
+        component: () => import('@/views/tools/security/HtmlCom.vue'),
         meta: { name: 'HTML实体', descr: 'HTML实体转义' },
       },
       {
         path: 'url',
-        component: () => import('@/views/tools/lock/UrlCom.vue'),
+        component: () => import('@/views/tools/security/UrlCom.vue'),
         meta: { name: 'URL', descr: '地址链接编码' },
       },
       {
         path: 'text',
-        component: () => import('@/views/tools/lock/TextCom.vue'),
+        component: () => import('@/views/tools/security/TextCom.vue'),
         meta: { name: '文本转义', descr: '经典的反斜杠' },
       },
       {
         path: 'hash',
-        component: () => import('@/views/tools/lock/HashCom.vue'),
+        component: () => import('@/views/tools/security/HashCom.vue'),
         meta: { name: '哈希', descr: 'MD5 / SHA256...' },
       },
       {
         path: 'cipher',
-        component: () => import('@/views/tools/lock/LockCom.vue'),
+        component: () => import('@/views/tools/security/LockCom.vue'),
         meta: { name: '加密', descr: 'AES / DES...' },
       },
       {
         path: 'jwt',
-        component: () => import('@/views/tools/lock/JwtCom.vue'),
+        component: () => import('@/views/tools/security/JwtCom.vue'),
         meta: { name: 'JWT 解析', descr: '纯本地解码 / 过期检查 / HS256 验签' },
       },
     ],
@@ -151,32 +151,32 @@ export const toolGroups: ToolGroup[] = [
     items: [
       {
         path: 'png2ico',
-        component: () => import('@/views/tools/img/Png2icoCom.vue'),
+        component: () => import('@/views/tools/media/Png2icoCom.vue'),
         meta: { name: 'ICO', descr: 'PNG转ICO' },
       },
       {
         path: 'img-base64',
-        component: () => import('@/views/tools/img/Base64Com.vue'),
+        component: () => import('@/views/tools/media/Base64Com.vue'),
         meta: { name: 'Base64&Img', descr: '图片转Base64' },
       },
       {
         path: 'qrcode',
-        component: () => import('@/views/tools/img/QrcodeCom.vue'),
+        component: () => import('@/views/tools/media/QrcodeCom.vue'),
         meta: { name: 'QR Code', descr: '二维码生成' },
       },
       {
         path: 'img-editor',
-        component: () => import('@/views/tools/img/ImageProcessCom.vue'),
+        component: () => import('@/views/tools/media/ImageProcessCom.vue'),
         meta: { name: '图片处理', descr: '缩放 / 比例裁切 / 压缩导出' },
       },
       {
         path: 'svg',
-        component: () => import('@/views/tools/img/SvgCom.vue'),
+        component: () => import('@/views/tools/media/SvgCom.vue'),
         meta: { name: 'SVG 精简', descr: '安全清理与预览' },
       },
       {
         path: 'audio',
-        component: () => import('@/views/tools/img/AudioCom.vue'),
+        component: () => import('@/views/tools/media/AudioCom.vue'),
         meta: { name: '节拍器与噪音', descr: 'Web Audio 本地合成' },
       },
     ],
@@ -187,21 +187,21 @@ export const toolGroups: ToolGroup[] = [
     items: [
       {
         path: 'lifecount',
-        component: () => import('@/views/tools/tool/LifecountCom.vue'),
+        component: () => import('@/views/tools/life/LifecountCom.vue'),
         meta: { name: '人生小格' },
       },
-      { path: 'emuyu', component: () => import('@/views/tools/tool/EmuyuCom.vue'), meta: { name: '电子木鱼' } },
+      { path: 'emuyu', component: () => import('@/views/tools/life/EmuyuCom.vue'), meta: { name: '电子木鱼' } },
       {
         path: 'tomato',
-        component: () => import('@/views/tools/tool/TomatoCom.vue'),
+        component: () => import('@/views/tools/life/TomatoCom.vue'),
         meta: { name: '番茄时钟' },
       },
-      { path: 'ua', component: () => import('@/views/tools/tool/UaCom.vue'), meta: { name: 'UA标识解析' } },
-      { path: 'color', component: () => import('@/views/tools/tool/ColorCom.vue'), meta: { name: '随机颜色' } },
-      { path: 'time', component: () => import('@/views/tools/tool/TimeCom.vue'), meta: { name: '时间转换' } },
+      { path: 'ua', component: () => import('@/views/tools/life/UaCom.vue'), meta: { name: 'UA标识解析' } },
+      { path: 'color', component: () => import('@/views/tools/life/ColorCom.vue'), meta: { name: '随机颜色' } },
+      { path: 'time', component: () => import('@/views/tools/life/TimeCom.vue'), meta: { name: '时间转换' } },
       {
         path: 'random',
-        component: () => import('@/views/tools/tool/RandomCom.vue'),
+        component: () => import('@/views/tools/life/RandomCom.vue'),
         meta: { name: '随机数生成' },
       },
     ],

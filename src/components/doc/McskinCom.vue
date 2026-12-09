@@ -24,8 +24,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { getMcskin, type McskinData } from '@/api'
 import { useAsyncTask } from '@/composables/useAsyncTask'
-import { getMcskin, type McskinData } from '@/http'
 import { TIP_MISSING_PARAM, tips } from '@/utils/browser'
 
 const { run } = useAsyncTask()

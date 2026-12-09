@@ -24,8 +24,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { getSeimg, type SeimgData } from '@/api'
 import { useAsyncTask } from '@/composables/useAsyncTask'
-import { getSeimg, type SeimgData } from '@/http'
 
 const { run } = useAsyncTask()
 const data = ref<SeimgData>([])

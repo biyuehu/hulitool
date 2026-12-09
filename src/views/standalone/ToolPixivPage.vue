@@ -79,8 +79,8 @@
 <script setup lang="ts">
 import { alert } from 'mdui/functions/alert.js'
 import { ref } from 'vue'
+import { getSeimg, type SeimgItem } from '@/api'
 import { useAsyncTask } from '@/composables/useAsyncTask'
-import { getSeimg, type SeimgItem } from '@/http'
 
 const { loading: progress, run } = useAsyncTask()
 const keyword = ref<string>(''),

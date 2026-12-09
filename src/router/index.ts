@@ -12,7 +12,7 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: '/page',
-    component: () => import('@/views/DependPage.vue'),
+    component: () => import('@/views/StandaloneLayout.vue'),
     children: docRoutes.filter((r) => r.meta.page),
   },
   { path: '/:pathMatch(.*)', component: () => import('@/views/Error404Page.vue') },

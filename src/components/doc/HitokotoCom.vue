@@ -17,8 +17,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { getHitokoto, type HitokotoData } from '@/api'
 import { useAsyncTask } from '@/composables/useAsyncTask'
-import { getHitokoto, type HitokotoData } from '@/http'
 
 const getHitokotoSource = (hitokoto: HitokotoData): string => {
   const source = [hitokoto.fromWho?.trim(), hitokoto.from?.trim() ? `「${hitokoto.from.trim()}」` : null]

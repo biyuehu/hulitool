@@ -25,12 +25,18 @@ import { storeToRefs } from 'pinia'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useMainStore } from '@/store'
 
-type LangType = 'html' | 'css' | 'javascript' | 'json'
+type LangType = 'html' | 'css' | 'javascript' | 'json' | 'text'
 
 const props = defineProps<{ modelValue: string; lang: LangType }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
-const langMap: Record<LangType, () => Extension> = { html, css, javascript, json }
+const langMap: Record<LangType, () => Extension[]> = {
+  html: () => [html()],
+  css: () => [css()],
+  javascript: () => [javascript()],
+  json: () => [json()],
+  text: () => [],
+}
 const editorRef = ref<HTMLDivElement>()
 const themeCompartment = new Compartment()
 let view: EditorView | null = null
@@ -76,7 +82,7 @@ onMounted(() => {
     doc: props.modelValue,
     extensions: [
       basicSetup,
-      langMap[props.lang](),
+      ...langMap[props.lang](),
       themeCompartment.of(getThemeExtension(isDark.value)),
       EditorView.updateListener.of((u) => {
         if (u.docChanged) emit('update:modelValue', u.state.doc.toString())

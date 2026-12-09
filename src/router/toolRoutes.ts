@@ -56,10 +56,15 @@ export const toolGroups: ToolGroup[] = [
           icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1415"><path d="M870 126H663.8c-17.4 0-32.9 11.9-37 29.3C614.3 208.1 567 246 512 246s-102.3-37.9-114.8-90.7c-4.1-17.4-19.5-29.3-37-29.3H154c-24.3 0-44 19.7-44 44v252c0 24.3 19.7 44 44 44h75v388c0 24.3 19.7 44 44 44h478c24.3 0 44-19.7 44-44V466h75c24.3 0 44-19.7 44-44V170c0-24.3-19.7-44-44-44z m-28 268H723v432H301V394H182V198h153.3c28.2 71.2 97.5 120 176.7 120s148.5-48.8 176.7-120H842v196z" p-id="1416"></path></svg>',
         },
       },
+      {
+        path: 'pixiv',
+        component: () => import('@/views/standalone/ToolPixivPage.vue'),
+        meta: { name: 'Pixiv搜图', page: true },
+      },
     ],
   },
   {
-    name: '代码处理',
+    name: '代码与文本',
     icon: 'code',
     items: [
       {
@@ -82,10 +87,20 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/code/JsonCom.vue'),
         meta: { name: 'JSON', descr: '检验 / 格式化 / 压缩 / 编码' },
       },
+      {
+        path: 'regex',
+        component: () => import('@/views/tools/code/RegexCom.vue'),
+        meta: { name: '正则测试', descr: '实时高亮 / 捕获组 / 替换预览' },
+      },
+      {
+        path: 'diff',
+        component: () => import('@/views/tools/code/DiffCom.vue'),
+        meta: { name: '文本对比', descr: '纯本地行级 Diff' },
+      },
     ],
   },
   {
-    name: '编码加密',
+    name: '编码与安全',
     icon: 'lock_outline',
     items: [
       {
@@ -123,10 +138,15 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/lock/LockCom.vue'),
         meta: { name: '加密', descr: 'AES / DES...' },
       },
+      {
+        path: 'jwt',
+        component: () => import('@/views/tools/lock/JwtCom.vue'),
+        meta: { name: 'JWT 解析', descr: '纯本地解码 / 过期检查 / HS256 验签' },
+      },
     ],
   },
   {
-    name: '图片工具',
+    name: '图片与媒体',
     icon: 'image',
     items: [
       {
@@ -144,10 +164,25 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/img/QrcodeCom.vue'),
         meta: { name: 'QR Code', descr: '二维码生成' },
       },
+      {
+        path: 'img-editor',
+        component: () => import('@/views/tools/img/ImageProcessCom.vue'),
+        meta: { name: '图片处理', descr: '缩放 / 比例裁切 / 压缩导出' },
+      },
+      {
+        path: 'svg',
+        component: () => import('@/views/tools/img/SvgCom.vue'),
+        meta: { name: 'SVG 精简', descr: '安全清理与预览' },
+      },
+      {
+        path: 'audio',
+        component: () => import('@/views/tools/img/AudioCom.vue'),
+        meta: { name: '节拍器与噪音', descr: 'Web Audio 本地合成' },
+      },
     ],
   },
   {
-    name: '日常工具',
+    name: '生活与效率',
     icon: 'extension',
     items: [
       {
@@ -160,11 +195,6 @@ export const toolGroups: ToolGroup[] = [
         path: 'tomato',
         component: () => import('@/views/tools/tool/TomatoCom.vue'),
         meta: { name: '番茄时钟' },
-      },
-      {
-        path: 'pixiv',
-        component: () => import('@/views/standalone/ToolPixivPage.vue'),
-        meta: { name: 'Pixiv搜图', page: true },
       },
       { path: 'ua', component: () => import('@/views/tools/tool/UaCom.vue'), meta: { name: 'UA标识解析' } },
       { path: 'color', component: () => import('@/views/tools/tool/ColorCom.vue'), meta: { name: '随机颜色' } },

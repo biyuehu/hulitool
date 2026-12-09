@@ -12,7 +12,11 @@ export const copyContent = (content: string): void => {
 }
 
 export const tips = (message: string): void => {
-  snackbar({ message })
+  snackbar({ message, autoCloseDelay: 2500, queue: 'global' })
+}
+
+export const tipError = (message: string): void => {
+  snackbar({ message, autoCloseDelay: 5000, closeable: true, queue: 'global' })
 }
 
 export const downloadImg = (imageBase64: string, filename: string): void => {

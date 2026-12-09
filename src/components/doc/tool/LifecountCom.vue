@@ -127,7 +127,7 @@ import { Base64 } from 'js-base64'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { countLifeBlock, countLifeDate, type LifeBlockStats, type LifeDateStats } from '@/core/lifecount'
-import { copyContent } from '@/utils/browser'
+import { copyContent, tipError } from '@/utils/browser'
 
 const todayStr = dayjs().format('YYYY-MM-DD')
 
@@ -192,8 +192,13 @@ const clearAllTimer = () => {
 
 if (typeof route.query.s === 'string') {
   try {
-    birthDate.value = new Date(parseInt(Base64.decode(route.query.s), 10))
-  } catch {}
+    const parsed = new Date(parseInt(Base64.decode(route.query.s), 10))
+    if (Number.isNaN(parsed.getTime())) throw new Error('Invalid date timestamp')
+    birthDate.value = parsed
+  } catch (err) {
+    console.warn('[Lifecount] Invalid share query parameter:', err)
+    tipError('分享链接参数无效，已使用默认日期')
+  }
 }
 dateHandler()
 

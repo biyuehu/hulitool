@@ -1,10 +1,10 @@
 <template>
   <CodemirrorCom v-model="code" lang="css" /><br>
-  <mdui-button variant="filled" class="child" @click="code ? (code = formatCss(code)) : tips(TIP_MISSING_PARAM)"
+  <mdui-button variant="filled" class="child" @click="code ? (code = formatCss(code)) : tipError(TIP_MISSING_PARAM)"
     >格式化</mdui-button
   >
   <mdui-tooltip content="将代码压缩成一行">
-    <mdui-button variant="filled" class="child" @click="code ? (code = zipCss(code)) : tips(TIP_MISSING_PARAM)"
+    <mdui-button variant="filled" class="child" @click="code ? (code = zipCss(code)) : tipError(TIP_MISSING_PARAM)"
       >压缩</mdui-button
     >
   </mdui-tooltip>
@@ -15,7 +15,7 @@
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
 import { formatCss, zipCss } from '@/core/codeFormat'
-import { copyContent, TIP_MISSING_PARAM, tips } from '@/utils/browser'
+import { copyContent, TIP_MISSING_PARAM, tipError } from '@/utils/browser'
 
 const code = ref<string>('')
 </script>

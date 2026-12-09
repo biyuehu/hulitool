@@ -32,14 +32,14 @@
 import { ref } from 'vue'
 import CodecPanel from '@/components/CodecPanel.vue'
 import { decryptText, encryptText, LOCK_TYPES, type LockType } from '@/core/crypto'
-import { tips } from '@/utils/browser'
+import { tipError } from '@/utils/browser'
 
 const type = ref<LockType>('AES')
 const key = ref('')
 
 const handleDecrypt = (val: string): string => {
   const out = decryptText(val, type.value, key.value)
-  if (out.length < 1) tips('解密失败：密钥错误！')
+  if (out.length < 1) tipError('解密失败：密钥错误！')
   return out
 }
 </script>

@@ -1,5 +1,5 @@
 import { inject, ref } from 'vue'
-import { tips } from '@/utils/browser'
+import { reportError } from '@/utils/errorHandler'
 
 export const useAsyncTask = () => {
   const setProgress = inject<((v: boolean) => void) | null>('setProgress', null)
@@ -13,7 +13,7 @@ export const useAsyncTask = () => {
     try {
       return await task()
     } catch (err) {
-      tips(`错误：${err}`)
+      reportError('AsyncTask', err)
       return null
     } finally {
       setLoading(false)

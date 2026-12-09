@@ -14,9 +14,21 @@ export * from './schema'
 
 const API_BASE = 'https://i.arimuraromi.com/api/'
 
+export class HttpError extends Error {
+  public readonly status: number
+  public readonly url: string
+
+  public constructor(status: number, url: string) {
+    super(`HTTP ${status}: ${url}`)
+    this.name = 'HttpError'
+    this.status = status
+    this.url = url
+  }
+}
+
 async function fetchJson<T>(url: string, schema: z.ZodType<T>, init: RequestInit): Promise<T> {
   const res = await fetch(url, init)
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`)
+  if (!res.ok) throw new HttpError(res.status, url)
   return schema.parse(await res.json())
 }
 

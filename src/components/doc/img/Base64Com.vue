@@ -27,7 +27,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { generateRandomString } from '@/core/random'
-import { downloadImg, tips } from '@/utils/browser'
+import { downloadImg, tipError } from '@/utils/browser'
 
 const imgToBase64 = (imgFile: Blob): Promise<string | ArrayBuffer | null> =>
   new Promise((resolve, reject) => {
@@ -49,7 +49,7 @@ const onFileChange = (event: Event) => {
 
 const download = () => {
   if (!imageData.value) {
-    tips('请先写入URI/Base64数据！')
+    tipError('请先写入URI/Base64数据！')
     return
   }
   downloadImg(imageData.value, `base64_${generateRandomString(5)}.png`)

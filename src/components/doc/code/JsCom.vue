@@ -1,20 +1,23 @@
 <template>
   <CodemirrorCom v-model="code" lang="javascript" />
   <mdui-tooltip content="浏览器环境运行JS">
-    <mdui-button variant="elevated" class="child" @click="code ? (result = runJs(code)) : tips(TIP_MISSING_PARAM)"
+    <mdui-button variant="elevated" class="child" @click="code ? (result = runJs(code)) : tipError(TIP_MISSING_PARAM)"
       >运行</mdui-button
     >
   </mdui-tooltip>
   <mdui-tooltip content="加密JavaScript代码并压缩">
-    <mdui-button variant="elevated" class="child" @click="code ? (code = obfuscateJs(code)) : tips(TIP_MISSING_PARAM)"
+    <mdui-button
+      variant="elevated"
+      class="child"
+      @click="code ? (code = obfuscateJs(code)) : tipError(TIP_MISSING_PARAM)"
       >混淆</mdui-button
     >
   </mdui-tooltip>
-  <mdui-button variant="filled" class="child" @click="code ? (code = formatJs(code)) : tips(TIP_MISSING_PARAM)"
+  <mdui-button variant="filled" class="child" @click="code ? (code = formatJs(code)) : tipError(TIP_MISSING_PARAM)"
     >格式化</mdui-button
   >
   <mdui-tooltip content="将代码压缩成一行">
-    <mdui-button variant="filled" class="child" @click="code ? (code = zipJs(code)) : tips(TIP_MISSING_PARAM)"
+    <mdui-button variant="filled" class="child" @click="code ? (code = zipJs(code)) : tipError(TIP_MISSING_PARAM)"
       >压缩</mdui-button
     >
   </mdui-tooltip>
@@ -30,7 +33,7 @@
 import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
 import { formatJs, obfuscateJs, zipJs } from '@/core/codeFormat'
-import { copyContent, TIP_MISSING_PARAM, tips } from '@/utils/browser'
+import { copyContent, TIP_MISSING_PARAM, tipError } from '@/utils/browser'
 
 const sandboxRef = ref<HTMLIFrameElement>()
 const escapeHtml = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

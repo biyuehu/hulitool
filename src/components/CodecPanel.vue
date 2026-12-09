@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { tips } from '@/utils/browser'
+import { reportError } from '@/utils/errorHandler'
 
 const props = defineProps<{
   beforeLabel: string
@@ -47,7 +47,7 @@ const runEncode = (): void => {
   try {
     after.value = props.encode(before.value)
   } catch (err) {
-    tips(`处理失败：${err}`)
+    reportError('CodecPanel:encode', err)
   }
 }
 
@@ -55,7 +55,7 @@ const runDecode = (): void => {
   try {
     before.value = props.decode(after.value)
   } catch (err) {
-    tips(`处理失败：${err}`)
+    reportError('CodecPanel:decode', err)
   }
 }
 </script>

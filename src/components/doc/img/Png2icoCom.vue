@@ -21,7 +21,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { generateRandomString } from '@/core/random'
-import { downloadImg, tips } from '@/utils/browser'
+import { downloadImg, tipError } from '@/utils/browser'
 
 const pngToIco = async (file: File): Promise<string> => {
   const img = new Image()
@@ -52,7 +52,7 @@ const convert = async () => {
 
 const download = () => {
   if (!imageData.value) {
-    tips('请先上传图片')
+    tipError('请先上传图片')
     return
   }
   downloadImg(imageData.value, `icon_${generateRandomString(5)}.ico`)

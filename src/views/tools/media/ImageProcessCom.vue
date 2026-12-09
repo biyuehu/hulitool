@@ -1,7 +1,8 @@
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px;">
-    <div>
-      <input type="file" accept="image/*" @change="onFileChange">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <mdui-button variant="filled" icon="file_upload" @click="triggerUpload">上传图片</mdui-button>
+      <input ref="fileInputRef" type="file" accept="image/*" style="display: none;" @change="onFileChange">
     </div>
 
     <mdui-card v-if="sourceImg" style="width: 100%; padding: 16px;">
@@ -123,6 +124,7 @@ const EXT_MAP: Record<OutputFormat, string> = {
   'image/png': 'png',
 }
 
+const fileInputRef = ref<HTMLInputElement>()
 const sourceImg = ref<HTMLImageElement | null>(null)
 const srcWidth = ref(0)
 const srcHeight = ref(0)
@@ -177,6 +179,10 @@ const onHeightInput = (h: number): void => {
     targetWidth.value = computeScaledWidth(srcWidth.value, srcHeight.value, h)
   }
   renderCanvas()
+}
+
+const triggerUpload = (): void => {
+  if (fileInputRef.value) fileInputRef.value.click()
 }
 
 const onFileChange = (event: Event): void => {

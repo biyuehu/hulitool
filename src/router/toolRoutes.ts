@@ -105,7 +105,17 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'structured',
         component: () => import('@/views/tools/code/StructuredCom.vue'),
-        meta: { name: 'YAML/TOML 互转', descr: 'JSON / YAML / TOML 互转与 JSONPath 提取' },
+        meta: { name: 'YAML/TOML 互转', descr: 'JSON / YAML / TOML 互转' },
+      },
+      {
+        path: 'jsonpath',
+        component: () => import('@/views/tools/code/JsonPathCom.vue'),
+        meta: { name: 'JSONPath 提取', descr: '过滤、切片与递归路径查询' },
+      },
+      {
+        path: 'text-stats',
+        component: () => import('@/views/tools/code/TextStatsCom.vue'),
+        meta: { name: '文本词频统计', descr: '字符数 / 字节 / 阅读时长 / 词频' },
       },
     ],
   },
@@ -131,7 +141,7 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'url',
         component: () => import('@/views/tools/security/UrlCom.vue'),
-        meta: { name: 'URL', descr: 'URL 编解码与 Query 参数拆装' },
+        meta: { name: 'URL 与 Query', descr: 'URL 编解码与 Query 参数拆装' },
       },
       {
         path: 'text',
@@ -154,9 +164,9 @@ export const toolGroups: ToolGroup[] = [
         meta: { name: 'JWT 解析', descr: '纯本地解码 / 过期检查 / HS256 验签' },
       },
       {
-        path: 'cipher-stats',
-        component: () => import('@/views/tools/security/CipherStatsCom.vue'),
-        meta: { name: '经典密码与词频', descr: '莫尔斯电码 / 盲文 / 凯撒密码 / 词频统计' },
+        path: 'classic-cipher',
+        component: () => import('@/views/tools/security/CipherCom.vue'),
+        meta: { name: '经典密码', descr: '莫尔斯电码' },
       },
     ],
   },

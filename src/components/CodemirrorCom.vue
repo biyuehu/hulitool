@@ -1,14 +1,11 @@
 <template>
   <div
     ref="editorRef"
+    class="cm-wrapper"
     :style="{
-      height: '400px',
-      width: '100%',
       backgroundColor: isDark ? '#282c34' : '#ffffff',
       color: isDark ? '#abb2bf' : '#24292f',
       border: isDark ? 'none' : '1px solid rgb(var(--mdui-color-outline-variant))',
-      borderRadius: '4px',
-      overflow: 'hidden',
     }"
   ></div>
 </template>
@@ -53,7 +50,7 @@ const isDark = computed(
 
 const darkBaseTheme = EditorView.theme(
   {
-    '&': { height: '400px', backgroundColor: '#282c34', color: '#abb2bf' },
+    '&': { height: '100%', backgroundColor: '#282c34', color: '#abb2bf' },
     '.cm-scroller': { overflow: 'auto' },
     '.cm-gutters': { backgroundColor: '#282c34', color: '#7d8799', border: 'none' },
     '.cm-content': { caretColor: '#528bff' },
@@ -64,7 +61,7 @@ const darkBaseTheme = EditorView.theme(
 
 const lightBaseTheme = EditorView.theme(
   {
-    '&': { height: '400px', backgroundColor: '#ffffff', color: '#24292f' },
+    '&': { height: '100%', backgroundColor: '#ffffff', color: '#24292f' },
     '.cm-scroller': { overflow: 'auto' },
     '.cm-gutters': { backgroundColor: '#f6f8fa', color: '#6e7781', borderRight: '1px solid #d0d7de' },
     '.cm-content': { caretColor: '#0969da' },
@@ -111,3 +108,12 @@ onBeforeUnmount(() => {
   if (view) view.destroy()
 })
 </script>
+
+<style scoped>
+.cm-wrapper {
+  height: 400px;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+}
+</style>

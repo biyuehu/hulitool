@@ -2,9 +2,9 @@
   <div style="display: flex; flex-direction: column; gap: 16px;">
     <mdui-card style="width: 100%; padding: 16px;">
       <div
-        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;"
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;"
       >
-        <strong>莫尔斯电码 / 盲文 / 凯撒密码</strong>
+        <strong>经典密码转换</strong>
         <mdui-segmented-button-group
           :value="mode"
           @change="mode = ($event.target as HTMLInputElement).value as CipherTab"
@@ -18,7 +18,7 @@
       <div v-if="mode === 'morse'" style="display: flex; flex-direction: column; gap: 10px;">
         <mdui-text-field
           label="明文"
-          rows="3"
+          rows="4"
           :value="morsePlain"
           @input="morsePlain = ($event.target as HTMLInputElement).value"
         ></mdui-text-field>
@@ -31,7 +31,7 @@
         </div>
         <mdui-text-field
           label="电码（空格分字母，/ 分词）"
-          rows="3"
+          rows="4"
           :value="morseCode"
           @input="morseCode = ($event.target as HTMLInputElement).value"
         ></mdui-text-field>
@@ -40,7 +40,7 @@
       <div v-else-if="mode === 'braille'" style="display: flex; flex-direction: column; gap: 10px;">
         <mdui-text-field
           label="英文明文"
-          rows="3"
+          rows="4"
           :value="braillePlain"
           @input="braillePlain = ($event.target as HTMLInputElement).value"
         ></mdui-text-field>
@@ -50,7 +50,7 @@
         </div>
         <mdui-text-field
           label="盲文字符"
-          rows="3"
+          rows="4"
           :value="brailleCode"
           @input="brailleCode = ($event.target as HTMLInputElement).value"
         ></mdui-text-field>
@@ -76,31 +76,11 @@
         </div>
         <mdui-text-field
           label="原文"
-          rows="3"
+          rows="4"
           :value="caesarInput"
           @input="caesarInput = ($event.target as HTMLInputElement).value"
         ></mdui-text-field>
-        <mdui-text-field label="位移结果" rows="3" readonly :value="caesarOutput"></mdui-text-field>
-      </div>
-    </mdui-card>
-
-    <mdui-card style="width: 100%; padding: 16px;">
-      <strong style="display: block; margin-bottom: 10px;">文本统计与词频分析</strong>
-      <mdui-text-field
-        label="输入中英文文本"
-        rows="5"
-        :value="statsInput"
-        @input="statsInput = ($event.target as HTMLInputElement).value"
-      ></mdui-text-field>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
-        <mdui-chip>总字符 {{ stats.totalChars }}</mdui-chip>
-        <mdui-chip>中文 {{ stats.cjkChars }}</mdui-chip>
-        <mdui-chip>英文词 {{ stats.latinWords }}</mdui-chip>
-        <mdui-chip>UTF-8 {{ stats.bytes }} B</mdui-chip>
-        <mdui-chip>预计阅读 {{ stats.readingMinutes }} 分钟</mdui-chip>
-      </div>
-      <div v-if="stats.topTokens.length > 0" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
-        <mdui-chip v-for="t in stats.topTokens" :key="t.token">{{ t.token }} × {{ t.count }}</mdui-chip>
+        <mdui-text-field label="位移结果" rows="4" readonly :value="caesarOutput"></mdui-text-field>
       </div>
     </mdui-card>
   </div>
@@ -109,7 +89,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import {
-  analyzeTextStats,
   type CaesarMode,
   caesarShift,
   decodeBraille,
@@ -134,9 +113,6 @@ const shift = ref(13)
 const caesarMode = ref<CaesarMode>('alpha')
 const caesarInput = ref('Hello FoxTool!')
 const caesarOutput = computed(() => caesarShift(caesarInput.value, shift.value, caesarMode.value))
-
-const statsInput = ref('FoxTool 是一个纯前端工具箱，FoxTool uses Vue 3 and Bun.')
-const stats = computed(() => analyzeTextStats(statsInput.value))
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 

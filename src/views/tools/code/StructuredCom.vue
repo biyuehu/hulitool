@@ -41,26 +41,13 @@
     </div>
 
     <div v-if="convertError" style="color: red;">转换失败：{{ convertError }}</div>
-
-    <mdui-card style="width: 100%; padding: 16px;">
-      <strong style="display: block; margin-bottom: 8px;">JSONPath 路径提取（基于当前源数据）</strong>
-      <mdui-text-field
-        label="支持 $、.key、[0]、[*]、..key"
-        :value="jsonPathExpr"
-        @input="jsonPathExpr = ($event.target as HTMLInputElement).value"
-      ></mdui-text-field>
-      <div v-if="!extracted.ok" style="color: red; margin-top: 8px;">{{ extracted.error }}</div>
-      <pre v-else style="margin: 10px 0 0; white-space: pre-wrap; word-break: break-all;">{{
-        JSON.stringify(extracted.values, null, 2)
-      }}</pre>
-    </mdui-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
-import { convertStructured, extractJsonPath, parseStructured, type StructuredFormat } from '@/core/structured'
+import { convertStructured, type StructuredFormat } from '@/core/structured'
 import { copyContent } from '@/utils/browser'
 
 const fromFormat = ref<StructuredFormat>('json')
@@ -70,7 +57,6 @@ const sourceText = ref(
 )
 const targetText = ref('')
 const convertError = ref('')
-const jsonPathExpr = ref('$.tools[*].id')
 
 const runConvert = (): void => {
   const res = convertStructured(sourceText.value, fromFormat.value, toFormat.value)
@@ -83,12 +69,4 @@ const runConvert = (): void => {
 }
 
 runConvert()
-
-const extracted = computed(() => {
-  try {
-    return extractJsonPath(parseStructured(sourceText.value, fromFormat.value), jsonPathExpr.value)
-  } catch (err) {
-    return { ok: false as const, error: `源数据解析失败：${err instanceof Error ? err.message : String(err)}` }
-  }
-})
 </script>

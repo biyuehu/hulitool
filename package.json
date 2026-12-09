@@ -32,6 +32,7 @@
     "js-base64": "^3.7.5",
     "js-beautify": "^2.0.3",
     "js-yaml": "^5.5.1",
+    "jsonpath-plus": "^11.3.0",
     "mdui": "^2.1.5",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",

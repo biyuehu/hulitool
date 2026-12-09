@@ -49,17 +49,61 @@ export const encodeText = (code: string): string => replaceByMap(code, TEXT_ENCO
 
 export const decodeText = (code: string): string => replaceByMap(code, TEXT_DECODE_MAP, /\\[rntb\\'"]/g)
 
+const formatJsUnicode = (cp: number): string =>
+  cp <= 0xffff ? `\\u${cp.toString(16).padStart(4, '0')}` : `\\u{${cp.toString(16)}}`
+
 export const encodeUnicode = (code: string, mode: 0 | 1, isDecimal: boolean, all: boolean): string =>
-  code
-    .split('')
-    .map((key) =>
-      ASCII_PRINTABLE.includes(key) && !all
-        ? key
-        : mode === 1
-          ? `&#${key.charCodeAt(0).toString(isDecimal ? 10 : 16)}`.toUpperCase()
-          : `\\u${key.charCodeAt(0).toString(16).padStart(4, '0')}`,
-    )
+  Array.from(code)
+    .map((ch) => {
+      if (ASCII_PRINTABLE.includes(ch) && !all) return ch
+      const cp = ch.codePointAt(0) ?? 0
+      if (mode === 1) return `&#${isDecimal ? cp.toString(10) : `x${cp.toString(16).toUpperCase()}`};`
+      return formatJsUnicode(cp)
+    })
     .join('')
 
 export const decodeUnicode = (code: string): string =>
-  code.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
+  code
+    .replace(/\\u\{([0-9a-fA-F]+)\}/g, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/&#x([0-9a-fA-F]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(parseInt(dec, 10)))
+
+export interface UnicodeCharInfo {
+  char: string
+  codePoint: string
+  decimal: number
+  utf8Hex: string
+  utf16Hex: string
+  jsEscape: string
+  htmlDec: string
+  htmlHex: string
+}
+
+export interface UnicodeInspectResult {
+  chars: UnicodeCharInfo[]
+  truncated: boolean
+}
+
+export const inspectUnicodeChars = (text: string, limit: number): UnicodeInspectResult => {
+  const encoder = new TextEncoder()
+  const symbols = Array.from(text)
+  const truncated = symbols.length > limit
+  const chars = symbols.slice(0, limit).map((ch) => {
+    const cp = ch.codePointAt(0) ?? 0
+    const utf8Hex = Array.from(encoder.encode(ch), (b) => b.toString(16).toUpperCase().padStart(2, '0')).join(' ')
+    const utf16Units: string[] = []
+    for (let i = 0; i < ch.length; i++) utf16Units.push(ch.charCodeAt(i).toString(16).toUpperCase().padStart(4, '0'))
+    return {
+      char: ch,
+      codePoint: `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`,
+      decimal: cp,
+      utf8Hex,
+      utf16Hex: utf16Units.join(' '),
+      jsEscape: formatJsUnicode(cp),
+      htmlDec: `&#${cp};`,
+      htmlHex: `&#x${cp.toString(16).toUpperCase()};`,
+    }
+  })
+  return { chars, truncated }
+}

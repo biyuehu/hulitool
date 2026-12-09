@@ -106,7 +106,7 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'unicode',
         component: () => import('@/views/tools/security/UnicodeCom.vue'),
-        meta: { name: 'Unicode', descr: '万国码转换' },
+        meta: { name: 'Unicode', descr: '编码转换与字符码点检视' },
       },
       {
         path: 'base64',
@@ -121,7 +121,7 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'url',
         component: () => import('@/views/tools/security/UrlCom.vue'),
-        meta: { name: 'URL', descr: '地址链接编码' },
+        meta: { name: 'URL', descr: 'URL 编解码与 Query 参数拆装' },
       },
       {
         path: 'text',
@@ -197,8 +197,16 @@ export const toolGroups: ToolGroup[] = [
         meta: { name: '番茄时钟' },
       },
       { path: 'ua', component: () => import('@/views/tools/life/UaCom.vue'), meta: { name: 'UA标识解析' } },
-      { path: 'color', component: () => import('@/views/tools/life/ColorCom.vue'), meta: { name: '随机颜色' } },
-      { path: 'time', component: () => import('@/views/tools/life/TimeCom.vue'), meta: { name: '时间转换' } },
+      {
+        path: 'color',
+        component: () => import('@/views/tools/life/ColorCom.vue'),
+        meta: { name: '颜色工坊', descr: 'HEX / RGB / HSL / 对比度 / 调色板' },
+      },
+      {
+        path: 'time',
+        component: () => import('@/views/tools/life/TimeCom.vue'),
+        meta: { name: '时间检视', descr: '时间戳 / 时区 / 相对时间 / 批量转换' },
+      },
       {
         path: 'random',
         component: () => import('@/views/tools/life/RandomCom.vue'),

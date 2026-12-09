@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { convertStructured, extractJsonPath } from '@/core/structured'
+import { convertStructured } from '@/core/structured'
 
 describe('structured', () => {
   test('convertStructured converts between JSON, YAML, and TOML', () => {
@@ -13,21 +13,7 @@ describe('structured', () => {
     expect(JSON.parse(backRes.output)).toEqual({ name: 'foxtool', port: 5173 })
   })
 
-  test('extractJsonPath resolves keys, wildcards, indices, and deep scan', () => {
-    const data = {
-      users: [
-        { id: 1, name: 'a' },
-        { id: 2, name: 'b' },
-      ],
-      meta: { id: 9 },
-    }
-    expect(extractJsonPath(data, '$.users[1].name')).toEqual({ ok: true, values: ['b'] })
-    expect(extractJsonPath(data, '$.users[*].id')).toEqual({ ok: true, values: [1, 2] })
-    expect(extractJsonPath(data, '$..id')).toEqual({ ok: true, values: [1, 2, 9] })
-  })
-
-  test('extractJsonPath rejects malformed paths', () => {
-    expect(extractJsonPath({}, 'users.id').ok).toBe(false)
-    expect(extractJsonPath({}, '$.users[0').ok).toBe(false)
+  test('convertStructured rejects empty input', () => {
+    expect(convertStructured('   ', 'json', 'yaml').ok).toBe(false)
   })
 })

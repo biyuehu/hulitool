@@ -6,8 +6,8 @@ import {
   McskinSchema,
   type MotdData,
   MotdSchema,
-  type SeimgData,
-  SeimgSchema,
+  type SeximgData,
+  SeximgSchema,
 } from './schema'
 
 export * from './schema'
@@ -34,13 +34,13 @@ async function fetchJson<T>(url: string, schema: z.ZodType<T>, init: RequestInit
 
 export const getHitokoto = (): Promise<HitokotoData> => fetchJson(`${API_BASE}hitokoto`, HitokotoSchema, {})
 
-export const getSeimg = (params: { limit?: number; tag?: string; r18?: number }): Promise<SeimgData> => {
+export const getSeximg = (params: { limit?: number; tag?: string; r18?: number }): Promise<SeximgData> => {
   const query = new URLSearchParams()
   if (params.limit !== void 0) query.set('limit', String(params.limit))
   if (params.tag) query.set('tag', params.tag)
   if (params.r18 !== void 0) query.set('r18', String(params.r18))
   const qs = query.toString()
-  return fetchJson(`${API_BASE}seimg${qs ? `?${qs}` : ''}`, SeimgSchema, {})
+  return fetchJson(`${API_BASE}seimg${qs ? `?${qs}` : ''}`, SeximgSchema, {})
 }
 
 export const getMcmotd = (data: { type: string; host: string; port?: string | number }): Promise<MotdData> =>

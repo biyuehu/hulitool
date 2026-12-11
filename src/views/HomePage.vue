@@ -368,7 +368,15 @@ const filteredGroups = computed(() => {
   justify-content: center;
   color: rgb(var(--mdui-color-primary));
   background: rgba(var(--mdui-color-primary-container), 0.65);
-  font-size: 18px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tool-icon-box :deep(svg) {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  display: block;
 }
 
 .tool-tag {

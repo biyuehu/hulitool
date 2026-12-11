@@ -89,7 +89,7 @@
 import { alert } from 'mdui/functions/alert.js'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { getSeimg, type SeimgItem } from '@/api'
+import { getSeximg, type SeximgItem } from '@/api'
 import { useAsyncTask } from '@/composables/useAsyncTask'
 
 const router = useRouter()
@@ -101,11 +101,11 @@ const goBack = (): void => {
 const { loading: progress, run } = useAsyncTask()
 const keyword = ref<string>(''),
   searchError = ref<boolean>(false),
-  resultData = ref<SeimgItem[]>([])
+  resultData = ref<SeximgItem[]>([])
 
 const getImgsData = async () => {
   searchError.value = false
-  const res = await run(() => getSeimg({ r18: 2, tag: keyword.value }))
+  const res = await run(() => getSeximg({ r18: 2, tag: keyword.value }))
   if (!res) return
   if (res.length > 0 && res[0].pid !== null) resultData.value.push(res[0])
   else searchError.value = true

@@ -23,10 +23,11 @@ export const toolGroups: ToolGroup[] = [
     icon: 'cloud_circle',
     items: [
       {
-        path: 'seimg',
-        component: () => import('@/views/tools/api/SeimgCom.vue'),
+        path: 'seximg',
+        component: () => import('@/views/tools/api/SeximgCom.vue'),
         meta: {
           name: '随机色图',
+          descr: '随机插画预览 / 作者与标签信息',
           icon: 'collections',
         },
       },
@@ -34,7 +35,7 @@ export const toolGroups: ToolGroup[] = [
         path: 'hitokoto',
         component: () => import('@/views/tools/api/HitokotoCom.vue'),
         meta: {
-          name: '糊狸一言',
+          name: '随机一言',
           icon: 'announcement',
         },
       },
@@ -44,7 +45,7 @@ export const toolGroups: ToolGroup[] = [
         meta: {
           name: 'MCMOTD',
           descr: 'MCBE&JE服务器状态查询',
-          icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2727"><path d="M170.666667 85.333333h682.666666a85.333333 85.333333 0 0 1 85.333334 85.333334v682.666666a85.333333 85.333333 0 0 1-85.333334 85.333334H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333334V170.666667a85.333333 85.333333 0 0 1 85.333334-85.333334m85.333333 170.666667v170.666667h170.666667v85.333333H341.333333v256h85.333334v-85.333333h170.666666v85.333333h85.333334v-256h-85.333334v-85.333333h170.666667V256h-170.666667v170.666667h-170.666666V256H256z" fill="" p-id="2728"></path></svg>',
+          icon: 'dns',
         },
       },
       {
@@ -53,13 +54,13 @@ export const toolGroups: ToolGroup[] = [
         meta: {
           name: 'MC皮肤查询',
           descr: '获取MinecraftJava正版用户的皮肤与披风',
-          icon: '<svg class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1415"><path d="M870 126H663.8c-17.4 0-32.9 11.9-37 29.3C614.3 208.1 567 246 512 246s-102.3-37.9-114.8-90.7c-4.1-17.4-19.5-29.3-37-29.3H154c-24.3 0-44 19.7-44 44v252c0 24.3 19.7 44 44 44h75v388c0 24.3 19.7 44 44 44h478c24.3 0 44-19.7 44-44V466h75c24.3 0 44-19.7 44-44V170c0-24.3-19.7-44-44-44z m-28 268H723v432H301V394H182V198h153.3c28.2 71.2 97.5 120 176.7 120s148.5-48.8 176.7-120H842v196z" p-id="1416"></path></svg>',
+          icon: 'face',
         },
       },
       {
         path: 'pixiv',
         component: () => import('@/views/standalone/ToolPixivPage.vue'),
-        meta: { name: 'Pixiv搜图', page: true },
+        meta: { name: 'Pixiv搜图', icon: 'travel_explore', page: true },
       },
     ],
   },

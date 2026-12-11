@@ -12,7 +12,7 @@ export const HitokotoSchema = z.object({
   created: z.number(),
 })
 
-export const SeimgItemSchema = z.object({
+export const SeximgItemSchema = z.object({
   author: z.string(),
   height: z.number(),
   pid: z.number(),
@@ -25,7 +25,7 @@ export const SeimgItemSchema = z.object({
   width: z.number(),
 })
 
-export const SeimgSchema = z.array(SeimgItemSchema)
+export const SeximgSchema = z.array(SeximgItemSchema)
 
 export const McskinSchema = z.object({
   skin: z.string(),
@@ -41,7 +41,7 @@ export const MotdSchema = z.object({
 })
 
 export type HitokotoData = z.infer<typeof HitokotoSchema>
-export type SeimgItem = z.infer<typeof SeimgItemSchema>
-export type SeimgData = z.infer<typeof SeimgSchema>
+export type SeximgItem = z.infer<typeof SeximgItemSchema>
+export type SeximgData = z.infer<typeof SeximgSchema>
 export type McskinData = z.infer<typeof McskinSchema>
 export type MotdData = z.infer<typeof MotdSchema>

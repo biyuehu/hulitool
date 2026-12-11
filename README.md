@@ -13,9 +13,9 @@
 ## Features
 
 - **本地优先计算**：文本/编码/安全/媒体/时间/逻辑等核心工具均在浏览器本地完成，无需上传数据。
-- **在线接口集成**：随机色图、糊狸一言、MCMOTD、MC皮肤查询、Pixiv搜图等工具接入 `https://i.arimuraromi.com/api/` 接口。
+- **在线接口集成**：随机色图、随机一言、MCMOTD、MC皮肤查询、Pixiv搜图等工具接入 `https://i.arimuraromi.com/api/` 接口。
 - **6 大分类共 39 项工具**：
-  - **在线接口**：随机色图、糊狸一言、MCMOTD、MC皮肤查询、Pixiv搜图
+  - **在线接口**：随机色图、随机一言、MCMOTD、MC皮肤查询、Pixiv搜图
   - **代码与文本**：HTML&XML、CSS、JS、JSON、正则测试、文本对比、表格互转、YAML/TOML 互转、JSONPath 提取、文本词频统计
   - **编码与安全**：Unicode、Base64、HTML实体、URL 与 Query、文本转义、哈希、加密、JWT 解析、经典密码
   - **图片与媒体**：ICO、Base64&Img、QR Code、图片处理、SVG 精简、节拍器与噪音、底图生成、字幕歌词互转

@@ -2,11 +2,11 @@
   <div id="main" class="mdui-prose">
     <img v-for="item in data.bandage" :key="item[1]" :src="item[0]" :alt="item[1]">
 
-    <h1><strong style="color: aquamarine;">HULITOOL</strong></h1>
+    <h1><strong style="color: aquamarine;">FoxTool</strong></h1>
     <p>该项目是本人的第一个 Vue + TypeScript + Vite + Pinia 项目实践，主要用于 Vue 练手。</p>
     <ul>
       <li>
-        HULITOOL 完全为纯前端项目无后端（但用到了不少
+        FoxTool 完全为纯前端项目无后端（但用到了不少
         <a target="_blank" href="https://api.hotaru.icu">HotaruApi</a> 接口
         ），因此网站部署于 GithubPages 服务
       </li>
@@ -36,7 +36,7 @@
     <ul>
       <li>
         仓库地址：
-        <a target="_blank" href="https://github.com/biyuehu/hulitool">biyuehu/hulitool</a>
+        <a target="_blank" href="https://github.com/biyuehu/foxtool">biyuehu/foxtool</a>
       </li>
       <li>博客：<a target="_blank" href="https://hotaru.icu">HotaruBlog</a></li>
     </ul>

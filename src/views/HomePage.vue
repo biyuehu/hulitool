@@ -2,7 +2,7 @@
   <div id="main">
     <img v-for="item in data.bandage" :key="item[1]" :src="item[0]" :alt="item[1]">
 
-    <h4>欢迎来到<strong style="color: aquamarine;">HULITOOL*工具箱</strong></h4>
+    <h4>欢迎来到<strong style="color: aquamarine;">FoxTool*工具箱</strong></h4>
 
     <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
       <mdui-button variant="elevated" icon="attach_money" @click="sponsorOpen = true">打赏一下</mdui-button>

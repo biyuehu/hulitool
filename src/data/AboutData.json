@@ -1,9 +1,9 @@
 {
   "btc": "bc1qe0kn3hkqls54rfrjkj5ezcyvtk8suxcy0lfz3r",
   "bandage": [
-    ["https://img.shields.io/github/package-json/v/biyuehu/hulitool", "version"],
-    ["https://img.shields.io/github/stars/biyuehu/hulitool", "stars"],
-    ["https://img.shields.io/github/commit-activity/t/biyuehu/hulitool", "commits"],
+    ["https://img.shields.io/github/package-json/v/biyuehu/foxtool", "version"],
+    ["https://img.shields.io/github/stars/biyuehu/foxtool", "stars"],
+    ["https://img.shields.io/github/commit-activity/t/biyuehu/foxtool", "commits"],
     [
       "https://wakatime.com/badge/user/018dc603-712a-4205-a226-d4c9ccd0d02b/project/018dd9da-bcec-4cc8-86fc-bb8b4cace75d.svg",
       "wakatime"

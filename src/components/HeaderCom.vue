@@ -2,7 +2,7 @@
   <mdui-top-app-bar scroll-behavior="elevate" style="background-color: rgb(var(--mdui-color-surface-container));">
     <mdui-button-icon icon="menu" @click="drawerOpen = !drawerOpen"></mdui-button-icon>
     <mdui-top-app-bar-title>
-      <router-link to="/" style="color: inherit; text-decoration: none;">HULITool</router-link>
+      <router-link to="/" style="color: inherit; text-decoration: none;">FoxTool</router-link>
     </mdui-top-app-bar-title>
     <mdui-tooltip content="设置">
       <mdui-button-icon icon="settings" @click="emit('openSettings')"></mdui-button-icon>

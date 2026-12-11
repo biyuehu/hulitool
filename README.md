@@ -1,13 +1,13 @@
-# HULITOOL
+# Romi Tool ?
 
-![version](https://img.shields.io/github/package-json/v/biyuehu/hulitool)
-![stars](https://img.shields.io/github/stars/biyuehu/hulitool)
-![commits](https://img.shields.io/github/commit-activity/t/biyuehu/hulitool)
+![version](https://img.shields.io/github/package-json/v/biyuehu/foxtool)
+![stars](https://img.shields.io/github/stars/biyuehu/foxtool)
+![commits](https://img.shields.io/github/commit-activity/t/biyuehu/foxtool)
 [![wakatime](https://wakatime.com/badge/user/018dc603-712a-4205-a226-d4c9ccd0d02b/project/018dd9da-bcec-4cc8-86fc-bb8b4cace75d.svg)](https://wakatime.com/badge/user/018dc603-712a-4205-a226-d4c9ccd0d02b/project/018dd9da-bcec-4cc8-86fc-bb8b4cace75d)
 
 该项目是本人的第一个 Vue + TypeScript + Vite + Pinia 项目实践，主要用于 Vue 练手。
 
-- HULITOOL 完全为纯前端项目无后端（但用到了不少 [HotaruApi](https://api.hotaru.icu) 接口），因此网站部署于 GithubPages 服务
+- FoxTool 完全为纯前端项目无后端（但用到了不少 [HotaruApi](https://api.hotaru.icu) 接口），因此网站部署于 GithubPages 服务
 - 目前仅有少部分功能仍未实现，稍后也会时不时添加新功能具体查看 [TODO](./TODO.md)
 - [更新日志](./CHANGELOG.md)
 

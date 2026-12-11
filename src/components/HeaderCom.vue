@@ -2,7 +2,7 @@
   <mdui-top-app-bar scroll-behavior="elevate" class="header-bar">
     <mdui-button-icon icon="menu" @click="drawerOpen = !drawerOpen"></mdui-button-icon>
     <mdui-top-app-bar-title>
-      <router-link to="/" style="color: inherit; text-decoration: none;">FoxTool</router-link>
+      <router-link to="/" style="color: inherit; text-decoration: none;">{{ APP_INFO.name }}</router-link>
     </mdui-top-app-bar-title>
     <mdui-tooltip content="设置">
       <mdui-button-icon icon="settings" @click="emit('openSettings')"></mdui-button-icon>
@@ -13,12 +13,7 @@
       </router-link>
     </mdui-tooltip>
     <mdui-tooltip content="前往路美小窝">
-      <mdui-button-icon
-        icon="favorite"
-        href="https://i.arimuraromi.com"
-        target="_blank"
-        style="color: red;"
-      ></mdui-button-icon>
+      <mdui-button-icon icon="favorite" :href="SITE_URLS.portal" target="_blank" style="color: red;"></mdui-button-icon>
     </mdui-tooltip>
   </mdui-top-app-bar>
 
@@ -79,6 +74,7 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { APP_INFO, SITE_URLS } from '@/constant'
 import { toolGroups } from '@/router/toolRoutes'
 
 const emit = defineEmits<{ openSettings: [] }>()

@@ -3,7 +3,7 @@
     <section class="about-hero">
       <div class="about-hero-main">
         <span class="about-badge">V{{ pkg.version }} · {{ pkg.license }}</span>
-        <h1 class="about-title">关于 <span>FoxTool*</span></h1>
+        <h1 class="about-title">关于 <span>{{ APP_INFO.displayName }}</span></h1>
         <p class="about-lead">
           纯前端离线优先与轻量在线接口结合的工具集合站点，围绕代码处理、编码安全、图片媒体、生活效率与兴趣实验室展开，聚焦单页体验与本地计算。
         </p>
@@ -14,7 +14,7 @@
         <mdui-button
           variant="tonal"
           icon="attach_money"
-          href="https://biyuehu.github.io"
+          :href="SITE_URLS.donate"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -40,8 +40,8 @@
           <li>核心文本处理、编码解码、加解密、图形计算与逻辑实验均在浏览器本地完成，部分在线功能调用外部接口。</li>
           <li>
             在线接口统一接入：
-            <a href="https://i.arimuraromi.com/api/" target="_blank" rel="noopener noreferrer">
-              https://i.arimuraromi.com/api/
+            <a :href="SITE_URLS.apiBase" target="_blank" rel="noopener noreferrer">
+              {{ SITE_URLS.apiBase }}
             </a>
           </li>
           <li>若部分工具页面或外部资源加载异常，可检查浏览器广告拦截规则或将站点加入白名单。</li>
@@ -55,7 +55,15 @@
         </div>
         <div class="link-list">
           <a
-            v-for="item in externalLinks"
+            v-for="item in [
+              {
+                title: 'GitHub 仓库 · biyuehu/foxtool',
+                desc: '查看源码、提交记录与 Issue 反馈',
+                href: SITE_URLS.githubRepo,
+              },
+              { title: '请个咖啡 · biyuehu.github.io', desc: '导航页与打赏支持', href: SITE_URLS.donate },
+              { title: '路美小窝 · i.arimuraromi.com', desc: '个人门户网站与各类博文', href: SITE_URLS.portal },
+            ]"
             :key="item.href"
             :href="item.href"
             target="_blank"
@@ -94,7 +102,7 @@
 
     <footer class="about-footer">
       <span>Copyright ❤️ by </span>
-      <a href="https://i.arimuraromi.com" target="_blank" rel="noopener noreferrer">Himeno Sena</a>
+      <a :href="SITE_URLS.portal" target="_blank" rel="noopener noreferrer">{{ APP_INFO.author }}</a>
       <span>· {{ pkg.license }} License</span>
     </footer>
   </div>
@@ -102,6 +110,7 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { APP_INFO, SITE_URLS } from '@/constant'
 import { toolGroups, toolRoutes } from '@/router/toolRoutes'
 import pkg from '../../package.json'
 
@@ -113,25 +122,7 @@ const overviewStats = [
   { label: '内置工具总数', value: String(toolRoutes.length) },
   { label: '功能分类模块', value: String(toolGroups.length) },
   { label: '运行时依赖', value: String(dependencyNames.length) },
-  { label: '当前版本', value: `v${pkg.version}` },
-]
-
-const externalLinks = [
-  {
-    title: 'GitHub 仓库 · biyuehu/foxtool',
-    desc: '查看源码、提交记录与 Issue 反馈',
-    href: 'https://github.com/biyuehu/foxtool',
-  },
-  {
-    title: '请个咖啡 · biyuehu.github.io',
-    desc: '导航页与打赏支持',
-    href: 'https://biyuehu.github.io',
-  },
-  {
-    title: '路美小窝 · i.arimuraromi.com',
-    desc: '个人门户网站与各类博文',
-    href: 'https://i.arimuraromi.com',
-  },
+  { label: '当前版本', value: `v${APP_INFO.version}` },
 ]
 </script>
 

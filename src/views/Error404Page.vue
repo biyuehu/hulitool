@@ -33,7 +33,7 @@ const router = useRouter()
   padding: 32px 28px;
   text-align: center;
   backdrop-filter: blur(12px);
-  background-color: rgba(0,0,0,0);
+  background-color: rgba(0, 0, 0, 0);
   box-shadow: none;
 }
 

@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'bun:test'
 import { convertRadix, formatBigIntToRadix, parseRadixToBigInt } from '@/core/radix'
 
 describe('radix', () => {

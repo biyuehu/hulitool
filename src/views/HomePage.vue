@@ -3,7 +3,7 @@
     <section class="hero-card">
       <div class="hero-copy">
         <span class="hero-badge">PURE FRONTEND WORKBENCH · {{ totalTools }} TOOLS</span>
-        <h1 class="hero-title">欢迎来到 <span>FoxTool*</span> 工具箱</h1>
+        <h1 class="hero-title">欢迎来到 <span>{{ APP_INFO.displayName }}</span> 工具箱</h1>
         <p class="hero-subtitle">
           纯本地与轻量在线工具集合，涵盖代码文本、编码安全、图片媒体、生活效率与兴趣实验室，打开即用。
         </p>
@@ -14,7 +14,7 @@
         <mdui-button
           variant="tonal"
           icon="attach_money"
-          href="https://biyuehu.github.io"
+          :href="SITE_URLS.donate"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -104,6 +104,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { APP_INFO, SITE_URLS } from '@/constant'
 import { toolGroups, toolRoutes } from '@/router/toolRoutes'
 
 const router = useRouter()

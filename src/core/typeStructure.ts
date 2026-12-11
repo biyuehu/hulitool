@@ -256,7 +256,7 @@ export const parseAdtDefinition = (input: string): ParseAdtResult => {
     idx++
   }
   const typeHead = tokens[idx]
-  if (!typeHead || typeHead.kind !== 'ident' || isTypeVarName(typeHead.text)) {
+  if (typeHead?.kind !== 'ident' || isTypeVarName(typeHead.text)) {
     return { ok: false, error: 'ADT 类型名必须以大写字母开头（例如 Maybe、Either、Tree）' }
   }
   idx++

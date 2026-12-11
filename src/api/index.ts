@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+import { SITE_URLS } from '@/constant'
 import {
   type HitokotoData,
   HitokotoSchema,
@@ -12,7 +13,7 @@ import {
 
 export * from './schema'
 
-const API_BASE = 'https://i.arimuraromi.com/api/'
+const API_BASE = SITE_URLS.apiBase
 
 export class HttpError extends Error {
   public readonly status: number

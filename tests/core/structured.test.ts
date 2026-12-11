@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'bun:test'
 import { convertStructured, parseStructured, stringifyStructured } from '@/core/structured'
 
 describe('structured', () => {

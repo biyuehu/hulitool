@@ -80,7 +80,7 @@
       style="padding-bottom: 8px; color: rgba(255, 255, 255, 0.7); text-align: center; font-size: 0.75rem;"
     >
       Made with ❤ by
-      <a target="_blank" style="color: white; text-decoration: none;" href="https://github.com/biyuehu">Himeno Sena</a>
+      <a target="_blank" style="color: white; text-decoration: none;" :href="githubProfile">{{ author }}</a>
     </div>
   </div>
 </template>
@@ -91,6 +91,10 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { getSeximg, type SeximgItem } from '@/api'
 import { useAsyncTask } from '@/composables/useAsyncTask'
+import { APP_INFO, SITE_URLS } from '@/constant'
+
+const { author } = APP_INFO
+const { githubProfile } = SITE_URLS
 
 const router = useRouter()
 const goBack = (): void => {

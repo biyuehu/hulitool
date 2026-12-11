@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'bun:test'
 import { filterSymbols, SYMBOL_CATEGORIES } from '@/core/symbols'
 
 describe('symbols', () => {

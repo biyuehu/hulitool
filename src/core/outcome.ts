@@ -1,8 +1,10 @@
-export type Outcome<T, E = string> = { ok: true; value: T } | { ok: false; error: E }
+export type Ok<T> = { ok: true; value: T }
+export type Err<E = string> = { ok: false; error: E }
+export type Outcome<T, E = string> = Ok<T> | Err<E>
 
-export const ok = <T, E = never>(value: T): Outcome<T, E> => ({ ok: true, value })
+export const ok = <T>(value: T): Ok<T> => ({ ok: true, value })
 
-export const err = <E, T = never>(error: E): Outcome<T, E> => ({ ok: false, error })
+export const err = <E>(error: E): Err<E> => ({ ok: false, error })
 
 export const toErrorMessage = (error: unknown): string => (error instanceof Error ? error.message : String(error))
 

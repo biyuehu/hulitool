@@ -4,6 +4,16 @@ body {
   padding: 0;
 }
 
+::selection {
+  background-color: rgba(var(--mdui-color-primary-container, 211 227 253), 0.85);
+  color: rgb(var(--mdui-color-on-primary-container, 4 30 73));
+}
+
+::-moz-selection {
+  background-color: rgba(var(--mdui-color-primary-container, 211 227 253), 0.85);
+  color: rgb(var(--mdui-color-on-primary-container, 4 30 73));
+}
+
 .bg {
   width: 100%;
   height: 100%;

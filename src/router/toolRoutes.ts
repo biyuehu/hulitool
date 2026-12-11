@@ -261,6 +261,16 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/life/RandomCom.vue'),
         meta: { name: '随机数生成', descr: '区间整数与随机字符串' },
       },
+      {
+        path: 'radix',
+        component: () => import('@/views/tools/life/RadixCom.vue'),
+        meta: { name: '进制转换', descr: '2–62 进制互转与位宽检视' },
+      },
+      {
+        path: 'symbols',
+        component: () => import('@/views/tools/life/SymbolsCom.vue'),
+        meta: { name: '特殊符号一揽', descr: '分类符号检索与一键复制' },
+      },
     ],
   },
   {
@@ -286,6 +296,11 @@ export const toolGroups: ToolGroup[] = [
         path: 'piano',
         component: () => import('@/views/tools/lab/PianoCom.vue'),
         meta: { name: '模拟钢琴', descr: '多八度琴键 / 键盘弹奏 / 音阶高亮' },
+      },
+      {
+        path: 'light-exam',
+        component: () => import('@/views/tools/lab/LightExamCom.vue'),
+        meta: { name: '科目三灯光模拟', descr: '场景灯光组合模拟与判定解析' },
       },
     ],
   },

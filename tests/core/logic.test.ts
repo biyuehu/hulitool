@@ -1,5 +1,12 @@
 import { describe, expect, test } from 'bun:test'
-import { analyzeFormula, compareFormulas, evaluateLogic, MAX_LOGIC_VARS, parseLogicFormula } from '@/core/logic'
+import {
+  analyzeFormula,
+  compareFormulas,
+  evaluateLogic,
+  MAX_LOGIC_VARS,
+  normalizeAsciiLogicInput,
+  parseLogicFormula,
+} from '@/core/logic'
 
 describe('logic', () => {
   test('respects operator precedence and right-associative implication', () => {
@@ -76,5 +83,42 @@ describe('logic', () => {
     expect(parseLogicFormula('(P & Q').ok).toBe(false)
     expect(parseLogicFormula('P & & Q').ok).toBe(false)
     expect(parseLogicFormula('P $ Q').ok).toBe(false)
+  })
+
+  test('supports extended operators and ⊤/⊥ constants', () => {
+    const nandRes = compareFormulas('P ↑ (Q ↑ Q)', 'P → Q', MAX_LOGIC_VARS)
+    expect(nandRes.ok).toBe(true)
+    if (nandRes.ok) expect(nandRes.comparison.equivalent).toBe(true)
+
+    const norRes = compareFormulas('(P ↓ P) ↓ (Q ↓ Q)', 'P ∧ Q', MAX_LOGIC_VARS)
+    expect(norRes.ok).toBe(true)
+    if (norRes.ok) expect(norRes.comparison.equivalent).toBe(true)
+
+    const xnorRes = compareFormulas('P ⊙ Q', 'P ↔ Q', MAX_LOGIC_VARS)
+    expect(xnorRes.ok).toBe(true)
+    if (xnorRes.ok) expect(xnorRes.comparison.equivalent).toBe(true)
+
+    const revImpRes = compareFormulas('P ← Q', 'Q → P', MAX_LOGIC_VARS)
+    expect(revImpRes.ok).toBe(true)
+    if (revImpRes.ok) expect(revImpRes.comparison.equivalent).toBe(true)
+
+    const nimpRes = compareFormulas('P ↛ Q', '¬(P → Q)', MAX_LOGIC_VARS)
+    expect(nimpRes.ok).toBe(true)
+    if (nimpRes.ok) expect(nimpRes.comparison.equivalent).toBe(true)
+
+    const constFormula = analyzeFormula('(P → ⊥) ↔ (¬P ∧ ⊤)', MAX_LOGIC_VARS)
+    expect(constFormula.ok).toBe(true)
+    if (constFormula.ok) expect(constFormula.analysis.kind).toBe('tautology')
+  })
+
+  test('normalizes ASCII operators and constants while respecting token boundaries', () => {
+    expect(normalizeAsciiLogicInput('!P & Q | R -> S <-> U').text).toBe('¬P ∧ Q ∨ R → S ↔ U')
+    expect(normalizeAsciiLogicInput('1 ^ 0').text).toBe('⊤ ⊕ ⊥')
+    // Preserves digits inside variable names like P0, x1
+    expect(normalizeAsciiLogicInput('P0 & x1 -> 1').text).toBe('P0 ∧ x1 → ⊤')
+    // Incremental typing transitions: "!" -> "¬", then typing "&" becomes "↑"
+    expect(normalizeAsciiLogicInput('P ¬& Q').text).toBe('P ↑ Q')
+    // Incremental typing transitions: "<-" -> "←", then typing ">" becomes "↔"
+    expect(normalizeAsciiLogicInput('P ←> Q').text).toBe('P ↔ Q')
   })
 })

@@ -1,6 +1,6 @@
 export const MAX_LOGIC_VARS = 8
 
-export type BinaryLogicOp = 'and' | 'or' | 'xor' | 'imp' | 'iff'
+export type BinaryLogicOp = 'and' | 'or' | 'xor' | 'nand' | 'nor' | 'xnor' | 'imp' | 'revImp' | 'nimp' | 'iff'
 
 export type LogicExpr =
   | { kind: 'const'; value: boolean }
@@ -40,7 +40,22 @@ export type LogicParseResult = { ok: true; expr: LogicExpr } | { ok: false; erro
 export type LogicAnalysisResult = { ok: true; analysis: LogicAnalysis } | { ok: false; error: string }
 export type FormulaComparisonResult = { ok: true; comparison: FormulaComparison } | { ok: false; error: string }
 
-type TokenKind = 'lparen' | 'rparen' | 'not' | 'and' | 'or' | 'xor' | 'imp' | 'iff' | 'const' | 'var'
+type TokenKind =
+  | 'lparen'
+  | 'rparen'
+  | 'not'
+  | 'and'
+  | 'or'
+  | 'xor'
+  | 'nand'
+  | 'nor'
+  | 'xnor'
+  | 'imp'
+  | 'revImp'
+  | 'nimp'
+  | 'iff'
+  | 'const'
+  | 'var'
 
 interface Token {
   kind: TokenKind
@@ -67,8 +82,32 @@ const tokenize = (input: string): { ok: true; tokens: Token[] } | { ok: false; e
     } else if (ch === ')' || ch === '）') {
       tokens.push({ kind: 'rparen', pos: i, text: ')' })
       i++
+    } else if (ch === '!' && input[i + 1] === '&') {
+      tokens.push({ kind: 'nand', pos: i, text: '!&' })
+      i += 2
+    } else if (ch === '!' && input[i + 1] === '|') {
+      tokens.push({ kind: 'nor', pos: i, text: '!|' })
+      i += 2
+    } else if (ch === '!' && input[i + 1] === '^') {
+      tokens.push({ kind: 'xnor', pos: i, text: '!^' })
+      i += 2
     } else if (ch === '¬' || ch === '!' || ch === '~') {
       tokens.push({ kind: 'not', pos: i, text: ch })
+      i++
+    } else if (ch === '↑') {
+      tokens.push({ kind: 'nand', pos: i, text: ch })
+      i++
+    } else if (ch === '↓') {
+      tokens.push({ kind: 'nor', pos: i, text: ch })
+      i++
+    } else if (ch === '⊙') {
+      tokens.push({ kind: 'xnor', pos: i, text: ch })
+      i++
+    } else if (ch === '↚' || ch === '↛') {
+      tokens.push({ kind: 'nimp', pos: i, text: ch })
+      i++
+    } else if (ch === '←') {
+      tokens.push({ kind: 'revImp', pos: i, text: ch })
       i++
     } else if (ch === '∧' || ch === '·') {
       tokens.push({ kind: 'and', pos: i, text: ch })
@@ -87,18 +126,21 @@ const tokenize = (input: string): { ok: true; tokens: Token[] } | { ok: false; e
     } else if (ch === '⊕' || ch === '^') {
       tokens.push({ kind: 'xor', pos: i, text: ch })
       i++
-    } else if (ch === '→') {
+    } else if (ch === '→' || ch === '⇒') {
       tokens.push({ kind: 'imp', pos: i, text: ch })
       i++
     } else if ((ch === '-' || ch === '=') && input[i + 1] === '>') {
       tokens.push({ kind: 'imp', pos: i, text: input.slice(i, i + 2) })
       i += 2
-    } else if (ch === '↔' || ch === '≡') {
+    } else if (ch === '↔' || ch === '⇔' || ch === '≡') {
       tokens.push({ kind: 'iff', pos: i, text: ch })
       i++
-    } else if (ch === '<' && input[i + 1] === '-' && input[i + 2] === '>') {
-      tokens.push({ kind: 'iff', pos: i, text: '<->' })
+    } else if (ch === '<' && (input[i + 1] === '-' || input[i + 1] === '=') && input[i + 2] === '>') {
+      tokens.push({ kind: 'iff', pos: i, text: input.slice(i, i + 3) })
       i += 3
+    } else if (ch === '<' && (input[i + 1] === '-' || input[i + 1] === '=')) {
+      tokens.push({ kind: 'revImp', pos: i, text: input.slice(i, i + 2) })
+      i += 2
     } else if (ch === '1' || ch === '⊤') {
       tokens.push({ kind: 'const', pos: i, text: ch, boolVal: true })
       i++
@@ -109,8 +151,18 @@ const tokenize = (input: string): { ok: true; tokens: Token[] } | { ok: false; e
       const start = i
       while (i < input.length && isIdentChar(input[i])) i++
       const word = input.slice(start, i)
-      if (word === 'T') tokens.push({ kind: 'const', pos: start, text: word, boolVal: true })
-      else if (word === 'F') tokens.push({ kind: 'const', pos: start, text: word, boolVal: false })
+      const upper = word.toUpperCase()
+      if (word === 'T' || upper === 'TRUE') tokens.push({ kind: 'const', pos: start, text: word, boolVal: true })
+      else if (word === 'F' || upper === 'FALSE') tokens.push({ kind: 'const', pos: start, text: word, boolVal: false })
+      else if (upper === 'NOT') tokens.push({ kind: 'not', pos: start, text: word })
+      else if (upper === 'AND') tokens.push({ kind: 'and', pos: start, text: word })
+      else if (upper === 'OR') tokens.push({ kind: 'or', pos: start, text: word })
+      else if (upper === 'XOR') tokens.push({ kind: 'xor', pos: start, text: word })
+      else if (upper === 'NAND') tokens.push({ kind: 'nand', pos: start, text: word })
+      else if (upper === 'NOR') tokens.push({ kind: 'nor', pos: start, text: word })
+      else if (upper === 'XNOR') tokens.push({ kind: 'xnor', pos: start, text: word })
+      else if (upper === 'IMP' || upper === 'IMPLIES') tokens.push({ kind: 'imp', pos: start, text: word })
+      else if (upper === 'IFF') tokens.push({ kind: 'iff', pos: start, text: word })
       else tokens.push({ kind: 'var', pos: start, text: word })
     } else {
       return { ok: false, error: `位置 ${i + 1} 存在非法字符 "${ch}"` }
@@ -146,11 +198,11 @@ class Parser {
   private parseIff(): LogicParseResult {
     let left = this.parseImp()
     if (!left.ok) return left
-    for (let tok = this.peek(); tok !== void 0 && tok.kind === 'iff'; tok = this.peek()) {
+    for (let tok = this.peek(); tok !== void 0 && (tok.kind === 'iff' || tok.kind === 'xnor'); tok = this.peek()) {
       this.consume()
       const right = this.parseImp()
       if (!right.ok) return right
-      left = { ok: true, expr: { kind: 'binary', op: 'iff', left: left.expr, right: right.expr } }
+      left = { ok: true, expr: { kind: 'binary', op: tok.kind, left: left.expr, right: right.expr } }
     }
     return left
   }
@@ -159,10 +211,10 @@ class Parser {
     const left = this.parseXor()
     if (!left.ok) return left
     const tok = this.peek()
-    if (tok === void 0 || tok.kind !== 'imp') return left
+    if (tok === void 0 || (tok.kind !== 'imp' && tok.kind !== 'revImp' && tok.kind !== 'nimp')) return left
     this.consume()
     const right = this.parseImp()
-    return right.ok ? { ok: true, expr: { kind: 'binary', op: 'imp', left: left.expr, right: right.expr } } : right
+    return right.ok ? { ok: true, expr: { kind: 'binary', op: tok.kind, left: left.expr, right: right.expr } } : right
   }
 
   private parseXor(): LogicParseResult {
@@ -180,11 +232,11 @@ class Parser {
   private parseOr(): LogicParseResult {
     let left = this.parseAnd()
     if (!left.ok) return left
-    for (let tok = this.peek(); tok !== void 0 && tok.kind === 'or'; tok = this.peek()) {
+    for (let tok = this.peek(); tok !== void 0 && (tok.kind === 'or' || tok.kind === 'nor'); tok = this.peek()) {
       this.consume()
       const right = this.parseAnd()
       if (!right.ok) return right
-      left = { ok: true, expr: { kind: 'binary', op: 'or', left: left.expr, right: right.expr } }
+      left = { ok: true, expr: { kind: 'binary', op: tok.kind, left: left.expr, right: right.expr } }
     }
     return left
   }
@@ -192,11 +244,11 @@ class Parser {
   private parseAnd(): LogicParseResult {
     let left = this.parseNot()
     if (!left.ok) return left
-    for (let tok = this.peek(); tok !== void 0 && tok.kind === 'and'; tok = this.peek()) {
+    for (let tok = this.peek(); tok !== void 0 && (tok.kind === 'and' || tok.kind === 'nand'); tok = this.peek()) {
       this.consume()
       const right = this.parseNot()
       if (!right.ok) return right
-      left = { ok: true, expr: { kind: 'binary', op: 'and', left: left.expr, right: right.expr } }
+      left = { ok: true, expr: { kind: 'binary', op: tok.kind, left: left.expr, right: right.expr } }
     }
     return left
   }
@@ -253,13 +305,80 @@ export const evaluateLogic = (expr: LogicExpr, env: Readonly<Record<string, bool
   const r = evaluateLogic(expr.right, env)
   return expr.op === 'and'
     ? l && r
-    : expr.op === 'or'
-      ? l || r
-      : expr.op === 'xor'
-        ? l !== r
-        : expr.op === 'imp'
-          ? !l || r
-          : l === r
+    : expr.op === 'nand'
+      ? !(l && r)
+      : expr.op === 'or'
+        ? l || r
+        : expr.op === 'nor'
+          ? !(l || r)
+          : expr.op === 'xor'
+            ? l !== r
+            : expr.op === 'xnor' || expr.op === 'iff'
+              ? l === r
+              : expr.op === 'imp'
+                ? !l || r
+                : expr.op === 'revImp'
+                  ? l || !r
+                  : l && !r
+}
+
+const ASCII_TOKEN_REPLACEMENTS: ReadonlyArray<readonly [string, string]> = [
+  ['<->', '↔'],
+  ['<=>', '↔'],
+  ['<¬', '←'],
+  ['←>', '↔'],
+  ['&&', '∧'],
+  ['||', '∨'],
+  ['->', '→'],
+  ['=>', '→'],
+  ['<-', '←'],
+  ['<=', '←'],
+  ['!&', '↑'],
+  ['!|', '↓'],
+  ['!^', '⊙'],
+  ['¬&', '↑'],
+  ['¬|', '↓'],
+  ['¬^', '⊙'],
+  ['~', '¬'],
+  ['!', '¬'],
+  ['&', '∧'],
+  ['|', '∨'],
+  ['^', '⊕'],
+  ['1', '⊤'],
+  ['0', '⊥'],
+]
+
+const isWordChar = (ch: string | undefined): boolean => ch !== void 0 && /[A-Za-z0-9_]/.test(ch)
+
+export const normalizeAsciiLogicInput = (raw: string, cursorPos?: number | null): { text: string; cursor: number } => {
+  const safeCursor =
+    cursorPos === void 0 || cursorPos === null ? raw.length : Math.max(0, Math.min(cursorPos, raw.length))
+  let out = ''
+  let nextCursor = safeCursor
+  let i = 0
+  while (i < raw.length) {
+    let matched = false
+    for (const [pattern, replacement] of ASCII_TOKEN_REPLACEMENTS) {
+      if (!raw.startsWith(pattern, i)) continue
+      if (pattern === '0' || pattern === '1') {
+        const prev = i > 0 ? raw[i - 1] : void 0
+        const next = raw[i + 1]
+        if (isWordChar(prev) || isWordChar(next)) continue
+      }
+      out += replacement
+      const end = i + pattern.length
+      if (safeCursor >= end) nextCursor += replacement.length - pattern.length
+      else if (safeCursor > i) nextCursor = out.length
+      i = end
+      matched = true
+      break
+    }
+    if (!matched) {
+      out += raw[i]
+      i++
+    }
+  }
+  return { text: out, cursor: nextCursor }
 }
 
 const buildAssignment = (variables: readonly string[], mask: number): Record<string, boolean> => {

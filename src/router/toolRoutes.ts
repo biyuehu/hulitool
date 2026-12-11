@@ -171,7 +171,7 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'classic-cipher',
         component: () => import('@/views/tools/security/CipherCom.vue'),
-        meta: { name: '经典密码', descr: '莫尔斯电码' },
+        meta: { name: '经典密码', descr: '莫尔斯电码 / 盲文 / 凯撒' },
       },
     ],
   },

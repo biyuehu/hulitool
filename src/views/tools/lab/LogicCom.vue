@@ -26,9 +26,9 @@
       </div>
 
       <mdui-text-field
-        label="命题公式（支持 ¬/!/~, ∧/&, ∨/|, ⊕/^, →/->, ↔/<->, 1/T, 0/F）"
+        label="命题公式（支持 ¬/!/~, ∧/&, ∨/|, ⊕/^, ↑/!&, ↓/!|, ⊙/!^, →/->, ←/<-, ↔/<->, ⊤/1/T, ⊥/0/F）"
         :value="formula"
-        @input="formula = ($event.target as HTMLInputElement).value"
+        @input="handleFormulaInput($event, (val) => (formula = val))"
       ></mdui-text-field>
 
       <div v-if="!analysisResult.ok" class="error-text">{{ analysisResult.error }}</div>
@@ -108,12 +108,12 @@
         <mdui-text-field
           label="前提式 A"
           :value="formulaA"
-          @input="formulaA = ($event.target as HTMLInputElement).value"
+          @input="handleFormulaInput($event, (val) => (formulaA = val))"
         ></mdui-text-field>
         <mdui-text-field
           label="结论式 B"
           :value="formulaB"
-          @input="formulaB = ($event.target as HTMLInputElement).value"
+          @input="handleFormulaInput($event, (val) => (formulaB = val))"
         ></mdui-text-field>
       </div>
 
@@ -151,20 +151,88 @@
         </div>
       </div>
     </mdui-card>
+
+    <mdui-card class="panel-card">
+      <div class="card-header">
+        <strong>符号与推理概念速览</strong>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 0;">
+        <table class="truth-table note-table">
+          <thead>
+            <tr>
+              <th>符号 / 写法</th>
+              <th>名称与层面</th>
+              <th>判定机制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A → B</td>
+              <td>实质蕴含（对象语言联结词）</td>
+              <td>公式内部的真值函数，仅当 A=T 且 B=F 时为 F，在真值表中占一列。</td>
+            </tr>
+            <tr>
+              <td>A ⊨ B</td>
+              <td>语义蕴含 / 逻辑后承（模型论）</td>
+              <td>元语言断言：在所有使 A 为 ⊤ 的真值指派下 B 均为 ⊤，等价于 ⊨ (A → B)。</td>
+            </tr>
+            <tr>
+              <td>A ⊢ B</td>
+              <td>语法推导 / 可证性（证明论）</td>
+              <td>元语言断言：仅按公理与推理规则经有穷步符号变换由 A 推出 B（不依赖真值赋值）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-list">
+        <div>
+          <strong>可靠性（Soundness，⊢ ⇒ ⊨）：</strong
+          >凡能通过推理规则证明的结论在所有真值指派下必为真，规则不会推出假命题。
+        </div>
+        <div>
+          <strong>完备性（Completeness，⊨ ⇒ ⊢）：</strong
+          >凡在所有真值指派下均成立的语义真理都能经有穷步规则推导得出（经典命题逻辑同时满足可靠性与完备性，故 ⊢ 与 ⊨
+          外延等价）。
+        </div>
+      </div>
+    </mdui-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { analyzeFormula, compareFormulas, type FormulaKind, MAX_LOGIC_VARS } from '@/core/logic'
+import { computed, nextTick, ref } from 'vue'
+import {
+  analyzeFormula,
+  compareFormulas,
+  type FormulaKind,
+  MAX_LOGIC_VARS,
+  normalizeAsciiLogicInput,
+} from '@/core/logic'
 import { copyContent } from '@/utils/browser'
 
-const OPERATORS = ['¬', '∧', '∨', '⊕', '→', '↔', '(', ')']
+const OPERATORS = ['¬', '∧', '∨', '⊕', '↑', '↓', '⊙', '→', '←', '↛', '↔', '⊤', '⊥', '(', ')']
 const PRESETS = [
-  { label: '蕴含展开', expr: '(P → Q) ↔ (¬P ∨ Q)' },
-  { label: '德摩根律', expr: '¬(P ∧ Q) ↔ (¬P ∨ ¬Q)' },
   { label: '排中律', expr: 'P ∨ ¬P' },
-  { label: '三段论', expr: '((P → Q) ∧ (Q → R)) → (P → R)' },
+  { label: '矛盾律', expr: '¬(P ∧ ¬P)' },
+  { label: '双重否定', expr: '¬¬P ↔ P' },
+  { label: '蕴含展开', expr: '(P → Q) ↔ (¬P ∨ Q)' },
+  { label: '逆否命题', expr: '(P → Q) ↔ (¬Q → ¬P)' },
+  { label: '肯定前件', expr: '(P ∧ (P → Q)) → Q' },
+  { label: '否定后件', expr: '((P → Q) ∧ ¬Q) → ¬P' },
+  { label: '假言三段论', expr: '((P → Q) ∧ (Q → R)) → (P → R)' },
+  { label: '析取三段论', expr: '((P ∨ Q) ∧ ¬P) → Q' },
+  { label: '构造二难', expr: '((P → Q) ∧ (R → S) ∧ (P ∨ R)) → (Q ∨ S)' },
+  { label: '德摩根律·与', expr: '¬(P ∧ Q) ↔ (¬P ∨ ¬Q)' },
+  { label: '德摩根律·或', expr: '¬(P ∨ Q) ↔ (¬P ∧ ¬Q)' },
+  { label: '分配律', expr: '(P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R))' },
+  { label: '吸收律', expr: '(P ∨ (P ∧ Q)) ↔ P' },
+  { label: '导出律', expr: '((P ∧ Q) → R) ↔ (P → (Q → R))' },
+  { label: '反证法', expr: '((¬P → Q) ∧ (¬P → ¬Q)) → P' },
+  { label: '归谬律', expr: '(P → ⊥) ↔ ¬P' },
+  { label: '皮尔士定律', expr: '((P → Q) → P) → P' },
+  { label: '与非完备性', expr: '(P → Q) ↔ (P ↑ (Q ↑ Q))' },
 ]
 
 const DEFAULT_FORMULA_A = 'P → Q'
@@ -173,6 +241,21 @@ const DEFAULT_FORMULA_B = '¬Q → ¬P'
 const formula = ref('(P → Q) ∧ (Q → R)')
 const formulaA = ref(DEFAULT_FORMULA_A)
 const formulaB = ref(DEFAULT_FORMULA_B)
+
+const handleFormulaInput = (event: Event, assign: (val: string) => void): void => {
+  const field = event.target as HTMLElement & { value?: string; selectionStart?: number | null }
+  const raw = field.value ?? ''
+  const cursor = typeof field.selectionStart === 'number' ? field.selectionStart : null
+  const normalized = normalizeAsciiLogicInput(raw, cursor)
+  assign(normalized.text)
+  if (normalized.text !== raw) {
+    nextTick().then(() => {
+      field.value = normalized.text
+      const inputEl = field.shadowRoot?.querySelector('input')
+      if (inputEl && cursor !== null) inputEl.setSelectionRange(normalized.cursor, normalized.cursor)
+    })
+  }
+}
 
 const analysisResult = computed(() => analyzeFormula(formula.value, MAX_LOGIC_VARS))
 const compareResult = computed(() => compareFormulas(formulaA.value, formulaB.value, MAX_LOGIC_VARS))
@@ -317,5 +400,19 @@ const formatCounterexample = (env: Record<string, boolean> | undefined): string 
   flex-direction: column;
   gap: 8px;
   margin-top: 12px;
+}
+
+.note-table th:last-child,
+.note-table td:last-child {
+  text-align: left;
+  font-family: inherit;
+}
+
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.92rem;
 }
 </style>

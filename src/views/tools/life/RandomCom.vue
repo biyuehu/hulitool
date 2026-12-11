@@ -180,8 +180,8 @@ const applyPreset = (nextMin: number, nextMax: number, nextNums: number, repeat:
   font-weight: 600;
   padding: 6px 12px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--mdui-color-primary-container, #d1e4ff) 65%, transparent);
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  background: rgba(var(--mdui-color-primary-container), 0.65);
+  color: rgb(var(--mdui-color-on-surface));
 }
 
 .empty-hint {

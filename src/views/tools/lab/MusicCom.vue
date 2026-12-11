@@ -3,7 +3,12 @@
     <mdui-card class="panel-card">
       <div class="card-header">
         <strong>音程计算</strong>
-        <mdui-button size="small" variant="tonal" icon="volume_up" @click="playNotes([intervalRoot, intervalTarget], false)">
+        <mdui-button
+          size="small"
+          variant="tonal"
+          icon="volume_up"
+          @click="playNotes([intervalRoot, intervalTarget], false)"
+        >
           试听音程
         </mdui-button>
       </div>
@@ -38,12 +43,7 @@
           <mdui-button size="small" variant="tonal" icon="volume_up" @click="playNotes(scaleNotes, false)">
             依次试听
           </mdui-button>
-          <mdui-button
-            size="small"
-            variant="text"
-            icon="content_copy"
-            @click="copyContent(scaleNotes.join(' - '))"
-          >
+          <mdui-button size="small" variant="text" icon="content_copy" @click="copyContent(scaleNotes.join(' - '))">
             复制音阶
           </mdui-button>
         </div>
@@ -80,12 +80,7 @@
           <mdui-button size="small" variant="tonal" icon="volume_up" @click="playNotes(chordNotes, true)">
             和弦齐奏
           </mdui-button>
-          <mdui-button
-            size="small"
-            variant="text"
-            icon="content_copy"
-            @click="copyContent(chordNotes.join(' - '))"
-          >
+          <mdui-button size="small" variant="text" icon="content_copy" @click="copyContent(chordNotes.join(' - '))">
             复制和弦
           </mdui-button>
         </div>
@@ -248,7 +243,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   padding: 6px 10px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--mdui-color-surface-container, #eef1f6) 72%, transparent);
+  background: rgba(var(--mdui-color-surface-container), 0.72);
 }
 
 .semitone-tag {
@@ -276,7 +271,7 @@ onBeforeUnmount(() => {
   gap: 2px;
   padding: 10px 8px;
   border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 65%, transparent);
+  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.65);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -286,8 +281,8 @@ onBeforeUnmount(() => {
 }
 
 .fifth-btn:hover {
-  background: color-mix(in srgb, var(--mdui-color-primary, #0061a4) 12%, transparent);
-  border-color: var(--mdui-color-primary, #0061a4);
+  background: rgba(var(--mdui-color-primary), 0.12);
+  border-color: rgb(var(--mdui-color-primary));
 }
 
 .fifth-minor {

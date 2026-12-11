@@ -1,5 +1,5 @@
 <template>
-  <mdui-top-app-bar scroll-behavior="elevate" style="background-color: rgb(var(--mdui-color-surface-container));">
+  <mdui-top-app-bar scroll-behavior="elevate" class="header-bar">
     <mdui-button-icon icon="menu" @click="drawerOpen = !drawerOpen"></mdui-button-icon>
     <mdui-top-app-bar-title>
       <router-link to="/" style="color: inherit; text-decoration: none;">FoxTool</router-link>
@@ -84,6 +84,13 @@ const go = (path: string): void => {
 </script>
 
 <style scoped>
+.header-bar {
+  background-color: rgba(var(--mdui-color-surface-container), 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(var(--mdui-color-outline-variant), 0.55);
+}
+
 .drawer {
   border-right: 1px solid rgb(var(--mdui-color-outline-variant));
 }

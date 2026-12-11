@@ -27,7 +27,7 @@
       <div class="app-title" style="font-size: 3rem; text-align: center; color: white;">Pixiv Search</div>
       <div style="margin-top: 32px; display: flex; align-items: center; gap: 8px;">
         <mdui-text-field
-          style="flex: 1;"
+          style="flex: 1;opacity: 0.8;"
           label="Search Pixiv images"
           :value="keyword"
           @input="keyword = ($event.target as HTMLInputElement).value"

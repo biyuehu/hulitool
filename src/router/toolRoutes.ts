@@ -117,6 +117,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/code/TextStatsCom.vue'),
         meta: { name: '文本词频统计', descr: '字符数 / 字节 / 阅读时长 / 词频' },
       },
+      {
+        path: 'subtitle',
+        component: () => import('@/views/tools/code/SubtitleCom.vue'),
+        meta: { name: '字幕歌词互转', descr: 'SRT / VTT / ASS / LRC' },
+      },
     ],
   },
   {
@@ -208,11 +213,6 @@ export const toolGroups: ToolGroup[] = [
         path: 'wallpaper',
         component: () => import('@/views/tools/media/WallpaperCom.vue'),
         meta: { name: '底图生成', descr: '纯色 / 渐变 / 网格 / 点阵壁纸' },
-      },
-      {
-        path: 'subtitle',
-        component: () => import('@/views/tools/media/SubtitleCom.vue'),
-        meta: { name: '字幕歌词互转', descr: 'SRT / VTT / ASS / LRC' },
       },
     ],
   },

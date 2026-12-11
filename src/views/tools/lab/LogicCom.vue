@@ -257,7 +257,7 @@ const formatCounterexample = (env: Record<string, boolean> | undefined): string 
 }
 
 .error-text {
-  color: var(--mdui-color-error, #ba1a1a);
+  color: rgb(var(--mdui-color-error));
   margin-top: 10px;
   font-size: 0.9rem;
 }
@@ -308,7 +308,7 @@ const formatCounterexample = (env: Record<string, boolean> | undefined): string 
 
 .truth-table th,
 .truth-table td {
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 55%, transparent);
+  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.55);
   padding: 6px 10px;
 }
 

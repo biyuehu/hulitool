@@ -147,11 +147,6 @@ const externalLinks = [
   justify-content: space-between;
   gap: 20px;
   padding: 28px 32px;
-  border-radius: 24px;
-  background: color-mix(in srgb, var(--mdui-color-surface-container-low, #f7f9fc) 84%, transparent);
-  backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 48%, transparent);
-  box-shadow: 0 12px 32px -16px color-mix(in srgb, var(--mdui-color-shadow, #000) 18%, transparent);
 }
 
 .about-hero-main {
@@ -164,9 +159,7 @@ const externalLinks = [
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 4px 10px;
-  border-radius: 999px;
-  color: var(--mdui-color-primary, #0061a4);
-  background: color-mix(in srgb, var(--mdui-color-primary-container, #d1e4ff) 75%, transparent);
+  color: rgb(var(--mdui-color-primary));
 }
 
 .about-title {
@@ -174,7 +167,7 @@ const externalLinks = [
   font-size: clamp(1.7rem, 3vw, 2.2rem);
   line-height: 1.2;
   font-weight: 700;
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  color: rgb(var(--mdui-color-on-surface));
 }
 
 .about-title span {
@@ -186,7 +179,7 @@ const externalLinks = [
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.65;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .about-hero-actions {
@@ -204,23 +197,19 @@ const externalLinks = [
 
 .stat-card {
   padding: 16px 18px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--mdui-color-surface-container-low, #f7f9fc) 82%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 48%, transparent);
 }
 
 .stat-value {
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--mdui-color-primary, #0061a4);
+  color: rgb(var(--mdui-color-primary));
   line-height: 1.2;
 }
 
 .stat-label {
   margin-top: 4px;
   font-size: 0.82rem;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .about-columns {
@@ -232,10 +221,6 @@ const externalLinks = [
 
 .info-card {
   padding: 20px 22px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--mdui-color-surface-container-low, #f7f9fc) 82%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 48%, transparent);
 }
 
 .stack-card {
@@ -251,20 +236,20 @@ const externalLinks = [
 
 .card-icon {
   font-size: 20px;
-  color: var(--mdui-color-primary, #0061a4);
+  color: rgb(var(--mdui-color-primary));
 }
 
 .card-title {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  color: rgb(var(--mdui-color-on-surface));
 }
 
 .card-meta {
   margin-left: auto;
   font-size: 0.8rem;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .info-list {
@@ -275,7 +260,7 @@ const externalLinks = [
   gap: 10px;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .link-list {
@@ -292,8 +277,8 @@ const externalLinks = [
   padding: 12px 14px;
   border-radius: 14px;
   text-decoration: none;
-  background: color-mix(in srgb, var(--mdui-color-surface-container, #eef1f6) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 40%, transparent);
+  background: rgba(var(--mdui-color-surface-container), 0.72);
+  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.4);
   transition:
     transform 0.15s ease,
     border-color 0.15s ease;
@@ -301,24 +286,24 @@ const externalLinks = [
 
 .link-item:hover {
   transform: translateX(2px);
-  border-color: color-mix(in srgb, var(--mdui-color-primary, #0061a4) 55%, transparent);
+  border-color: rgba(var(--mdui-color-primary), 0.55);
 }
 
 .link-item-title {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  color: rgb(var(--mdui-color-on-surface));
 }
 
 .link-item-desc {
   margin-top: 2px;
   font-size: 0.8rem;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .link-arrow {
   font-size: 18px;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .dep-tags {
@@ -334,24 +319,24 @@ const externalLinks = [
   border-radius: 999px;
   font-size: 0.8rem;
   text-decoration: none;
-  color: var(--mdui-color-on-surface, #1a1c1e);
-  background: color-mix(in srgb, var(--mdui-color-surface-container, #eef1f6) 85%, transparent);
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 50%, transparent);
+  color: rgb(var(--mdui-color-on-surface));
+  background: rgba(var(--mdui-color-surface-container), 0.85);
+  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.5);
   transition:
     border-color 0.15s ease,
     color 0.15s ease;
 }
 
 .dep-tag:hover {
-  border-color: var(--mdui-color-primary, #0061a4);
-  color: var(--mdui-color-primary, #0061a4);
+  border-color: rgb(var(--mdui-color-primary));
+  color: rgb(var(--mdui-color-primary));
 }
 
 .about-footer {
   margin-top: 24px;
   text-align: center;
   font-size: 0.84rem;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 @media (max-width: 640px) {
@@ -361,7 +346,7 @@ const externalLinks = [
 
   .about-hero {
     padding: 20px;
-    border-radius: 20px;
+    border-radius: 14px;
   }
 }
 </style>

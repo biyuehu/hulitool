@@ -14,12 +14,7 @@
             <mdui-menu-item value="toml">TOML</mdui-menu-item>
           </mdui-select>
 
-          <mdui-button
-            variant="outlined"
-            icon="swap_horiz"
-            aria-label="交换源格式与目标格式"
-            @click="swapFormats"
-          >
+          <mdui-button variant="outlined" icon="swap_horiz" aria-label="交换源格式与目标格式" @click="swapFormats">
             互换
           </mdui-button>
 
@@ -68,7 +63,10 @@
             复制
           </mdui-button>
         </div>
-        <CodemirrorCom :model-value="converted.ok ? converted.output : ''" :lang="toFormat === 'json' ? 'json' : 'text'" />
+        <CodemirrorCom
+          :model-value="converted.ok ? converted.output : ''"
+          :lang="toFormat === 'json' ? 'json' : 'text'"
+        />
       </mdui-card>
     </div>
 
@@ -171,11 +169,11 @@ const clearSource = (): void => {
 .same-format-hint {
   margin-top: 10px;
   font-size: 0.84rem;
-  color: var(--mdui-color-primary, #0061a4);
+  color: rgb(var(--mdui-color-primary));
 }
 
 .error-banner {
-  color: var(--mdui-color-error, #ba1a1a);
+  color: rgb(var(--mdui-color-error));
   font-size: 0.9rem;
 }
 

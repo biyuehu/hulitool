@@ -219,7 +219,7 @@ const converted = computed<{ ok: true; output: string } | { ok: false; error: st
 }
 
 .error-banner {
-  color: var(--mdui-color-error, #ba1a1a);
+  color: rgb(var(--mdui-color-error));
   font-size: 0.9rem;
 }
 

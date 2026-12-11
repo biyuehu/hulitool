@@ -162,11 +162,6 @@ const filteredGroups = computed(() => {
   justify-content: space-between;
   gap: 20px;
   padding: 28px 32px;
-  border-radius: 24px;
-  background: color-mix(in srgb, var(--mdui-color-surface-container-low, #f7f9fc) 84%, transparent);
-  backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 48%, transparent);
-  box-shadow: 0 12px 32px -16px color-mix(in srgb, var(--mdui-color-shadow, #000) 18%, transparent);
 }
 
 .hero-copy {
@@ -179,9 +174,7 @@ const filteredGroups = computed(() => {
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 4px 10px;
-  border-radius: 999px;
-  color: var(--mdui-color-primary, #0061a4);
-  background: color-mix(in srgb, var(--mdui-color-primary-container, #d1e4ff) 75%, transparent);
+  color: rgb(var(--mdui-color-primary));
 }
 
 .hero-title {
@@ -189,7 +182,7 @@ const filteredGroups = computed(() => {
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   line-height: 1.2;
   font-weight: 700;
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  color: rgb(var(--mdui-color-on-surface));
 }
 
 .hero-title span {
@@ -201,7 +194,7 @@ const filteredGroups = computed(() => {
   margin: 0;
   font-size: 0.96rem;
   line-height: 1.65;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .hero-actions {
@@ -223,21 +216,17 @@ const filteredGroups = computed(() => {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--mdui-color-surface-container, #eef1f6) 86%, transparent);
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 55%, transparent);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.55);
 }
 
 .search-box:focus-within {
-  border-color: var(--mdui-color-primary, #0061a4);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mdui-color-primary, #0061a4) 16%, transparent);
+  border-color: rgb(var(--mdui-color-primary));
+  box-shadow: 0 0 0 3px rgba(var(--mdui-color-primary), 0.16);
 }
 
 .search-icon {
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
   font-size: 20px;
 }
 
@@ -248,7 +237,7 @@ const filteredGroups = computed(() => {
   outline: 0;
   background: transparent;
   font-size: 0.95rem;
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  color: rgb(var(--mdui-color-on-surface));
 }
 
 .clear-btn {
@@ -257,14 +246,14 @@ const filteredGroups = computed(() => {
   justify-content: center;
   border: 0;
   background: transparent;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
   cursor: pointer;
   border-radius: 50%;
   padding: 4px;
 }
 
 .clear-btn:hover {
-  background: color-mix(in srgb, var(--mdui-color-on-surface, #1a1c1e) 8%, transparent);
+  background: rgba(var(--mdui-color-on-surface), 0.08);
 }
 
 .group-pills {
@@ -274,9 +263,9 @@ const filteredGroups = computed(() => {
 }
 
 .group-pill {
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 60%, transparent);
-  background: color-mix(in srgb, var(--mdui-color-surface-container-low, #f7f9fc) 78%, transparent);
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.6);
+  background: rgba(var(--mdui-color-surface-container-low), 0.78);
+  color: rgb(var(--mdui-color-on-surface-variant));
   border-radius: 999px;
   padding: 6px 14px;
   font-size: 0.85rem;
@@ -289,14 +278,14 @@ const filteredGroups = computed(() => {
 }
 
 .group-pill:hover {
-  border-color: var(--mdui-color-primary, #0061a4);
-  color: var(--mdui-color-primary, #0061a4);
+  border-color: rgb(var(--mdui-color-primary));
+  color: rgb(var(--mdui-color-primary));
 }
 
 .group-pill.active {
-  background: var(--mdui-color-primary, #0061a4);
-  border-color: var(--mdui-color-primary, #0061a4);
-  color: var(--mdui-color-on-primary, #ffffff);
+  background: rgb(var(--mdui-color-primary));
+  border-color: rgb(var(--mdui-color-primary));
+  color: rgb(var(--mdui-color-on-primary));
 }
 
 .group-section {
@@ -309,7 +298,7 @@ const filteredGroups = computed(() => {
   justify-content: space-between;
   margin-bottom: 12px;
   padding-bottom: 6px;
-  border-bottom: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 40%, transparent);
+  border-bottom: 1px solid rgba(var(--mdui-color-outline-variant), 0.4);
 }
 
 .group-title-wrap {
@@ -319,7 +308,7 @@ const filteredGroups = computed(() => {
 }
 
 .group-icon {
-  color: var(--mdui-color-primary, #0061a4);
+  color: rgb(var(--mdui-color-primary));
   font-size: 20px;
 }
 
@@ -327,12 +316,12 @@ const filteredGroups = computed(() => {
   margin: 0;
   font-size: 1.08rem;
   font-weight: 600;
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  color: rgb(var(--mdui-color-on-surface));
 }
 
 .group-count {
   font-size: 0.8rem;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .tool-grid {
@@ -347,9 +336,9 @@ const filteredGroups = computed(() => {
   align-items: flex-start;
   text-align: left;
   padding: 16px;
+  border: 0;
   border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 48%, transparent);
-  background: color-mix(in srgb, var(--mdui-color-surface-container-low, #f7f9fc) 82%, transparent);
+  background: rgba(var(--mdui-color-surface-container-low), 0);
   backdrop-filter: blur(8px);
   cursor: pointer;
   transition:
@@ -360,8 +349,6 @@ const filteredGroups = computed(() => {
 
 .tool-card:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--mdui-color-primary, #0061a4) 55%, transparent);
-  box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--mdui-color-shadow, #000) 24%, transparent);
 }
 
 .tool-card-top {
@@ -379,8 +366,8 @@ const filteredGroups = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--mdui-color-primary, #0061a4);
-  background: color-mix(in srgb, var(--mdui-color-primary-container, #d1e4ff) 65%, transparent);
+  color: rgb(var(--mdui-color-primary));
+  background: rgba(var(--mdui-color-primary-container), 0.65);
   font-size: 18px;
 }
 
@@ -388,13 +375,13 @@ const filteredGroups = computed(() => {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 999px;
-  color: var(--mdui-color-secondary, #525f70);
-  background: color-mix(in srgb, var(--mdui-color-secondary-container, #d6e3f7) 75%, transparent);
+  color: rgb(var(--mdui-color-secondary));
+  background: rgba(var(--mdui-color-secondary-container), 0.75);
 }
 
 .tool-arrow {
   font-size: 17px;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
   opacity: 0.65;
   transition:
     transform 0.16s ease,
@@ -404,13 +391,13 @@ const filteredGroups = computed(() => {
 .tool-card:hover .tool-arrow {
   transform: translateX(2px);
   opacity: 1;
-  color: var(--mdui-color-primary, #0061a4);
+  color: rgb(var(--mdui-color-primary));
 }
 
 .tool-name {
   font-size: 0.98rem;
   font-weight: 600;
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  color: rgb(var(--mdui-color-on-surface));
   margin-bottom: 4px;
 }
 
@@ -418,27 +405,27 @@ const filteredGroups = computed(() => {
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .empty-state {
   margin-top: 36px;
   padding: 40px 20px;
-  border-radius: 20px;
+  border-radius: 14px;
   text-align: center;
-  background: color-mix(in srgb, var(--mdui-color-surface-container-low, #f7f9fc) 75%, transparent);
-  border: 1px dashed color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 65%, transparent);
+  background: rgba(var(--mdui-color-surface-container-low), 0.75);
+  border: 1px dashed rgba(var(--mdui-color-outline-variant), 0.65);
 }
 
 .empty-icon {
   font-size: 36px;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 .empty-title {
   margin: 10px 0 16px;
   font-size: 0.95rem;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
 }
 
 @media (max-width: 640px) {
@@ -448,7 +435,7 @@ const filteredGroups = computed(() => {
 
   .hero-card {
     padding: 20px;
-    border-radius: 20px;
+    border-radius: 14px;
   }
 }
 </style>

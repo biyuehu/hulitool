@@ -35,11 +35,7 @@
               开始专注
             </mdui-button>
             <template v-else>
-              <mdui-button
-                variant="tonal"
-                :icon="paused ? 'play_arrow' : 'pause'"
-                @click="togglePause"
-              >
+              <mdui-button variant="tonal" :icon="paused ? 'play_arrow' : 'pause'" @click="togglePause">
                 {{ paused ? '继续' : '暂停' }}
               </mdui-button>
               <mdui-button variant="elevated" icon="stop" @click="stopTomato()">停止</mdui-button>
@@ -50,7 +46,9 @@
 
       <mdui-card class="panel-card status-card">
         <div class="status-top">
-          <span class="status-badge" :style="{ color: state === STATE.WORK ? 'orange' : 'lightgreen' }">{{ statusLabel }}</span>
+          <span class="status-badge" :style="{ color: state === STATE.WORK ? 'orange' : 'lightgreen' }">{{
+            statusLabel
+          }}</span>
           <span class="completed-count">已完成：<strong>{{ tomatoes }}</strong> 个番茄</span>
         </div>
 
@@ -283,12 +281,12 @@ onBeforeUnmount(() => {
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--mdui-color-surface-container, #eef1f6) 80%, transparent);
+  background: rgba(var(--mdui-color-surface-container), 0.8);
 }
 
 .status-badge.is-rest {
-  color:  #6d5377;
-  background: color-mix(in srgb, var(--mdui-color-tertiary-container, #f5d9ff) 75%, transparent);
+  color: #6d5377;
+  background: rgba(var(--mdui-color-tertiary-container), 0.75);
 }
 
 .completed-count {

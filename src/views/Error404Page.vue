@@ -35,9 +35,9 @@ const route = useRoute()
   padding: 32px 28px;
   border-radius: 22px;
   text-align: center;
-  background: color-mix(in srgb, var(--mdui-color-surface-container-low, #f7f9fc) 86%, transparent);
+  background: rgba(var(--mdui-color-surface-container-low), 0.86);
   backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 52%, transparent);
+  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.52);
 }
 
 .not-found-badge {
@@ -47,8 +47,8 @@ const route = useRoute()
   letter-spacing: 0.08em;
   padding: 4px 10px;
   border-radius: 999px;
-  color: var(--mdui-color-primary, #0061a4);
-  background: color-mix(in srgb, var(--mdui-color-primary-container, #d1e4ff) 75%, transparent);
+  color: rgb(var(--mdui-color-primary));
+  background: rgba(var(--mdui-color-primary-container), 0.75);
 }
 
 .not-found-code {
@@ -56,20 +56,20 @@ const route = useRoute()
   font-size: clamp(3.2rem, 9vw, 4.5rem);
   line-height: 1.05;
   font-weight: 800;
-  color: var(--mdui-color-primary, #0061a4);
+  color: rgb(var(--mdui-color-primary));
 }
 
 .not-found-title {
   margin: 0 0 8px;
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--mdui-color-on-surface, #1a1c1e);
+  color: rgb(var(--mdui-color-on-surface));
 }
 
 .not-found-path {
   margin: 0 0 22px;
   font-size: 0.84rem;
-  color: var(--mdui-color-on-surface-variant, #43474e);
+  color: rgb(var(--mdui-color-on-surface-variant));
   word-break: break-all;
 }
 

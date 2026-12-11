@@ -1,122 +1,158 @@
 <template>
-  <div style="margin-top: 20px;">
-    <mdui-card style="width: 100%; padding: 16px; display: flex; justify-content: center;">
-      <mdui-text-field
-        style="width: 95%;"
-        type="date"
-        label="选择你的出生日期"
-        :value="birthDateStr"
-        :max="todayStr"
-        @input="onBirthInput(($event.target as HTMLInputElement).value)"
-      ></mdui-text-field>
-    </mdui-card>
-
-    <mdui-card v-if="birthDate && dateHandle" style="width: 100%; padding: 16px; margin-top: 16px;">
-      <h4>
-        <strong>已经过去了</strong>
-      </h4>
-      <div class="container">
-        <div class="life-grid">
-          <div>
-            {{ dateHandle.past.year }}<small>年</small>
-          </div>
-          <div>
-            {{ dateHandle.past.month }}<small>月</small>
-          </div>
-          <div>
-            {{ dateHandle.past.day }}<small>天</small>
-          </div>
+  <div class="life-shell">
+    <mdui-card class="panel-card">
+      <div class="birth-toolbar">
+        <div class="birth-copy">
+          <strong>出生日期设置</strong>
+          <span class="birth-hint">按 80 岁（400 个小格，每格约 2.4 个月）估算人生时间分布</span>
         </div>
-        <div class="life-grid">
-          <div>
-            {{ dateHandle.past.hour }}<small>时</small>
-          </div>
-          <div>
-            {{ dateHandle.past.minute }}<small>分</small>
-          </div>
-          <div>
-            {{ dateHandle.past.second }}<small>秒</small>
-          </div>
+
+        <div class="birth-controls">
+          <mdui-text-field
+            class="birth-input"
+            type="date"
+            label="选择你的出生日期"
+            :value="birthDateStr"
+            :max="todayStr"
+            @input="onBirthInput(($event.target as HTMLInputElement).value)"
+          ></mdui-text-field>
+          <mdui-button variant="outlined" icon="restart_alt" @click="resetBirthDate">2005-01-01</mdui-button>
         </div>
       </div>
     </mdui-card>
 
-    <mdui-card v-if="birthDate && dateHandle" style="width: 100%; padding: 16px; margin-top: 16px;">
-      <h4>
-        <strong>剩下的时间</strong>
-      </h4>
-      <div class="container">
-        <div class="life-grid">
-          <div>
-            {{ dateHandle.have.year }}<small>年</small>
+    <div v-if="birthDate && dateHandle" class="stats-grid">
+      <mdui-card class="panel-card stat-card">
+        <div class="stat-head">
+          <strong>已经过去了</strong>
+          <span v-if="results" class="stat-badge is-past">已走过 {{ results.length.past }} / 400 格</span>
+        </div>
+        <div class="time-units">
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.past.year }}</span>
+            <span class="unit-label">年</span>
           </div>
-          <div>
-            {{ dateHandle.have.month }}<small>月</small>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.past.month }}</span>
+            <span class="unit-label">月</span>
           </div>
-          <div>
-            {{ dateHandle.have.day }}<small>天</small>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.past.day }}</span>
+            <span class="unit-label">天</span>
+          </div>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.past.hour }}</span>
+            <span class="unit-label">时</span>
+          </div>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.past.minute }}</span>
+            <span class="unit-label">分</span>
+          </div>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.past.second }}</span>
+            <span class="unit-label">秒</span>
           </div>
         </div>
-        <div class="life-grid">
-          <div>
-            {{ dateHandle.have.hour }}<small>时</small>
+      </mdui-card>
+
+      <mdui-card class="panel-card stat-card">
+        <div class="stat-head">
+          <strong>剩下的时间</strong>
+          <span v-if="results" class="stat-badge is-have">剩余 {{ Math.max(0, 400 - results.length.past) }} 格</span>
+        </div>
+        <div class="time-units">
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.have.year }}</span>
+            <span class="unit-label">年</span>
           </div>
-          <div>
-            {{ dateHandle.have.minute }}<small>分</small>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.have.month }}</span>
+            <span class="unit-label">月</span>
           </div>
-          <div>
-            {{ dateHandle.have.second }}<small>秒</small>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.have.day }}</span>
+            <span class="unit-label">天</span>
+          </div>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.have.hour }}</span>
+            <span class="unit-label">时</span>
+          </div>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.have.minute }}</span>
+            <span class="unit-label">分</span>
+          </div>
+          <div class="unit-box">
+            <span class="unit-num">{{ dateHandle.have.second }}</span>
+            <span class="unit-label">秒</span>
           </div>
         </div>
-      </div>
-    </mdui-card>
+      </mdui-card>
+    </div>
 
-    <mdui-card style="width: 100%; padding: 16px; margin-top: 16px;" v-if="results">
-      <h4><strong>人生进度</strong></h4>
-      <div class="box">
-        <div
-          v-for="(item, index) in results.blockArr"
-          :key="index"
-          class="block"
-          :class="[
-            item.type,
-            { retired: index === 323 && index >= results.length.past },
-            { flash: index === Math.max(0, results.length.past - 1) },
-          ]"
-        ></div>
-      </div>
-    </mdui-card>
+    <div v-if="results" class="matrix-layout">
+      <mdui-card class="panel-card matrix-card">
+        <div class="matrix-header">
+          <strong>人生进度（20 × 20 = 400 格）</strong>
+          <span class="matrix-percent">{{ ((results.length.past / 400) * 100).toFixed(1) }}%</span>
+        </div>
+        <div class="life-matrix" role="img" aria-label="400格人生进度矩阵">
+          <div
+            v-for="(item, index) in results.blockArr"
+            :key="index"
+            class="block"
+            :class="[
+              item.type,
+              { retired: index === 323 && index >= results.length.past },
+              { flash: index === Math.max(0, results.length.past - 1) },
+            ]"
+            :title="`第 ${index + 1} 格（约 ${((index + 1) * 0.2).toFixed(1)} 岁）`"
+          ></div>
+        </div>
+      </mdui-card>
 
-    <mdui-card style="width: 100%; padding: 16px; margin-top: 16px;" v-if="results">
-      <h4><strong>分享小格</strong></h4>
-      <div>
-        <div class="code">{{ share() }}</div>
-        <mdui-button variant="elevated" icon="content_copy" class="child" @click="copyContent(share())">
-          点击复制
+      <mdui-card class="panel-card legend-card">
+        <strong class="legend-title">时间分配说明（假设寿命 80 岁）</strong>
+        <ul class="legend-list">
+          <li>
+            <span class="legend-swatch past"></span>
+            <div><strong>已走过的生命</strong>：截止此刻已经度过的时光</div>
+          </li>
+          <li>
+            <span class="legend-swatch sleep"></span>
+            <div><strong>睡眠时间</strong>：余下生命中按每天 8 小时休息估算</div>
+          </li>
+          <li>
+            <span class="legend-swatch work"></span>
+            <div><strong>工作时间</strong>：65 岁退休前按每天工作 8 小时估算</div>
+          </li>
+          <li>
+            <span class="legend-swatch retired"></span>
+            <div><strong>65 岁退休节点</strong>：第 324 格标记退休时间点</div>
+          </li>
+          <li>
+            <span class="legend-swatch baby"></span>
+            <div><strong>陪伴孩子</strong>：假设 28 岁育儿至 18 岁上大学，每天陪伴 5 小时</div>
+          </li>
+          <li>
+            <span class="legend-swatch parents"></span>
+            <div><strong>陪伴父母</strong>：每月探望一天直至父母 80 岁的累计时间</div>
+          </li>
+          <li>
+            <span class="legend-swatch surplus"></span>
+            <div><strong>自由支配余生</strong>：扣除上述固定消耗后完全属于你的日子</div>
+          </li>
+        </ul>
+      </mdui-card>
+    </div>
+
+    <mdui-card v-if="results" class="panel-card">
+      <div class="share-header">
+        <strong>分享小格链接</strong>
+        <mdui-button size="small" variant="filled" icon="content_copy" @click="copyContent(share())">
+          复制链接
         </mdui-button>
       </div>
-    </mdui-card>
-
-    <mdui-card style="width: 100%; padding: 16px; margin-top: 16px;">
-      <h4><strong>说明</strong></h4>
-      <div>
-        <div><b>假设我们的寿命是80岁，分为400个方块。</b></div>
-        <div><span class="block past"></span> 你已经走过的生命</div>
-        <div><span class="block sleep"></span> 如果你平均每天休息 8 小时，这是你余下生命里睡眠占用的时间</div>
-        <div>
-          <span class="block work"></span> 如果你 65 岁退休，退休前平均每天工作 8 小时，这是你余下生命里工作占用的时间
-        </div>
-        <div><span class="block retired"></span> 65 岁，你退休了</div>
-        <div>
-          <span class="block baby"></span> 如果你 28 岁生孩子，孩子18岁出门上大学，这 18 年里你平均每天能花 5
-          个小时陪伴孩子，这里是你余下生命里所用去的时间
-        </div>
-        <div>
-          <span class="block parents"></span> 如果你每个月能看望父母一天，在他们 80
-          岁前，这是你的余生里还能陪伴他们的时光
-        </div>
-        <div><span class="block surplus"></span> 除了以上之外，你剩下的所有日子</div>
-      </div>
+      <div class="share-code">{{ share() }}</div>
     </mdui-card>
   </div>
 </template>
@@ -124,19 +160,22 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import { Base64 } from 'js-base64'
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { countLifeBlock, countLifeDate, type LifeBlockStats, type LifeDateStats } from '@/core/lifecount'
 import { copyContent, tipError } from '@/utils/browser'
 
 const todayStr = dayjs().format('YYYY-MM-DD')
 
-let timerId: unknown[] = []
+let timerId: number[] = []
 const route = useRoute()
 const birthDate = ref<Date | undefined>(new Date(2005, 0, 1))
 const birthDateStr = computed(() => (birthDate.value ? dayjs(birthDate.value).format('YYYY-MM-DD') : ''))
 const onBirthInput = (val: string): void => {
   birthDate.value = val ? dayjs(val).toDate() : void 0
+}
+const resetBirthDate = (): void => {
+  birthDate.value = new Date(2005, 0, 1)
 }
 const dateHandle = ref<LifeDateStats | null>(null)
 const results = ref<LifeBlockStats>()
@@ -157,37 +196,37 @@ const share = () => {
   return `${window.location.href.split('?')[0]}?s=${Base64.encode(birthDate.value.getTime().toString())}`
 }
 
+const clearAllTimer = () => {
+  for (const id of timerId) clearInterval(id)
+  timerId = []
+}
+
 const setTimer = () => {
   clearAllTimer()
   timerId.push(
-    setInterval(() => {
+    window.setInterval(() => {
       if (!dateHandle.value) return
       dateHandle.value.past.minute += 1
     }, 60 * 1000),
   )
   timerId.push(
-    setInterval(() => {
+    window.setInterval(() => {
       if (!dateHandle.value) return
       dateHandle.value.past.second += 1
     }, 1000),
   )
   timerId.push(
-    setInterval(() => {
+    window.setInterval(() => {
       if (!dateHandle.value) return
       dateHandle.value.have.minute -= 1
     }, 60 * 1000),
   )
   timerId.push(
-    setInterval(() => {
+    window.setInterval(() => {
       if (!dateHandle.value) return
       dateHandle.value.have.second -= 1
     }, 1000),
   )
-}
-
-const clearAllTimer = () => {
-  for (const id of timerId) clearInterval(Number(id))
-  timerId = []
 }
 
 if (typeof route.query.s === 'string') {
@@ -201,42 +240,167 @@ if (typeof route.query.s === 'string') {
   }
 }
 dateHandler()
+if (dateHandle.value) setTimer()
 
 watch(birthDate, () => dateHandler())
 watch(dateHandle, () => setTimer())
+onBeforeUnmount(() => clearAllTimer())
 </script>
 
 <style scoped>
-.container {
-  text-align: center;
-  font-size: 20px;
+.life-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-card {
+  width: 100%;
+  padding: 18px;
+}
+
+.birth-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.birth-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.birth-hint {
+  font-size: 0.84rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+
+.birth-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.birth-input {
+  min-width: 210px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.stat-badge.is-past {
+  color: #1f5c50;
+  background: color-mix(in srgb, #98c3b9 38%, transparent);
+}
+
+.stat-badge.is-have {
+  color: rgb(var(--mdui-color-primary));
+  background: rgba(var(--mdui-color-primary-container), 0.72);
+}
+
+.time-units {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.unit-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 8px;
+  background: rgba(var(--mdui-color-surface-container), 0.72);
+}
+
+.unit-num {
+  font-family: monospace;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 700;
+}
+
+.unit-label {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .matrix-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.matrix-header,
+.share-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.matrix-percent {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: rgb(var(--mdui-color-primary));
+}
+
+.life-matrix {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.block {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 3px;
 }
 
 @keyframes flash {
-  0% {
-    opacity: 0;
+  0%,
+  100% {
+    opacity: 0.35;
   }
 
   50% {
     opacity: 1;
   }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-.life-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.block {
-  display: inline-block;
-  margin: 2px;
 }
 
 .past {
@@ -260,65 +424,54 @@ watch(dateHandle, () => setTimer())
 }
 
 .surplus {
-  background-color: #e2e2e2;
+  background-color: #d8dce3;
 }
 
 .retired {
   background-color: #f8c039;
 }
 
-.box .flash {
-  animation: flash ease 2s infinite;
+.life-matrix .flash {
+  animation: flash ease 1.8s infinite;
   background-color: #4fa38c;
 }
 
-.box {
-  font-size: 0;
-  max-width: 100%;
-  margin: 0 auto;
-  overflow: hidden;
+.legend-title {
+  display: block;
+  margin-bottom: 12px;
 }
 
-@media (max-width: 610px) {
-  .box {
-    width: 300px;
-    height: 300px;
-  }
-
-  .block {
-    width: 11px;
-    height: 11px;
-  }
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.86rem;
+  line-height: 1.45;
 }
 
-@media (min-width: 610px) {
-  .box {
-    width: 380px;
-    height: 380px;
-  }
-
-  .block {
-    width: 15px;
-    height: 15px;
-  }
+.legend-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
 }
 
-@media (min-width: 1200px) {
-  .box {
-    width: 460px;
-    height: 460px;
-  }
-
-  .block {
-    width: 19px;
-    height: 19px;
-  }
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
-.code {
-  width: 97%;
-  margin: 10px auto;
-  padding: 5px;
-  background-color: #f1f1f1;
+.share-code {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 0.84rem;
+  word-break: break-all;
+  background: rgba(var(--mdui-color-surface-container), 0.78);
 }
 </style>

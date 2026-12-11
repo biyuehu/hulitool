@@ -53,13 +53,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import { UAParser } from 'ua-parser-js'
+import { ref } from 'vue'
 import { copyContent } from '@/utils/browser'
 
 const getCurrentUserAgent = (): string =>
   typeof globalThis.navigator === 'object' && globalThis.navigator !== null
-    ? globalThis.navigator.userAgent ?? ''
+    ? (globalThis.navigator.userAgent ?? '')
     : ''
 
 const parseUa = (userAgentStr: string = getCurrentUserAgent()) => UAParser(userAgentStr)
@@ -124,8 +124,8 @@ const copySummary = (): void => {
   flex-direction: column;
   gap: 4px;
   padding: 10px 12px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--mdui-color-surface-container, #eef1f6) 72%, transparent);
+  border-radius: 8px;
+  background: rgba(var(--mdui-color-surface-container), 0.72);
 }
 
 .ua-label {

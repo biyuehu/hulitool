@@ -1,5 +1,4 @@
-import { describe, expect, test } from 'bun:test'
-import { convertStructured } from '@/core/structured'
+import { convertStructured, parseStructured, stringifyStructured } from '@/core/structured'
 
 describe('structured', () => {
   test('convertStructured converts between JSON, YAML, and TOML', () => {
@@ -15,5 +14,12 @@ describe('structured', () => {
 
   test('convertStructured rejects empty input', () => {
     expect(convertStructured('   ', 'json', 'yaml').ok).toBe(false)
+  })
+
+  test('parseStructured and stringifyStructured report errors cleanly', () => {
+    expect(parseStructured('{bad', 'json').ok).toBe(false)
+    expect(stringifyStructured([1, 2, 3], 'toml').ok).toBe(false)
+    const parsed = parseStructured('a: 1', 'yaml')
+    expect(parsed.ok).toBe(true)
   })
 })

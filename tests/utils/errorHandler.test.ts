@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { z } from 'zod'
 import { HttpError } from '@/api'
-import { formatErrorMessage } from '@/utils/errorHandler'
+import { formatErrorMessage, reportError } from '@/utils/errorHandler'
 
 describe('errorHandler.formatErrorMessage', () => {
   test('maps ZodError to user-friendly response message', () => {
@@ -26,5 +26,17 @@ describe('errorHandler.formatErrorMessage', () => {
     expect(formatErrorMessage(new Error('自定义失败'))).toBe('自定义失败')
     expect(formatErrorMessage('字符串错误')).toBe('字符串错误')
     expect(formatErrorMessage(null)).toBe('发生未知错误，请稍后重试')
+  })
+
+  test('ignores ResizeObserver loop notifications in reportError', () => {
+    const origError = console.error
+    let called = false
+    console.error = (): void => {
+      called = true
+    }
+    reportError('WindowError', 'ResizeObserver loop completed with undelivered notifications.')
+    reportError('WindowError', new Error('ResizeObserver loop limit exceeded'))
+    console.error = origError
+    expect(called).toBe(false)
   })
 })

@@ -209,6 +209,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/media/WallpaperCom.vue'),
         meta: { name: '底图生成', descr: '纯色 / 渐变 / 网格 / 点阵壁纸' },
       },
+      {
+        path: 'subtitle',
+        component: () => import('@/views/tools/media/SubtitleCom.vue'),
+        meta: { name: '字幕歌词互转', descr: 'SRT / VTT / ASS / LRC' },
+      },
     ],
   },
   {
@@ -264,12 +269,17 @@ export const toolGroups: ToolGroup[] = [
       {
         path: 'kana',
         component: () => import('@/views/tools/lab/KanaCom.vue'),
-        meta: { name: '日语假名实验室', descr: '平片假名 / Hepburn 罗马字 / 五十音 / 测验' },
+        meta: { name: '日语假名实验室', descr: '平片假名 / 罗马字 / 五十音 / 测验' },
       },
       {
         path: 'music',
         component: () => import('@/views/tools/lab/MusicCom.vue'),
         meta: { name: '乐理小工具', descr: '音程 / 音阶 / 和弦 / 五度圈 / 试听' },
+      },
+      {
+        path: 'logic',
+        component: () => import('@/views/tools/lab/LogicCom.vue'),
+        meta: { name: '命题逻辑实验室', descr: '真值表 / 主范式 / 等价与蕴含反例' },
       },
     ],
   },

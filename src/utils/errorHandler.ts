@@ -12,9 +12,8 @@ export const formatErrorMessage = (err: unknown): string => {
     if (err.status >= 500) return `服务端异常 (${err.status})，请稍后重试`
     return `请求失败 (${err.status})`
   }
-  if (err instanceof TypeError && err.message.toLowerCase().includes('fetch')) {
+  if (err instanceof TypeError && err.message.toLowerCase().includes('fetch'))
     return '网络连接失败，请检查网络或跨域限制'
-  }
   if (err instanceof SyntaxError) return `格式错误：${err.message}`
   if (err instanceof Error) return err.message || '操作失败，请稍后重试'
   return typeof err === 'string' && err.length > 0 ? err : '发生未知错误，请稍后重试'

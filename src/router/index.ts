@@ -4,7 +4,6 @@ import { toolRoutes } from './toolRoutes'
 const routes: RouteRecordRaw[] = [
   { path: '/', component: () => import('@/views/HomePage.vue') },
   { path: '/about', component: () => import('@/views/AboutPage.vue') },
-  { path: '/info', component: () => import('@/views/InfoPage.vue') },
   {
     path: '/tool',
     component: () => import('@/views/ToolLayout.vue'),

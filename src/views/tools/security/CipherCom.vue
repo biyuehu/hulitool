@@ -50,7 +50,7 @@
     <mdui-card style="width: 100%; padding: 16px;">
       <div style="font-weight: 600; margin-bottom: 12px;">凯撒密码</div>
       <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <div class="flex-wrap-row-center">
           <mdui-text-field
             style="width: 120px;"
             type="number"

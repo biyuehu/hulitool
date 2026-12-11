@@ -124,22 +124,7 @@ const copySummary = (): void => {
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.panel-card {
-  width: 100%;
-  padding: 18px;
-}
-
 .card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   margin-bottom: 14px;
 }
 

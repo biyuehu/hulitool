@@ -234,13 +234,6 @@ const externalLinks = [
   margin-top: 14px;
 }
 
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
 .card-icon {
   font-size: 20px;
   color: rgb(var(--mdui-color-primary));

@@ -136,22 +136,14 @@ const onCustomBaseInput = (e: Event): void => {
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
 .panel-card {
-  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
 .card-heading {
-  margin: 0;
-  font-size: 1rem;
+  margin-bottom: 0;
 }
 
 .input-row {

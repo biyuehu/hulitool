@@ -1,8 +1,8 @@
 <template>
-  <div class="tool-stack">
-    <mdui-card class="panel-card">
-      <div class="toolbar-row">
-        <div class="select-group">
+  <div class="tool-stack tool-stack--compact">
+    <mdui-card class="panel-card panel-card--compact">
+      <div class="io-toolbar-row">
+        <div class="io-select-group">
           <mdui-select
             label="输入格式"
             :value="fromFormat"
@@ -46,14 +46,14 @@
           ></mdui-text-field>
         </div>
 
-        <div class="action-group">
+        <div class="io-action-group">
           <mdui-button variant="text" icon="delete_sweep" @click="clearInput">清空</mdui-button>
         </div>
       </div>
     </mdui-card>
 
     <div class="io-grid">
-      <mdui-card class="panel-card">
+      <mdui-card class="panel-card panel-card--compact">
         <div class="io-header">
           <span class="io-title">输入 ({{ fromFormat.toUpperCase() }})</span>
           <span class="io-meta">{{ inputLineCount }} 行</span>
@@ -66,7 +66,7 @@
         ></mdui-text-field>
       </mdui-card>
 
-      <mdui-card class="panel-card">
+      <mdui-card class="panel-card panel-card--compact">
         <div class="io-header">
           <span class="io-title">转换结果 ({{ toFormat.toUpperCase() }})</span>
           <mdui-button
@@ -88,7 +88,7 @@
       </mdui-card>
     </div>
 
-    <div v-if="!converted.ok" class="error-banner">{{ converted.error }}</div>
+    <div v-if="!converted.ok" class="error-text">{{ converted.error }}</div>
   </div>
 </template>
 
@@ -149,33 +149,6 @@ const converted = computed<{ ok: true; output: string } | { ok: false; error: st
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.panel-card {
-  width: 100%;
-  padding: 16px;
-}
-
-.toolbar-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.select-group,
-.action-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
 .format-select {
   flex: 1 1 136px;
   min-width: 120px;
@@ -189,44 +162,5 @@ const converted = computed<{ ok: true; output: string } | { ok: false; error: st
 .delim-field {
   flex: 0 1 96px;
   min-width: 88px;
-}
-
-.io-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
-}
-
-.io-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.io-title {
-  font-weight: 600;
-}
-
-.io-meta {
-  font-size: 0.8rem;
-  opacity: 0.72;
-}
-
-.error-banner {
-  color: var(--mdui-color-error, #ba1a1a);
-  font-size: 0.9rem;
-}
-
-@media (max-width: 640px) {
-  .select-group,
-  .action-group {
-    width: 100%;
-  }
-
-  .action-group > mdui-button {
-    flex: 1 1 auto;
-  }
 }
 </style>

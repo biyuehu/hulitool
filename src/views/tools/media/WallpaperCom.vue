@@ -1,6 +1,6 @@
 <template>
   <div style="display: flex; flex-direction: column; gap: 14px;">
-    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+    <div class="flex-wrap-row">
       <mdui-chip
         v-for="p in SIZE_PRESETS"
         :key="p.label"

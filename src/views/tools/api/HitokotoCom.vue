@@ -70,17 +70,6 @@ void load()
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.panel-card {
-  width: 100%;
-  padding: 20px;
-}
-
 .quote-header {
   display: flex;
   align-items: center;

@@ -12,7 +12,7 @@
     </mdui-card>
 
     <template v-else>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <div class="flex-wrap-row-center">
         <mdui-chip>原始 {{ formatBytes(result.originalBytes) }}</mdui-chip>
         <mdui-chip>精简后 {{ formatBytes(result.optimizedBytes) }}</mdui-chip>
         <mdui-chip style="color: green;">压缩率 {{ result.savedPercent }}%</mdui-chip>

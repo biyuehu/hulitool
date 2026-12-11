@@ -56,17 +56,6 @@ void load()
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.panel-card {
-  width: 100%;
-  padding: 18px;
-}
-
 .toolbar-row {
   display: flex;
   flex-wrap: wrap;

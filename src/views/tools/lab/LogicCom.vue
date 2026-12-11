@@ -297,14 +297,7 @@ const formatCounterexample = (env: Record<string, boolean> | undefined): string 
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
 .panel-card {
-  width: 100%;
   padding: 16px;
 }
 

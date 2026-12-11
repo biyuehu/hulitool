@@ -1,10 +1,10 @@
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px;">
-    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+    <div class="flex-wrap-row">
       <mdui-chip v-for="p in PRESETS" :key="p.expr" @click="expr = p.expr">{{ p.label }}</mdui-chip>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <div class="flex-wrap-row-center">
       <mdui-text-field
         style="flex: 1; min-width: 240px;"
         label="Cron 表达式（支持 5 位 / 6 位秒级）"

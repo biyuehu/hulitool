@@ -82,21 +82,6 @@ const submitQuery = async (): Promise<void> => {
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.panel-card {
-  width: 100%;
-  padding: 18px;
-}
-
-.card-header {
-  margin-bottom: 12px;
-}
-
 .search-row {
   display: flex;
   flex-wrap: wrap;

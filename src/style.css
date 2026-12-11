@@ -37,3 +37,157 @@ a {
   color: rgb(66, 165, 245);
   text-decoration: none;
 }
+
+.tool-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tool-stack--compact {
+  gap: 14px;
+}
+
+.panel-card {
+  width: 100%;
+  padding: 18px;
+}
+
+.panel-card--compact {
+  padding: 16px;
+}
+
+.panel-card--spacious {
+  padding: 20px;
+}
+
+.panel-card--col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-heading {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.card-heading--flush {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.flex-wrap-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flex-wrap-row--tight {
+  gap: 6px;
+}
+
+.flex-wrap-row--align {
+  gap: 10px;
+  align-items: center;
+}
+
+.error-text {
+  color: rgb(var(--mdui-color-error, 186 26 26));
+  font-size: 0.9rem;
+}
+
+.empty-hint {
+  font-size: 0.88rem;
+  opacity: 0.68;
+  padding: 12px 0;
+}
+
+.io-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.io-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.io-title {
+  font-weight: 600;
+}
+
+.io-meta {
+  font-size: 0.8rem;
+  opacity: 0.72;
+}
+
+.io-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.io-select-group,
+.io-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-card {
+  width: 100%;
+  padding: 18px;
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card-heading {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.flex-wrap-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flex-wrap-row-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .io-select-group,
+  .io-action-group {
+    width: 100%;
+  }
+
+  .io-action-group > mdui-button {
+    flex: 1 1 auto;
+  }
+}

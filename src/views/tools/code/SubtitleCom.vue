@@ -1,6 +1,6 @@
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px;">
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <div class="flex-wrap-row-center">
       <mdui-select
         label="输入格式"
         :value="fromFormat"

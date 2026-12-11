@@ -308,16 +308,6 @@ onBeforeUnmount(() => {
   align-items: stretch;
 }
 
-.panel-card {
-  width: 100%;
-  padding: 18px;
-}
-
-.card-heading {
-  margin: 0 0 12px;
-  font-weight: 600;
-}
-
 .field-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));

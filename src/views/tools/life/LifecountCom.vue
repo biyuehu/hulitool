@@ -250,11 +250,6 @@ onBeforeUnmount(() => clearAllTimer())
   gap: 16px;
 }
 
-.panel-card {
-  width: 100%;
-  padding: 18px;
-}
-
 .birth-toolbar {
   display: flex;
   flex-wrap: wrap;

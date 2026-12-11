@@ -1,12 +1,12 @@
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px;">
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+    <div class="flex-wrap-row" style="align-items: center;">
       <mdui-chip v-for="preset in REGEX_PRESETS" :key="preset.label" @click="applyPreset(preset)">
         {{ preset.label }}
       </mdui-chip>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <div class="flex-wrap-row-center">
       <mdui-text-field
         style="flex: 1; min-width: 240px;"
         label="正则表达式"

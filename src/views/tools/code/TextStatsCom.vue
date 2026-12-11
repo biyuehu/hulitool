@@ -7,7 +7,7 @@
       @input="text = ($event.target as HTMLInputElement).value"
     ></mdui-text-field>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+    <div class="flex-wrap-row">
       <mdui-chip>总字符 {{ stats.totalChars }}</mdui-chip>
       <mdui-chip>中文 {{ stats.cjkChars }}</mdui-chip>
       <mdui-chip>英文词 {{ stats.latinWords }}</mdui-chip>
@@ -17,7 +17,7 @@
 
     <mdui-card v-if="stats.topTokens.length > 0" style="width: 100%; padding: 16px;">
       <strong style="display: block; margin-bottom: 10px;">高频词 / 字（Top 15）</strong>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <div class="flex-wrap-row">
         <mdui-chip v-for="t in stats.topTokens" :key="t.token">{{ t.token }} × {{ t.count }}</mdui-chip>
       </div>
     </mdui-card>

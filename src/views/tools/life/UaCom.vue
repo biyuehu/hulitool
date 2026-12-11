@@ -86,17 +86,6 @@ const copySummary = (): void => {
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.panel-card {
-  width: 100%;
-  padding: 16px;
-}
-
 .ua-toolbar,
 .result-header {
   display: flex;

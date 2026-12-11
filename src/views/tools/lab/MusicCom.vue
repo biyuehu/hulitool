@@ -194,26 +194,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.panel-card {
-  width: 100%;
-  padding: 16px;
-}
-
-.card-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
 .header-actions {
   display: flex;
   flex-wrap: wrap;

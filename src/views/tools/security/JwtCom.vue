@@ -60,7 +60,7 @@
 
       <mdui-card style="width: 100%; padding: 16px;">
         <h4 style="margin: 0 0 8px;">HS256 本地验签（可选）</h4>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <div class="flex-wrap-row-center">
           <mdui-text-field
             style="flex: 1; min-width: 220px;"
             label="Secret 密钥"

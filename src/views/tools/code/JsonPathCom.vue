@@ -1,6 +1,6 @@
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px;">
-    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+    <div class="flex-wrap-row">
       <mdui-chip v-for="p in PATH_PRESETS" :key="p.expr" @click="pathExpr = p.expr">{{ p.label }}</mdui-chip>
     </div>
 

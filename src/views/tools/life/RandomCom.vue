@@ -106,27 +106,11 @@ const applyPreset = (nextMin: number, nextMax: number, nextNums: number, repeat:
 </script>
 
 <style scoped>
-.tool-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
 .random-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 14px;
   align-items: start;
-}
-
-.panel-card {
-  width: 100%;
-  padding: 16px;
-}
-
-.card-heading {
-  margin: 0 0 12px;
-  font-weight: 600;
 }
 
 .param-fields {

@@ -5,7 +5,7 @@
         style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;"
       >
         <h4 style="margin: 0;"><strong>Web Audio 节拍器</strong></h4>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+        <div class="flex-wrap-row" style="gap: 6px;">
           <mdui-chip v-for="p in BPM_PRESETS" :key="p.label" @click="onBpmChange(p.bpm)">
             {{ p.label }} {{ p.bpm }}
           </mdui-chip>

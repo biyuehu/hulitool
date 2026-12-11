@@ -44,12 +44,20 @@
         </div>
       </mdui-card>
 
-      <mdui-card class="panel-card status-card">
+      <mdui-card ref="statusCardRef" class="panel-card status-card" :class="{ 'is-fullscreen': isFullscreen }">
         <div class="status-top">
           <span class="status-badge" :style="{ color: state === STATE.WORK ? 'orange' : 'lightgreen' }">{{
             statusLabel
           }}</span>
-          <span class="completed-count">已完成：<strong>{{ tomatoes }}</strong> 个番茄</span>
+          <div class="status-top-right">
+            <span class="completed-count">已完成：<strong>{{ tomatoes }}</strong> 个番茄</span>
+            <mdui-tooltip :content="isFullscreen ? '退出全屏' : '全屏显示'">
+              <mdui-button-icon
+                :icon="isFullscreen ? 'fullscreen_exit' : 'fullscreen'"
+                @click="toggleFullscreen"
+              ></mdui-button-icon>
+            </mdui-tooltip>
+          </div>
         </div>
 
         <div class="timer-display" :style="{ color: state === STATE.WORK ? 'orange' : 'lightgreen' }">
@@ -69,6 +77,18 @@
                   : '休息时段，活动眼睛与身体'
           }}
         </p>
+
+        <div v-if="isFullscreen" class="fullscreen-actions">
+          <mdui-button v-if="state === STATE.STOP" variant="filled" icon="access_alarm" @click="startTomato">
+            开始专注
+          </mdui-button>
+          <template v-else>
+            <mdui-button variant="tonal" :icon="paused ? 'play_arrow' : 'pause'" @click="togglePause">
+              {{ paused ? '继续' : '暂停' }}
+            </mdui-button>
+            <mdui-button variant="elevated" icon="stop" @click="stopTomato()">停止</mdui-button>
+          </template>
+        </div>
       </mdui-card>
     </div>
 
@@ -109,7 +129,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 enum STATE {
   STOP,
@@ -125,6 +145,63 @@ const state = ref<STATE>(STATE.STOP)
 const paused = ref(false)
 const timer = ref<number | undefined>(undefined)
 const timeRemaining = ref(0)
+const statusCardRef = ref<HTMLElement | null>(null)
+const isFullscreen = ref(false)
+let audioCtx: AudioContext | null = null
+
+const getAudioContext = (): AudioContext | null => {
+  const AudioCtx =
+    window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+  if (!AudioCtx) return null
+  if (!audioCtx) audioCtx = new AudioCtx()
+  if (audioCtx.state === 'suspended') void audioCtx.resume()
+  return audioCtx
+}
+
+const playCue = (type: 'work' | 'rest'): void => {
+  const ctx = getAudioContext()
+  if (!ctx) return
+  const notes =
+    type === 'work'
+      ? [
+          { freq: 523.25, offset: 0, duration: 0.14 },
+          { freq: 659.25, offset: 0.14, duration: 0.14 },
+          { freq: 783.99, offset: 0.28, duration: 0.28 },
+        ]
+      : [
+          { freq: 659.25, offset: 0, duration: 0.18 },
+          { freq: 523.25, offset: 0.2, duration: 0.2 },
+          { freq: 392.0, offset: 0.42, duration: 0.34 },
+        ]
+  const now = ctx.currentTime
+  for (const n of notes) {
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = type === 'work' ? 'triangle' : 'sine'
+    osc.frequency.setValueAtTime(n.freq, now + n.offset)
+    gain.gain.setValueAtTime(0.0001, now + n.offset)
+    gain.gain.exponentialRampToValueAtTime(0.18, now + n.offset + 0.02)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + n.offset + n.duration)
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start(now + n.offset)
+    osc.stop(now + n.offset + n.duration + 0.02)
+  }
+}
+
+const syncFullscreenState = (): void => {
+  isFullscreen.value = Boolean(document.fullscreenElement && document.fullscreenElement === statusCardRef.value)
+}
+
+const toggleFullscreen = async (): Promise<void> => {
+  const el = statusCardRef.value
+  if (!el) return
+  if (document.fullscreenElement === el) {
+    await document.exitFullscreen()
+  } else if (el.requestFullscreen) {
+    await el.requestFullscreen()
+  }
+}
 
 const displayTime = computed(() => {
   const minutes = Math.floor(timeRemaining.value / 60)
@@ -160,6 +237,7 @@ const startTomato = (): void => {
   paused.value = false
   state.value = STATE.WORK
   timeRemaining.value = Math.max(1, tomatoDuration.value) * 60
+  playCue('work')
   updateTimer()
 }
 
@@ -167,6 +245,7 @@ const startRest = (): void => {
   paused.value = false
   state.value = STATE.REST
   timeRemaining.value = Math.max(1, restDuration.value) * 60
+  playCue('rest')
   updateTimer()
 }
 
@@ -200,8 +279,17 @@ const applyDurationPreset = (workMin: number, restMin: number): void => {
   restDuration.value = restMin
 }
 
+onMounted(() => {
+  document.addEventListener('fullscreenchange', syncFullscreenState)
+})
+
 onBeforeUnmount(() => {
+  document.removeEventListener('fullscreenchange', syncFullscreenState)
   clearTimer()
+  if (audioCtx) {
+    void audioCtx.close()
+    audioCtx = null
+  }
 })
 </script>
 
@@ -276,6 +364,12 @@ onBeforeUnmount(() => {
   gap: 8px;
 }
 
+.status-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .status-badge {
   font-size: 0.82rem;
   font-weight: 700;
@@ -305,6 +399,28 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: 0.86rem;
   opacity: 0.78;
+}
+
+.status-card.is-fullscreen {
+  background-color: rgb(var(--mdui-color-surface));
+  padding: 28px 36px;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.status-card.is-fullscreen .timer-display {
+  font-size: clamp(5rem, 16vw, 11rem);
+}
+
+.status-card.is-fullscreen .status-sub {
+  font-size: 1.05rem;
+}
+
+.fullscreen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .caution-title {

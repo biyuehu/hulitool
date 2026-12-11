@@ -1,21 +1,8 @@
 <template>
   <div style="display: flex; flex-direction: column; gap: 16px;">
     <mdui-card style="width: 100%; padding: 16px;">
-      <div
-        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;"
-      >
-        <strong>经典密码转换</strong>
-        <mdui-segmented-button-group
-          :value="mode"
-          @change="mode = ($event.target as HTMLInputElement).value as CipherTab"
-        >
-          <mdui-segmented-button value="morse">莫尔斯电码</mdui-segmented-button>
-          <mdui-segmented-button value="braille">盲文</mdui-segmented-button>
-          <mdui-segmented-button value="caesar">凯撒密码</mdui-segmented-button>
-        </mdui-segmented-button-group>
-      </div>
-
-      <div v-if="mode === 'morse'" style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="font-weight: 600; margin-bottom: 12px;">莫尔斯电码</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
         <mdui-text-field
           label="明文"
           rows="4"
@@ -36,8 +23,11 @@
           @input="morseCode = ($event.target as HTMLInputElement).value"
         ></mdui-text-field>
       </div>
+    </mdui-card>
 
-      <div v-else-if="mode === 'braille'" style="display: flex; flex-direction: column; gap: 10px;">
+    <mdui-card style="width: 100%; padding: 16px;">
+      <div style="font-weight: 600; margin-bottom: 12px;">盲文转换</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
         <mdui-text-field
           label="英文明文"
           rows="4"
@@ -55,8 +45,11 @@
           @input="brailleCode = ($event.target as HTMLInputElement).value"
         ></mdui-text-field>
       </div>
+    </mdui-card>
 
-      <div v-else style="display: flex; flex-direction: column; gap: 10px;">
+    <mdui-card style="width: 100%; padding: 16px;">
+      <div style="font-weight: 600; margin-bottom: 12px;">凯撒密码</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
           <mdui-text-field
             style="width: 120px;"
@@ -97,9 +90,6 @@ import {
   encodeMorse,
 } from '@/core/cipherStats'
 
-type CipherTab = 'morse' | 'braille' | 'caesar'
-
-const mode = ref<CipherTab>('morse')
 const morsePlain = ref('SOS FOXTOOL')
 const morseCode = ref(encodeMorse('SOS FOXTOOL'))
 const morsePlaying = ref(false)

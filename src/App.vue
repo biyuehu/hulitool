@@ -3,13 +3,13 @@
     <router-view />
   </div>
   <mdui-layout
-    v-else
-    :style="`--background-image: url(${settings.background ? settings.background : '/background.png'}); min-height: 100vh;`"
+    v-show="!denpendPage"
+    :style="`--background-image: url(${settings.background ? settings.background : '/background.png'}); height: 100dvh;`"
     class="bg"
   >
     <HeaderCom @open-settings="settingsOpen = true" />
-    <mdui-layout-main>
-      <router-view />
+    <mdui-layout-main class="layout-main">
+      <router-view v-if="!denpendPage" />
     </mdui-layout-main>
     <SettingsCom v-model:open="settingsOpen" />
   </mdui-layout>
@@ -18,6 +18,13 @@
 <style scoped>
 .bg:before {
   background-image: var(--background-image);
+}
+
+.layout-main {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 </style>
 

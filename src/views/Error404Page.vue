@@ -4,7 +4,6 @@
       <span class="not-found-badge">404 · ROUTE NOT FOUND</span>
       <h1 class="not-found-code">404</h1>
       <p class="not-found-title">当前访问的页面或工具路径不存在</p>
-      <p class="not-found-path">请求路径：<code>{{ route.fullPath }}</code></p>
       <div class="not-found-actions">
         <mdui-button variant="filled" icon="home" @click="router.push('/')">返回首页</mdui-button>
         <mdui-button variant="tonal" icon="explore" @click="router.push('/tool/html')">打开工具台</mdui-button>
@@ -14,10 +13,9 @@
 </template>
 
 <script setup lang="ts">
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const route = useRoute()
 </script>
 
 <style scoped>
@@ -33,11 +31,10 @@ const route = useRoute()
   width: 100%;
   max-width: 520px;
   padding: 32px 28px;
-  border-radius: 22px;
   text-align: center;
-  background: rgba(var(--mdui-color-surface-container-low), 0.86);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.52);
+  background-color: rgba(0,0,0,0);
+  box-shadow: none;
 }
 
 .not-found-badge {
@@ -46,7 +43,6 @@ const route = useRoute()
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 4px 10px;
-  border-radius: 999px;
   color: rgb(var(--mdui-color-primary));
   background: rgba(var(--mdui-color-primary-container), 0.75);
 }

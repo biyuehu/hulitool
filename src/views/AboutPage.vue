@@ -93,6 +93,7 @@
     <footer class="about-footer">
       <span>Copyright ❤️ by </span>
       <a href="https://i.arimuraromi.com" target="_blank" rel="noopener noreferrer">Himeno Sena</a>
+      <span>· {{ pkg.license }} License</span>
     </footer>
   </div>
 </template>
@@ -146,6 +147,7 @@ const externalLinks = [
   justify-content: space-between;
   gap: 20px;
   padding: 28px 32px;
+  backdrop-filter: blur(12px);
 }
 
 .about-hero-main {
@@ -196,6 +198,8 @@ const externalLinks = [
 
 .stat-card {
   padding: 16px 18px;
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
 }
 
 .stat-value {
@@ -220,6 +224,8 @@ const externalLinks = [
 
 .info-card {
   padding: 20px 22px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
 }
 
 .stack-card {
@@ -345,7 +351,7 @@ const externalLinks = [
 
   .about-hero {
     padding: 20px;
-    border-radius: 14px;
+    border-radius: 20px;
   }
 }
 </style>

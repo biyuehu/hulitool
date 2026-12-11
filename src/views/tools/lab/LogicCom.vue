@@ -101,7 +101,6 @@
         <strong>双式逻辑等价与蕴含检验</strong>
         <div class="toolbar-actions">
           <mdui-button size="small" variant="text" icon="swap_horiz" @click="swapCompareFormulas">交换 A/B</mdui-button>
-          <mdui-button size="small" variant="text" icon="restart_alt" @click="resetCompareFormulas">默认式</mdui-button>
         </div>
       </div>
 
@@ -194,11 +193,6 @@ const swapCompareFormulas = (): void => {
   const prevA = formulaA.value
   formulaA.value = formulaB.value
   formulaB.value = prevA
-}
-
-const resetCompareFormulas = (): void => {
-  formulaA.value = DEFAULT_FORMULA_A
-  formulaB.value = DEFAULT_FORMULA_B
 }
 
 const kindLabel = (kind: FormulaKind): string =>

@@ -4,6 +4,15 @@
       v-show="progress"
       style="position: fixed; top: 0; left: 0; right: 0; z-index: 2000;"
     ></mdui-linear-progress>
+    <div style="position: fixed; top: 12px; left: 16px; z-index: 1000;">
+      <mdui-button-icon
+        icon="arrow_back"
+        title="返回"
+        style="color: white; background-color: rgba(0, 0, 0, 0.36); backdrop-filter: blur(8px); border-radius: 999px;"
+        @click="goBack"
+      ></mdui-button-icon>
+    </div>
+
     <div style="position: fixed; top: 8px; right: 16px; display: flex; gap: 4px; z-index: 1000; color: white;">
       <mdui-tooltip content="Help">
         <mdui-button-icon
@@ -27,7 +36,7 @@
       <div class="app-title" style="font-size: 3rem; text-align: center; color: white;">Pixiv Search</div>
       <div style="margin-top: 32px; display: flex; align-items: center; gap: 8px;">
         <mdui-text-field
-          style="flex: 1;opacity: 0.8;"
+          style="flex: 1; opacity: 0.8;"
           label="Search Pixiv images"
           :value="keyword"
           @input="keyword = ($event.target as HTMLInputElement).value"
@@ -79,8 +88,15 @@
 <script setup lang="ts">
 import { alert } from 'mdui/functions/alert.js'
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { getSeimg, type SeimgItem } from '@/api'
 import { useAsyncTask } from '@/composables/useAsyncTask'
+
+const router = useRouter()
+const goBack = (): void => {
+  if (window.history.length > 1) router.back()
+  else router.push('/')
+}
 
 const { loading: progress, run } = useAsyncTask()
 const keyword = ref<string>(''),

@@ -19,13 +19,16 @@ export const formatErrorMessage = (err: unknown): string => {
   return typeof err === 'string' && err.length > 0 ? err : '发生未知错误，请稍后重试'
 }
 
-const isResizeObserverLoopError = (err: unknown): boolean => {
+const isIgnoredMduiError = (err: unknown): boolean => {
   const msg = typeof err === 'string' ? err : err instanceof Error ? err.message : ''
-  return msg.includes('ResizeObserver loop')
+  const stack = err instanceof Error ? (err.stack ?? '') : ''
+  if (msg.includes('ResizeObserver loop')) return true
+  if (msg.includes("setting 'hidden'") && stack.includes('mdui')) return true
+  return false
 }
 
 export const reportError = (context: string, err: unknown): void => {
-  if (isResizeObserverLoopError(err)) return
+  if (isIgnoredMduiError(err)) return
   console.error(`[${context}]`, err)
   tipError(formatErrorMessage(err))
 }

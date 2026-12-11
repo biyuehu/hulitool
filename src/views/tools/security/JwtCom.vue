@@ -4,10 +4,13 @@
       <mdui-chip icon="info_outline">纯本地 Base64URL 解码，默认不验证签名真伪</mdui-chip>
     </div>
 
-    <div>
-      <div style="font-weight: 600; margin-bottom: 6px;">JWT Token</div>
-      <CodemirrorCom v-model="token" lang="text" style="height: 150px;" />
-    </div>
+    <mdui-text-field
+      label="JWT Token"
+      :rows="4"
+      clearable
+      :value="token"
+      @input="token = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
 
     <mdui-card v-if="!parsed.ok" style="width: 100%; padding: 16px;">
       <span style="color: red;">{{ parsed.error }}</span>
@@ -75,7 +78,6 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import CodemirrorCom from '@/components/CodemirrorCom.vue'
 import { parseJwt, verifyJwtHs256 } from '@/core/jwt'
 import { copyContent } from '@/utils/browser'
 

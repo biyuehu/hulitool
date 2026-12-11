@@ -16,7 +16,7 @@
             setThemeLayout(settings.theme.layout);
           "
         >
-          <mdui-radio v-for="color in ThemeData.layout" :key="color" :value="color.toLowerCase()">
+          <mdui-radio v-for="color in ['Auto', 'Light', 'Dark']" :key="color" :value="color.toLowerCase()">
             {{ color }}
           </mdui-radio>
         </mdui-radio-group>
@@ -38,7 +38,6 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import ThemeData from '@/data/ThemeData.json'
 import { type ThemeLayout, useMainStore } from '@/store'
 import { setThemeLayout, tips } from '@/utils/browser'
 

@@ -136,12 +136,3 @@ const startRest = () => {
   updateTimer()
 }
 </script>
-
-<style scoped>
-.time {
-  text-align: center;
-  font-size: 5rem;
-  font-style: inherit;
-  margin: 16px 0;
-}
-</style>

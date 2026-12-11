@@ -100,6 +100,9 @@ const inspected = computed(() => inspectUnicodeChars(inspectText.value, 60))
   text-align: left;
   white-space: nowrap;
 }
+</style>
+ite-space: nowrap;
+}
 
 .click-cell {
   cursor: pointer;

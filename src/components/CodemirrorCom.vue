@@ -1,8 +1,11 @@
 <template>
   <div
     ref="editorRef"
-    class="cm-wrapper"
     :style="{
+      height: '400px',
+      width: '100%',
+      borderRadius: '4px',
+      overflow: 'hidden',
       backgroundColor: isDark ? '#282c34' : '#ffffff',
       color: isDark ? '#abb2bf' : '#24292f',
       border: isDark ? 'none' : '1px solid rgb(var(--mdui-color-outline-variant))',

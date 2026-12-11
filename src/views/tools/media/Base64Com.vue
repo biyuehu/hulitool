@@ -61,6 +61,5 @@ img {
   max-width: 90%;
   height: 90%;
   max-height: 250px;
-  /* max-height: 400px; */
 }
 </style>

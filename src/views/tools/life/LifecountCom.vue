@@ -1,6 +1,6 @@
 <template>
   <div style="margin-top: 20px;">
-    <mdui-card style="width: 100%; padding: 16px;" class="picker">
+    <mdui-card style="width: 100%; padding: 16px; display: flex; justify-content: center;">
       <mdui-text-field
         style="width: 95%;"
         type="date"
@@ -207,11 +207,6 @@ watch(dateHandle, () => setTimer())
 </script>
 
 <style scoped>
-.picker {
-  display: flex;
-  justify-content: center;
-}
-
 .container {
   text-align: center;
   font-size: 20px;

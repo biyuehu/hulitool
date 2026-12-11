@@ -19,7 +19,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <strong>提取结果</strong>
           <mdui-button v-if="result.ok" variant="text" icon="content_copy" @click="copyContent(formattedResult)">
-            复制结果
+            复制
           </mdui-button>
         </div>
         <div v-if="!result.ok" style="color: red;">{{ result.error }}</div>

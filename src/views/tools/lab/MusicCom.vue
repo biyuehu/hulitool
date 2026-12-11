@@ -1,13 +1,18 @@
 <template>
-  <div style="display: flex; flex-direction: column; gap: 16px;">
-    <mdui-card style="width: 100%; padding: 16px;">
-      <strong style="display: block; margin-bottom: 10px;">音程计算</strong>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+  <div class="tool-stack">
+    <mdui-card class="panel-card">
+      <div class="card-header">
+        <strong>音程计算</strong>
+        <mdui-button size="small" variant="tonal" icon="volume_up" @click="playNotes([intervalRoot, intervalTarget], false)">
+          试听音程
+        </mdui-button>
+      </div>
+      <div class="controls-row">
         <mdui-select
           label="根音"
           :value="intervalRoot"
           @change="intervalRoot = ($event.target as HTMLInputElement).value as NoteName"
-          style="width: 110px;"
+          class="note-select"
         >
           <mdui-menu-item v-for="n in NOTE_NAMES" :key="n" :value="n">{{ n }}</mdui-menu-item>
         </mdui-select>
@@ -15,25 +20,40 @@
           label="目标音"
           :value="intervalTarget"
           @change="intervalTarget = ($event.target as HTMLInputElement).value as NoteName"
-          style="width: 110px;"
+          class="note-select"
         >
           <mdui-menu-item v-for="n in NOTE_NAMES" :key="n" :value="n">{{ n }}</mdui-menu-item>
         </mdui-select>
-        <span><strong>{{ intervalInfo.name }}</strong>（{{ intervalInfo.semitones }} 半音）</span>
-        <mdui-button variant="tonal" icon="volume_up" @click="playNotes([intervalRoot, intervalTarget], false)"
-          >试听音程</mdui-button
-        >
+        <div class="interval-readout">
+          <strong>{{ intervalInfo.name }}</strong>
+          <span class="semitone-tag">{{ intervalInfo.semitones }} 半音</span>
+        </div>
       </div>
     </mdui-card>
 
-    <mdui-card style="width: 100%; padding: 16px;">
-      <strong style="display: block; margin-bottom: 10px;">音阶与调式生成</strong>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <mdui-card class="panel-card">
+      <div class="card-header">
+        <strong>音阶与调式生成</strong>
+        <div class="header-actions">
+          <mdui-button size="small" variant="tonal" icon="volume_up" @click="playNotes(scaleNotes, false)">
+            依次试听
+          </mdui-button>
+          <mdui-button
+            size="small"
+            variant="text"
+            icon="content_copy"
+            @click="copyContent(scaleNotes.join(' - '))"
+          >
+            复制音阶
+          </mdui-button>
+        </div>
+      </div>
+      <div class="controls-row">
         <mdui-select
           label="主音"
           :value="scaleRoot"
           @change="scaleRoot = ($event.target as HTMLInputElement).value as NoteName"
-          style="width: 110px;"
+          class="note-select"
         >
           <mdui-menu-item v-for="n in NOTE_NAMES" :key="n" :value="n">{{ n }}</mdui-menu-item>
         </mdui-select>
@@ -41,25 +61,41 @@
           label="音阶 / 调式"
           :value="scaleType"
           @change="scaleType = ($event.target as HTMLInputElement).value as ScaleType"
-          style="width: 150px;"
+          class="type-select"
         >
           <mdui-menu-item v-for="t in SCALE_TYPES" :key="t" :value="t">{{ t }}</mdui-menu-item>
         </mdui-select>
-        <mdui-button variant="tonal" icon="volume_up" @click="playNotes(scaleNotes, false)">依次试听</mdui-button>
       </div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
-        <mdui-chip v-for="n in scaleNotes" :key="n" @click="playNotes([n], false)">{{ n }}</mdui-chip>
+      <div class="notes-bar">
+        <mdui-chip v-for="(n, idx) in scaleNotes" :key="`${n}-${idx}`" @click="playNotes([n], false)">
+          {{ idx + 1 }} · {{ n }}
+        </mdui-chip>
       </div>
     </mdui-card>
 
-    <mdui-card style="width: 100%; padding: 16px;">
-      <strong style="display: block; margin-bottom: 10px;">和弦构成</strong>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <mdui-card class="panel-card">
+      <div class="card-header">
+        <strong>和弦构成</strong>
+        <div class="header-actions">
+          <mdui-button size="small" variant="tonal" icon="volume_up" @click="playNotes(chordNotes, true)">
+            和弦齐奏
+          </mdui-button>
+          <mdui-button
+            size="small"
+            variant="text"
+            icon="content_copy"
+            @click="copyContent(chordNotes.join(' - '))"
+          >
+            复制和弦
+          </mdui-button>
+        </div>
+      </div>
+      <div class="controls-row">
         <mdui-select
           label="根音"
           :value="chordRoot"
           @change="chordRoot = ($event.target as HTMLInputElement).value as NoteName"
-          style="width: 110px;"
+          class="note-select"
         >
           <mdui-menu-item v-for="n in NOTE_NAMES" :key="n" :value="n">{{ n }}</mdui-menu-item>
         </mdui-select>
@@ -67,20 +103,23 @@
           label="和弦类型"
           :value="chordType"
           @change="chordType = ($event.target as HTMLInputElement).value as ChordType"
-          style="width: 150px;"
+          class="type-select"
         >
           <mdui-menu-item v-for="t in CHORD_TYPES" :key="t" :value="t">{{ t }}</mdui-menu-item>
         </mdui-select>
-        <mdui-button variant="tonal" icon="volume_up" @click="playNotes(chordNotes, true)">和弦齐奏</mdui-button>
       </div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
-        <mdui-chip v-for="n in chordNotes" :key="n" @click="playNotes([n], false)">{{ n }}</mdui-chip>
+      <div class="notes-bar">
+        <mdui-chip v-for="(n, idx) in chordNotes" :key="`${n}-${idx}`" @click="playNotes([n], false)">
+          {{ n }}
+        </mdui-chip>
       </div>
     </mdui-card>
 
-    <mdui-card style="width: 100%; padding: 16px;">
-      <strong style="display: block; margin-bottom: 10px;">五度圈（点击试听对应大调主三和弦）</strong>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px;">
+    <mdui-card class="panel-card">
+      <div class="card-header">
+        <strong>五度圈（点击试听对应大调主三和弦）</strong>
+      </div>
+      <div class="fifths-grid">
         <button
           v-for="item in CIRCLE_OF_FIFTHS"
           :key="item.major"
@@ -89,7 +128,7 @@
           @click="playNotes(getChordNotes(item.major, '大三和弦'), true)"
         >
           <strong>{{ item.major }}</strong>
-          <span style="font-size: 0.8rem; opacity: 0.75;">{{ item.minor }}</span>
+          <span class="fifth-minor">{{ item.minor }}</span>
         </button>
       </div>
     </mdui-card>
@@ -111,6 +150,7 @@ import {
   SCALE_FORMULAS,
   type ScaleType,
 } from '@/core/music'
+import { copyContent } from '@/utils/browser'
 
 const SCALE_TYPES = Object.keys(SCALE_FORMULAS) as ScaleType[]
 const CHORD_TYPES = Object.keys(CHORD_FORMULAS) as ChordType[]
@@ -159,20 +199,99 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.tool-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-card {
+  width: 100%;
+  padding: 16px;
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.note-select {
+  flex: 1 1 116px;
+  min-width: 104px;
+}
+
+.type-select {
+  flex: 1 1 164px;
+  min-width: 140px;
+}
+
+.interval-readout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mdui-color-surface-container, #eef1f6) 72%, transparent);
+}
+
+.semitone-tag {
+  font-size: 0.82rem;
+  opacity: 0.78;
+}
+
+.notes-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.fifths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+}
+
 .fifth-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
   padding: 10px 8px;
-  border-radius: 8px;
-  border: 1px solid rgba(var(--mdui-color-outline-variant), 0.7);
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--mdui-color-outline-variant, #c4c6d0) 65%, transparent);
   background: transparent;
   color: inherit;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .fifth-btn:hover {
-  background: rgba(var(--mdui-color-primary), 0.12);
+  background: color-mix(in srgb, var(--mdui-color-primary, #0061a4) 12%, transparent);
+  border-color: var(--mdui-color-primary, #0061a4);
+}
+
+.fifth-minor {
+  font-size: 0.8rem;
+  opacity: 0.75;
 }
 </style>

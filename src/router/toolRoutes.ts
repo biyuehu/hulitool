@@ -281,6 +281,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/lab/LogicCom.vue'),
         meta: { name: '命题逻辑实验室', descr: '真值表 / 主范式 / 等价与蕴含反例' },
       },
+      {
+        path: 'piano',
+        component: () => import('@/views/tools/lab/PianoCom.vue'),
+        meta: { name: '模拟钢琴', descr: '多八度琴键 / 键盘弹奏 / 音阶高亮' },
+      },
     ],
   },
 ]

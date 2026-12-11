@@ -83,10 +83,14 @@
             </thead>
             <tbody>
               <tr v-for="(row, idx) in analysisResult.analysis.rows" :key="idx">
-                <td v-for="v in analysisResult.analysis.variables" :key="v">
+                <td
+                  v-for="v in analysisResult.analysis.variables"
+                  :key="v"
+                  :class="row.assignment[v] ? 'val-t' : 'val-f'"
+                >
                   {{ row.assignment[v] ? 'T' : 'F' }}
                 </td>
-                <td :style="{ fontWeight: '700', color: row.result ? 'green' : 'crimson' }">
+                <td :class="row.result ? 'val-t val-result' : 'val-f val-result'">
                   {{ row.result ? 'T' : 'F' }}
                 </td>
               </tr>
@@ -215,7 +219,7 @@ import { copyContent } from '@/utils/browser'
 const OPERATORS = ['¬', '∧', '∨', '⊕', '↑', '↓', '⊙', '→', '←', '↛', '↔', '⊤', '⊥', '(', ')']
 const PRESETS = [
   { label: '排中律', expr: 'P ∨ ¬P' },
-  { label: '矛盾律', expr: '¬(P ∧ ¬P)' },
+  { label: '矛盾律', expr: 'P ∧ ¬P' },
   { label: '双重否定', expr: '¬¬P ↔ P' },
   { label: '蕴含展开', expr: '(P → Q) ↔ (¬P ∨ Q)' },
   { label: '逆否命题', expr: '(P → Q) ↔ (¬Q → ¬P)' },
@@ -387,6 +391,20 @@ const formatCounterexample = (env: Record<string, boolean> | undefined): string 
 .truth-table td {
   border: 1px solid rgba(var(--mdui-color-outline-variant), 0.55);
   padding: 6px 10px;
+}
+
+.val-t {
+  color: green;
+  font-weight: 600;
+}
+
+.val-f {
+  color: crimson;
+  font-weight: 600;
+}
+
+.val-result {
+  font-weight: 700;
 }
 
 .compare-grid {

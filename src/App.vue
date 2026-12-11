@@ -1,8 +1,3 @@
-<!--
- * @Author: Biyuehu biyuehuya@gmail.com
- * @Blog: https://hotaru.icu
- * @Date: 2023-06-26 18:48:43
--->
 <template>
   <div v-if="denpendPage">
     <router-view />

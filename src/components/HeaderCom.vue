@@ -12,10 +12,10 @@
         <mdui-button-icon icon="info"></mdui-button-icon>
       </router-link>
     </mdui-tooltip>
-    <mdui-tooltip content="前往糊狸博客">
+    <mdui-tooltip content="前往路美小窝">
       <mdui-button-icon
         icon="favorite"
-        href="https://hotaru.icu"
+        href="https://i.arimuraromi.com"
         target="_blank"
         style="color: red;"
       ></mdui-button-icon>

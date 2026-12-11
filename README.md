@@ -1,24 +1,43 @@
-# Romi Tool ?
+# FoxTool
 
-![version](https://img.shields.io/github/package-json/v/biyuehu/foxtool)
-![stars](https://img.shields.io/github/stars/biyuehu/foxtool)
-![commits](https://img.shields.io/github/commit-activity/t/biyuehu/foxtool)
-[![wakatime](https://wakatime.com/badge/user/018dc603-712a-4205-a226-d4c9ccd0d02b/project/018dd9da-bcec-4cc8-86fc-bb8b4cace75d.svg)](https://wakatime.com/badge/user/018dc603-712a-4205-a226-d4c9ccd0d02b/project/018dd9da-bcec-4cc8-86fc-bb8b4cace75d)
+<div align="center">
 
-该项目是本人的第一个 Vue + TypeScript + Vite + Pinia 项目实践，主要用于 Vue 练手。
+**纯前端离线优先与轻量在线接口结合的工具集合站点，聚焦单页体验与本地计算。**
 
-- FoxTool 完全为纯前端项目无后端（但用到了不少 [HotaruApi](https://api.hotaru.icu) 接口），因此网站部署于 GithubPages 服务
-- 目前仅有少部分功能仍未实现，稍后也会时不时添加新功能具体查看 [TODO](./TODO.md)
-- [更新日志](./CHANGELOG.md)
+`Vue 3` · `TypeScript` · `Vite` · `MDUI 2` · `CodeMirror 6` · `Bun` · `Biome`
 
-## 技术栈&依赖包
+[Live Site](https://foxtool.vercel.app) · [Blog](https://i.arimuraromi.com)
 
----
+</div>
 
-[vue](https://www.npmjs.com/package/vue) [vue-clipboard2](https://www.npmjs.com/package/vue-clipboard2) [vue-codemirror](https://www.npmjs.com/package/vue-codemirror) [vue-router](https://www.npmjs.com/package/vue-router) [axios](https://www.npmjs.com/package/axios) [codemirror](https://www.npmjs.com/package/codemirror) [crypto-js](https://www.npmjs.com/package/crypto-js) [js-base64](https://www.npmjs.com/package/js-base64) [js-beautify](https://www.npmjs.com/package/js-beautify) [mdui](https://www.npmjs.com/package/mdui) [pinia](https://www.npmjs.com/package/pinia) [pinia-plugin-persistedstate](https://www.npmjs.com/package/pinia-plugin-persistedstate) [png2icons](https://www.npmjs.com/package/png2icons) [qrcode.vue](https://www.npmjs.com/package/qrcode.vue) [ua-parser-js](https://www.npmjs.com/package/ua-parser-js) [file-saver](https://www.npmjs.com/package/file-saver) [dayjs](https://www.npmjs.com/package/dayjs) [element-plus](https://www.npmjs.com/package/element-plus)
+## Features
 
-## 关于
+- **本地优先计算**：文本/编码/安全/媒体/时间/逻辑等核心工具均在浏览器本地完成，无需上传数据。
+- **在线接口集成**：随机色图、糊狸一言、MCMOTD、MC皮肤查询、Pixiv搜图等工具接入 `https://i.arimuraromi.com/api/` 接口。
+- **6 大分类共 39 项工具**：
+  - **在线接口**：随机色图、糊狸一言、MCMOTD、MC皮肤查询、Pixiv搜图
+  - **代码与文本**：HTML&XML、CSS、JS、JSON、正则测试、文本对比、表格互转、YAML/TOML 互转、JSONPath 提取、文本词频统计
+  - **编码与安全**：Unicode、Base64、HTML实体、URL 与 Query、文本转义、哈希、加密、JWT 解析、经典密码
+  - **图片与媒体**：ICO、Base64&Img、QR Code、图片处理、SVG 精简、节拍器与噪音、底图生成、字幕歌词互转
+  - **生活与效率**：人生小格、电子木鱼、番茄时钟、UA标识解析、颜色工坊、时间检视、Cron 预览、随机数生成
+  - **兴趣实验室**：日语假名实验室、乐理小工具、命题逻辑实验室
 
----
+## Stacks
 
-- 博客: [HotaruBlog](https://hotaru.icu)
+- **Framework & UI**：Vue 3 (`<script setup>`)、Vue Router、Pinia、MDUI 2
+- **Editor & Core**：CodeMirror 6、Zod、js-yaml、smol-toml、jsonpath-plus、croner、dayjs
+- **Toolchain**：TypeScript、Vite、Bun、Biome
+
+## Development
+
+```bash
+bun install
+bun run dev
+bun run check
+bun run build
+bun run test
+```
+
+## License
+
+基于 GPL-3.0 协议分发。

@@ -121,14 +121,14 @@ const externalLinks = [
     href: 'https://github.com/biyuehu/foxtool',
   },
   {
-    title: '个人主页 · biyuehu.github.io',
-    desc: '前往主页与打赏支持入口',
+    title: '请个咖啡 · biyuehu.github.io',
+    desc: '导航页与打赏支持',
     href: 'https://biyuehu.github.io',
   },
   {
-    title: 'HotaruBlog · hotaru.icu',
-    desc: '作者博客与日常记录',
-    href: 'https://hotaru.icu',
+    title: '路美小窝 · i.arimuraromi.com',
+    desc: '个人门户网站与各类博文',
+    href: 'https://i.arimuraromi.com',
   },
 ]
 </script>

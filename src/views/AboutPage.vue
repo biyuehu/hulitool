@@ -93,7 +93,6 @@
     <footer class="about-footer">
       <span>Copyright ❤️ by </span>
       <a href="https://i.arimuraromi.com" target="_blank" rel="noopener noreferrer">Himeno Sena</a>
-      <span>· {{ pkg.license }} License</span>
     </footer>
   </div>
 </template>

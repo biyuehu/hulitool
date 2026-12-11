@@ -124,7 +124,7 @@ const copySummary = (): void => {
   flex-direction: column;
   gap: 4px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: 12px;
   background: rgba(var(--mdui-color-surface-container), 0.72);
 }
 

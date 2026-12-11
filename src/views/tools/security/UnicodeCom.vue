@@ -81,7 +81,7 @@ const initialBefore = `The universe said I love you,and because you are love\n�
 const type = ref<0 | 1>(0)
 const decimal = ref(false)
 const allcode = ref(false)
-const inspectText = ref('Fox🦊工具')
+const inspectText = ref('Fox工具')
 const inspected = computed(() => inspectUnicodeChars(inspectText.value, 60))
 </script>
 
@@ -99,12 +99,5 @@ const inspected = computed(() => inspectUnicodeChars(inspectText.value, 60))
   padding: 6px 8px;
   text-align: left;
   white-space: nowrap;
-}
-</style>
-ite-space: nowrap;
-}
-
-.click-cell {
-  cursor: pointer;
 }
 </style>

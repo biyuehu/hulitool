@@ -16,7 +16,6 @@
             :max="todayStr"
             @input="onBirthInput(($event.target as HTMLInputElement).value)"
           ></mdui-text-field>
-          <mdui-button variant="outlined" icon="restart_alt" @click="resetBirthDate">2005-01-01</mdui-button>
         </div>
       </div>
     </mdui-card>
@@ -173,9 +172,6 @@ const birthDate = ref<Date | undefined>(new Date(2005, 0, 1))
 const birthDateStr = computed(() => (birthDate.value ? dayjs(birthDate.value).format('YYYY-MM-DD') : ''))
 const onBirthInput = (val: string): void => {
   birthDate.value = val ? dayjs(val).toDate() : void 0
-}
-const resetBirthDate = (): void => {
-  birthDate.value = new Date(2005, 0, 1)
 }
 const dateHandle = ref<LifeDateStats | null>(null)
 const results = ref<LifeBlockStats>()

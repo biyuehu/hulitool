@@ -47,7 +47,7 @@
         </div>
 
         <div class="action-group">
-          <mdui-button variant="outlined" icon="data_object" @click="loadSample">示例</mdui-button>
+          <mdui-button variant="text" icon="delete_sweep" @click="clearInput">清空</mdui-button>
         </div>
       </div>
     </mdui-card>
@@ -124,10 +124,6 @@ const inputLineCount = computed(() => (input.value ? input.value.split(/\r?\n/).
 
 const onFromFormatChange = (next: TableFormat): void => {
   fromFormat.value = next
-}
-
-const loadSample = (): void => {
-  input.value = SAMPLES[fromFormat.value]
 }
 
 const clearInput = (): void => {
@@ -219,7 +215,7 @@ const converted = computed<{ ok: true; output: string } | { ok: false; error: st
 }
 
 .error-banner {
-  color: rgb(var(--mdui-color-error));
+  color: var(--mdui-color-error, #ba1a1a);
   font-size: 0.9rem;
 }
 

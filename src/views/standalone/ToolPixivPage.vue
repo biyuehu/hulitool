@@ -70,8 +70,8 @@
       id="footer"
       style="padding-bottom: 8px; color: rgba(255, 255, 255, 0.7); text-align: center; font-size: 0.75rem;"
     >
-      Made with 🦊 by
-      <a target="_blank" style="color: white; text-decoration: none;" href="https://github.com/biyuehu">Himeno</a>
+      Made with ❤ by
+      <a target="_blank" style="color: white; text-decoration: none;" href="https://github.com/biyuehu">Himeno Sena</a>
     </div>
   </div>
 </template>

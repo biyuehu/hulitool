@@ -31,7 +31,6 @@
         </div>
 
         <div class="action-group">
-          <mdui-button variant="outlined" icon="data_object" @click="loadSample">示例</mdui-button>
           <mdui-button variant="text" icon="delete_sweep" @click="clearSource">清空</mdui-button>
         </div>
       </div>
@@ -98,11 +97,6 @@ const swapFormats = (): void => {
   if (converted.value.ok && converted.value.output) {
     sourceText.value = converted.value.output
   }
-}
-
-const loadSample = (): void => {
-  sourceText.value = SAMPLE_JSON
-  fromFormat.value = 'json'
 }
 
 const clearSource = (): void => {

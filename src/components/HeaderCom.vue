@@ -22,8 +22,15 @@
     </mdui-tooltip>
   </mdui-top-app-bar>
 
-  <mdui-navigation-drawer :open="drawerOpen" close-on-overlay-click class="drawer" @close.self="drawerOpen = false">
-    <mdui-list style="padding: 0 0 24px;">
+  <mdui-navigation-drawer
+    ref="drawerRef"
+    :open="drawerOpen"
+    close-on-overlay-click
+    class="drawer"
+    @close.self="drawerOpen = false"
+    @opened="syncDrawerScroll"
+  >
+    <mdui-list class="drawer-list">
       <mdui-list-item @click="go('/')">
         <mdui-icon slot="icon" name="home" style="color: #2196f3;"></mdui-icon>
         主页
@@ -70,13 +77,26 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toolGroups } from '@/router/toolRoutes'
 
 const emit = defineEmits<{ openSettings: [] }>()
 const router = useRouter()
 const drawerOpen = ref(false)
+const drawerRef = ref<HTMLElement | null>(null)
+
+const syncDrawerScroll = async (): Promise<void> => {
+  await nextTick()
+  const panel = drawerRef.value?.shadowRoot?.querySelector<HTMLElement>('.panel')
+  if (!panel) return
+  const prevTop = panel.scrollTop
+  panel.style.overflowY = 'hidden'
+  void panel.offsetHeight
+  panel.style.overflowY = 'auto'
+  panel.scrollTop = prevTop
+}
+
 const go = (path: string): void => {
   drawerOpen.value = false
   router.push(path)
@@ -92,15 +112,31 @@ const go = (path: string): void => {
 }
 
 .drawer {
+  height: calc(100dvh - 64px);
+  max-height: calc(100dvh - 64px);
   border-right: 1px solid rgb(var(--mdui-color-outline-variant));
 }
 
+.drawer[mobile],
+.drawer[modal]:not([modal="false"]) {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
 .drawer::part(panel) {
+  height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--mdui-color-on-surface), 0.22) transparent;
+}
+
+.drawer-list {
+  display: block;
+  padding: 0 0 32px;
 }
 
 .svg-icon {

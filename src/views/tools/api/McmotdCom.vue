@@ -1,6 +1,6 @@
 <template>
   <div class="tool-stack">
-    <mdui-card class="panel-card">
+    <div class="panel-card">
       <div class="card-header">
         <strong>服务器状态查询</strong>
         <mdui-chip v-if="data" :class="data.online ? 'status-chip online' : 'status-chip offline'">
@@ -40,7 +40,7 @@
           <mdui-button v-if="data" variant="text" icon="content_copy" @click="copySummary">复制摘要</mdui-button>
         </div>
       </div>
-    </mdui-card>
+    </div>
 
     <mdui-card v-if="data" variant="outlined" class="panel-card result-card">
       <div class="result-top">

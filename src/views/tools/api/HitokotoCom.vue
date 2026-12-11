@@ -1,6 +1,6 @@
 <template>
   <div class="tool-stack">
-    <mdui-card class="panel-card">
+    <div class="panel-card">
       <div class="quote-header">
         <span class="type-badge">{{ currentTypeLabel }}</span>
         <mdui-button v-if="data" size="small" variant="text" icon="content_copy" @click="copyContent(formattedQuote)">
@@ -17,7 +17,7 @@
         <span class="meta-hint">随机一条短句或台词</span>
         <mdui-button variant="filled" icon="refresh" :loading="loading" @click="load()">再来一句</mdui-button>
       </div>
-    </mdui-card>
+    </div>
   </div>
 </template>
 

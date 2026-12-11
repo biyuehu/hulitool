@@ -16,7 +16,12 @@ export const tips = (message: string): void => {
 }
 
 export const tipError = (message: string): void => {
-  snackbar({ message, autoCloseDelay: 5000, closeable: true, queue: 'global' })
+  snackbar({
+    message: `<span style="color:#d32f2f;font-weight:600">${message}</span>`,
+    autoCloseDelay: 5000,
+    closeable: true,
+    queue: 'global',
+  })
 }
 
 export const downloadImg = (imageBase64: string, filename: string): void => {

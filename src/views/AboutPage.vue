@@ -2,7 +2,7 @@
   <div id="main" class="about-shell">
     <section class="about-hero">
       <div class="about-hero-main">
-        <span class="about-badge">FOXTOOL · V{{ pkg.version }} · {{ pkg.license }}</span>
+        <span class="about-badge">V{{ pkg.version }} · {{ pkg.license }}</span>
         <h1 class="about-title">关于 <span>FoxTool*</span></h1>
         <p class="about-lead">
           纯前端离线优先与轻量在线接口结合的工具集合站点，围绕代码处理、编码安全、图片媒体、生活效率与兴趣实验室展开，聚焦单页体验与本地计算。
@@ -39,8 +39,10 @@
         <ul class="info-list">
           <li>核心文本处理、编码解码、加解密、图形计算与逻辑实验均在浏览器本地完成，部分在线功能调用外部接口。</li>
           <li>
-            路由采用 Hash 模式组织主站工具页（<code>/tool/*</code>）、独立页面（<code>/page/*</code
-            >）与概览页，支持主题与背景个性化设置。
+            在线接口统一接入：
+            <a href="https://i.arimuraromi.com/api/" target="_blank" rel="noopener noreferrer">
+              https://i.arimuraromi.com/api/
+            </a>
           </li>
           <li>若部分工具页面或外部资源加载异常，可检查浏览器广告拦截规则或将站点加入白名单。</li>
         </ul>

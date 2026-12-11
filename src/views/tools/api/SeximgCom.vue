@@ -1,16 +1,7 @@
 <template>
   <div class="tool-stack">
-    <mdui-card class="panel-card">
+    <div class="panel-card">
       <div class="toolbar-row">
-        <mdui-text-field
-          label="标签筛选（可选，多个用 | 分隔）"
-          icon="sell"
-          :value="tag"
-          class="tag-field"
-          @input="tag = ($event.target as HTMLInputElement).value"
-          @keyup.enter="load()"
-        ></mdui-text-field>
-
         <mdui-tooltip content="首冲伤身哦~">
           <mdui-button variant="filled" icon="refresh" :loading="loading" @click="load()">再来一张</mdui-button>
         </mdui-tooltip>
@@ -42,7 +33,7 @@
           </mdui-button>
         </div>
       </template>
-    </mdui-card>
+    </div>
   </div>
 </template>
 
@@ -53,13 +44,11 @@ import { useAsyncTask } from '@/composables/useAsyncTask'
 
 const { loading, run } = useAsyncTask()
 const data = ref<SeximgData>([])
-const tag = ref('')
 
 const currentItem = computed(() => (data.value.length > 0 ? data.value[0] : null))
 
 const load = async (): Promise<void> => {
-  const trimmedTag = tag.value.trim()
-  const res = await run(() => getSeximg(trimmedTag ? { tag: trimmedTag } : {}))
+  const res = await run(() => getSeximg({}))
   if (res) data.value = res
 }
 
@@ -83,11 +72,7 @@ void load()
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-  justify-content: space-between;
-}
-
-.tag-field {
-  flex: 1 1 240px;
+  justify-content: flex-start;
 }
 
 .meta-summary {
@@ -132,8 +117,6 @@ void load()
 .artwork-stage {
   margin-top: 14px;
   padding: 12px;
-  border-radius: 12px;
-  background: rgba(var(--mdui-color-surface-variant), 0.28);
   display: flex;
   justify-content: center;
 }

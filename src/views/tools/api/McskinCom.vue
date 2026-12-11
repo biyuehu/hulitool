@@ -1,6 +1,6 @@
 <template>
   <div class="tool-stack">
-    <mdui-card class="panel-card">
+    <div class="panel-card">
       <div class="card-header">
         <strong>正版皮肤与披风查询</strong>
       </div>
@@ -17,24 +17,24 @@
         ></mdui-text-field>
         <mdui-button variant="filled" icon="search" :loading="loading" @click="submitQuery">查询</mdui-button>
       </div>
-    </mdui-card>
+    </div>
 
     <div v-if="data" class="preview-grid">
       <mdui-card variant="outlined" class="preview-card">
         <div class="preview-header">
-          <strong>角色皮肤纹理</strong>
+          <strong>角色皮肤纹理（3x 放大）</strong>
           <mdui-button size="small" variant="text" icon="open_in_new" :href="data.skin" target="_blank"
             >原图</mdui-button
           >
         </div>
         <div class="checkerboard-stage">
-          <img :src="data.skin" :alt="`${name.trim()} 的 Minecraft 皮肤`" class="pixel-texture">
+          <img :src="data.skin" :alt="`${name.trim()} 的 Minecraft 皮肤`" class="pixel-texture skin-texture">
         </div>
       </mdui-card>
 
       <mdui-card variant="outlined" class="preview-card">
         <div class="preview-header">
-          <strong>披风纹理</strong>
+          <strong>披风纹理（3x 放大）</strong>
           <mdui-button
             v-if="data.cape"
             size="small"
@@ -47,7 +47,12 @@
           </mdui-button>
         </div>
         <div class="checkerboard-stage">
-          <img v-if="data.cape" :src="data.cape" :alt="`${name.trim()} 的 Minecraft 披风`" class="pixel-texture">
+          <img
+            v-if="data.cape"
+            :src="data.cape"
+            :alt="`${name.trim()} 的 Minecraft 披风`"
+            class="pixel-texture cape-texture"
+          >
           <span v-else class="empty-cape">该玩家当前未佩戴披风</span>
         </div>
       </mdui-card>
@@ -105,7 +110,7 @@ const submitQuery = async (): Promise<void> => {
 
 .preview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
 }
 
@@ -124,12 +129,13 @@ const submitQuery = async (): Promise<void> => {
 }
 
 .checkerboard-stage {
-  min-height: 190px;
+  min-height: 240px;
+  overflow: auto;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 18px;
   background-color: rgba(var(--mdui-color-surface-variant), 0.35);
   background-image:
     linear-gradient(45deg, rgba(128, 128, 128, 0.14) 25%, transparent 25%),
@@ -145,9 +151,19 @@ const submitQuery = async (): Promise<void> => {
 }
 
 .pixel-texture {
-  max-width: 100%;
-  max-height: 160px;
+  max-width: none;
+  max-height: none;
   image-rendering: pixelated;
+}
+
+.skin-texture {
+  width: 192px;
+  height: auto;
+}
+
+.cape-texture {
+  width: 192px;
+  height: auto;
 }
 
 .empty-cape {

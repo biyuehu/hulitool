@@ -3,10 +3,10 @@ import { buildUrlQuery, parseUrlQuery } from '@/core/url'
 
 describe('url', () => {
   test('parseUrlQuery extracts base, hash, and params from full URL', () => {
-    const parsed = parseUrlQuery('https://hotaru.icu/search?q=fox&tag=dev#top')
+    const parsed = parseUrlQuery('https://i.arimuraromi.com/search?q=fox&tag=dev#top')
     expect(parsed).toEqual({
       ok: true,
-      base: 'https://hotaru.icu/search',
+      base: 'https://i.arimuraromi.com/search',
       hash: '#top',
       params: [
         { key: 'q', value: 'fox' },
@@ -23,8 +23,8 @@ describe('url', () => {
   })
 
   test('buildUrlQuery assembles encoded URL with hash', () => {
-    expect(buildUrlQuery('https://hotaru.icu/s', '#end', [{ key: 'q', value: '工具' }])).toBe(
-      'https://hotaru.icu/s?q=%E5%B7%A5%E5%85%B7#end',
+    expect(buildUrlQuery('https://i.arimuraromi.com/s', '#end', [{ key: 'q', value: '工具' }])).toBe(
+      'https://i.arimuraromi.com/s?q=%E5%B7%A5%E5%85%B7#end',
     )
   })
 })

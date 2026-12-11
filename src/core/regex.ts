@@ -19,7 +19,7 @@ export const REGEX_PRESETS: RegexPreset[] = [
     label: 'URL',
     pattern: 'https?:\\/\\/[\\w.-]+(?:\\/[\\w./?%&=-]*)?',
     flags: ['g', 'i'],
-    sample: '官网 https://hotaru.icu/#/tool/regex?tab=1 与 http://localhost:5173',
+    sample: '本地测试服务器 http://localhost:5173',
   },
   {
     label: 'IPv4',

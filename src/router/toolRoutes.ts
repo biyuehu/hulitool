@@ -247,6 +247,11 @@ export const toolGroups: ToolGroup[] = [
         meta: { name: '颜色工坊', descr: 'HEX / RGB / HSL / 对比度 / 调色板' },
       },
       {
+        path: 'traditional-colors',
+        component: () => import('@/views/standalone/TraditionalColorsPage.vue'),
+        meta: { name: '传统色图鉴', descr: '中国传统色 977 色 / 日本传统色 250 色', page: true },
+      },
+      {
         path: 'time',
         component: () => import('@/views/tools/life/TimeCom.vue'),
         meta: { name: '时间检视', descr: '时间戳 / 时区 / 相对时间 / 批量转换' },

@@ -5,16 +5,7 @@ import { rgbToHsl } from '@/core/color'
 export type ColorDatasetKey = 'cn' | 'jp'
 
 export type ColorSeriesKey =
-  | 'all'
-  | 'red'
-  | 'purple'
-  | 'yellow'
-  | 'green'
-  | 'cyan'
-  | 'blue'
-  | 'gray'
-  | 'black'
-  | 'white'
+  'all' | 'red' | 'purple' | 'yellow' | 'green' | 'cyan' | 'blue' | 'gray' | 'black' | 'white'
 
 export interface TraditionalColorItem {
   id: string

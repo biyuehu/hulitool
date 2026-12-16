@@ -1,8 +1,6 @@
-// 雨丝 Wet Denier Lab — Web Audio API 程序化流体声音合成器 (Procedural Audio Synthesizer)
-
 const IS_IOS_OR_IPHONE =
   /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-function createWebAudioContext(_p_177?: unknown) {
+function createWebAudioContext(): string {
   const v_1105 = new ArrayBuffer(4044)
   const v_1106 = new DataView(v_1105)
   const v_1107 = (p_408: number, p_409: string) => {
@@ -32,24 +30,6 @@ function createWebAudioContext(_p_177?: unknown) {
 }
 const randomRangeFloat = (p_410: number, p_411: number) => p_410 + Math.random() * (p_411 - p_410)
 
-export interface BedVoiceConfig {
-  street: GainNode
-  pool: GainNode
-  bath: GainNode
-  [key: string]: GainNode
-}
-
-export interface BurstOptions {
-  buf?: AudioBuffer | null
-  type?: BiquadFilterType
-  freq?: number
-  q?: number
-  gain?: number
-  attack?: number
-  decay?: number
-  lp?: number
-}
-
 class SoundSynthesizer {
   ctx: AudioContext | null = null
   enabled = true
@@ -59,7 +39,7 @@ class SoundSynthesizer {
   silentEl: HTMLAudioElement | null = null
   scene = 'studio'
   raining = false
-  beds: BedVoiceConfig | null = null
+  beds: Record<string, GainNode> | null = null
   bedSwell: Record<string, GainNode> | null = null
   dripTimer: ReturnType<typeof setTimeout> | number = 0
   seed = 12345
@@ -360,7 +340,16 @@ class SoundSynthesizer {
       attack = 0.002,
       decay = 0,
       lp = 0,
-    }: BurstOptions = {},
+    }: {
+      buf?: AudioBuffer | null
+      type?: BiquadFilterType
+      freq?: number
+      q?: number
+      gain?: number
+      attack?: number
+      decay?: number
+      lp?: number
+    } = {},
   ) {
     const p_434 = buf
     const p_438 = type

@@ -1,6 +1,6 @@
-// 雨丝 Wet Denier Lab — 湿润图 Ping-Pong FBO 双缓冲模拟 (Wetmap Buffer Manager)
 import * as THREE from 'three'
 import type { WaterInteractionConfig } from './constants'
+import type { CollisionMeshGeometry } from './rigging'
 import { GLSL_COMMON_SKINNING } from './shaders'
 
 const WETMAP_MAX_INTENSITY = 0.44
@@ -12,23 +12,14 @@ const GLSL_WETMAP_PINGPONG_FRAG =
 const GLSL_SPLASH_PARTICLES_VERT =
   '\nattribute vec4 aRect,aA,aB,aAmt;varying vec2 Z5J;varying vec4 Z5j,Z5l,Z5k;void main(){vec2 uv=mix(aRect.xy,aRect.zw,position.xy*0.5+0.5);Z5J=uv;Z5j=aA;Z5l=aB;Z5k=aAmt;gl_Position=vec4(uv*2.0-1.0,0.0,1.0);}'
 const GLSL_SPLASH_PARTICLES_FRAG = `\nuniform sampler2D Y17;varying vec2 Z5J;varying vec4 Z5j,Z5l,Z5k;float Z2l(vec3 Z3r){Z3r=fract(Z3r*0.3183099+0.1);Z3r*=17.0;return fract(Z3r.x*Z3r.y*Z3r.z*(Z3r.x+Z3r.y+Z3r.z));}float Z3i(vec3 Z66){vec3 Z2y=floor(Z66),Z1M=fract(Z66);Z1M=Z1M*Z1M*(3.0-2.0*Z1M);return mix(mix(mix(Z2l(Z2y),Z2l(Z2y+vec3(1,0,0)),Z1M.x),mix(Z2l(Z2y+vec3(0,1,0)),Z2l(Z2y+vec3(1,1,0)),Z1M.x),Z1M.y),mix(mix(Z2l(Z2y+vec3(0,0,1)),Z2l(Z2y+vec3(1,0,1)),Z1M.x),mix(Z2l(Z2y+vec3(0,1,1)),Z2l(Z2y+vec3(1,1,1)),Z1M.x),Z1M.y),Z1M.z);}void main(){vec4 Zd=texture2D(Y17,Z5J);if(Zd.a<0.5)discard;vec3 Z3r=Zd.xyz+vec3(0.0, ${WETMAP_MAX_INTENSITY.toFixed(2)},0.0);vec3 Zu=Z5j.xyz,ZG=Z5l.xyz;float Z3J=Z5j.w;vec3 Z3s=Z3r-Zu,ZJ=ZG-Zu;float Z4U=clamp(dot(Z3s,ZJ)/max(dot(ZJ,ZJ),1e-12),0.0,1.0);float Z1k=length(Z3s-ZJ*Z4U);if(Z1k>Z3J*1.35)discard;float Z4m=Z5k.w;float Z3N=Z5l.w;float Z3b=Z3i(Z3r*190.0+Z4m*7.1)*0.62+Z3i(Z3r*470.0+Z4m*3.3)*0.38;float Z4c=Z3J*mix(1.0,0.70+0.62*Z3b,Z3N);float Z4q=1.0-smoothstep(Z4c*0.80,Z4c,Z1k);float Z1h=1.0-smoothstep(0.0,Z4c,Z1k);float Z2H=Z4q*(0.6+0.4*Z1h);gl_FragColor=vec4(Z5k.xyz*Z2H,0.0);}`
-interface SurfaceData {
-  triUV: Float32Array
-  legTris: number
-  triCount: number
-  active: number
-  uvRects: (
-    x: number,
-    y: number,
-    z: number,
-    r: number,
-    out: [number, number, number, number][],
-  ) => [number, number, number, number][]
+interface LegMeshRig {
+  matrix: THREE.Matrix4
+  rig: Record<string, THREE.IUniform>
 }
 
 class WetmapBufferManager {
   renderer: THREE.WebGLRenderer
-  surface: SurfaceData
+  surface: CollisionMeshGeometry
   size: number
   legCount: number
   width: number
@@ -64,9 +55,9 @@ class WetmapBufferManager {
   constructor(
     p_310: THREE.WebGLRenderer,
     p_311: THREE.BufferGeometry,
-    p_312: SurfaceData,
+    p_312: CollisionMeshGeometry,
     p_313: number,
-    p_314: unknown[],
+    p_314: LegMeshRig[],
   ) {
     this.renderer = p_310
     this.surface = p_312
@@ -101,32 +92,30 @@ class WetmapBufferManager {
       },
     }
     this.bakeScene = new THREE.Scene()
-    this.bakeMeshes = (p_314 as { matrix: THREE.Matrix4; rig: Record<string, { value: unknown }> }[]).map(
-      (p_318, p_319: number) => {
-        const v_851 = new THREE.Mesh(
-          p_311,
-          new THREE.ShaderMaterial({
-            vertexShader: GLSL_WETMAP_DILATE_VERT,
-            fragmentShader: GLSL_WETMAP_DILATE_FRAG,
-            side: THREE.DoubleSide,
-            depthTest: false,
-            depthWrite: false,
-            uniforms: {
-              ...this.bakeShared,
-              ...p_318.rig,
-              Y1: {
-                value: new THREE.Vector2(1 / v_842, p_319 / v_842),
-              },
+    this.bakeMeshes = p_314.map((p_318: LegMeshRig, p_319: number) => {
+      const v_851 = new THREE.Mesh(
+        p_311,
+        new THREE.ShaderMaterial({
+          vertexShader: GLSL_WETMAP_DILATE_VERT,
+          fragmentShader: GLSL_WETMAP_DILATE_FRAG,
+          side: THREE.DoubleSide,
+          depthTest: false,
+          depthWrite: false,
+          uniforms: {
+            ...this.bakeShared,
+            ...p_318.rig,
+            Y1: {
+              value: new THREE.Vector2(1 / v_842, p_319 / v_842),
             },
-          }),
-        )
-        v_851.frustumCulled = false
-        v_851.matrixAutoUpdate = false
-        v_851.userData.source = p_318.matrix
-        this.bakeScene.add(v_851)
-        return v_851
-      },
-    )
+          },
+        }),
+      )
+      v_851.frustumCulled = false
+      v_851.matrixAutoUpdate = false
+      v_851.userData.source = p_318.matrix
+      this.bakeScene.add(v_851)
+      return v_851
+    })
     this.updateMat = new THREE.ShaderMaterial({
       vertexShader: GLSL_WETMAP_BLIT_VERT,
       fragmentShader: GLSL_WETMAP_PINGPONG_FRAG,
@@ -208,7 +197,7 @@ class WetmapBufferManager {
     this.count = 0
     this.take = [1, 1]
     this.wetBound = 0
-    this.boxes = p_314.map((_p_320: unknown, p_321: number) => {
+    this.boxes = p_314.map((_p_320: LegMeshRig, p_321: number) => {
       let v_854 = 1
       let v_855 = 1
       let v_856 = 0

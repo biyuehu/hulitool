@@ -1,5 +1,6 @@
-// 雨丝 Wet Denier Lab — GPGPU 水波涟漪、泼水水花与雨滴粒子系统 (Water Simulation System)
 import * as THREE from 'three'
+import type { CollisionMeshGeometry } from './rigging'
+import type { WetmapBufferManager } from './wetmap'
 
 const GRAVITY_CONSTANT = 9.81
 const WATER_VISCOSITY = 0.0021
@@ -36,48 +37,6 @@ export interface RayHit {
   v?: number
   dist?: number
   side?: number
-}
-
-export interface WaterSurfaceInterface {
-  raycast: (
-    ox: number,
-    oy: number,
-    oz: number,
-    dx: number,
-    dy: number,
-    dz: number,
-    maxD?: number,
-    awayLeg?: number,
-  ) => RayHit | null
-  closest: (x: number, y: number, z: number, maxD?: number) => RayHit | null
-  inBounds: (x: number, y: number, z: number, pad?: number) => boolean
-  triCount: number
-  triUV: Float32Array
-  legTris: number
-  active: number
-}
-
-export interface WaterWetmapInterface {
-  stamp: (
-    x: number,
-    y: number,
-    z: number,
-    radius: number,
-    amount: number,
-    hardness?: number,
-    falloff?: number,
-    mode?: number,
-    x2?: number,
-    y2?: number,
-    z2?: number,
-  ) => void
-  clear: () => void
-}
-
-export interface WaterSimulationConfig {
-  surface: WaterSurfaceInterface
-  wetmap: WaterWetmapInterface
-  mobile?: boolean
 }
 
 export interface DropItem {
@@ -156,8 +115,8 @@ export interface ThrowOptions {
 }
 
 class WaterSimulationSystem {
-  surface: WaterSurfaceInterface
-  wetmap: WaterWetmapInterface
+  surface: CollisionMeshGeometry
+  wetmap: WetmapBufferManager
   mobile: boolean
   drops: DropItem[]
   beads: BeadItem[]
@@ -216,7 +175,11 @@ class WaterSimulationSystem {
   sliding = false
   _pudWasWet = false
 
-  constructor({ surface: p_337, wetmap: p_338, mobile: p_339 }: WaterSimulationConfig) {
+  constructor({
+    surface: p_337,
+    wetmap: p_338,
+    mobile: p_339,
+  }: { surface: CollisionMeshGeometry; wetmap: WetmapBufferManager; mobile?: boolean }) {
     this.surface = p_337
     this.wetmap = p_338
     this.mobile = !!p_339
@@ -454,10 +417,12 @@ class WaterSimulationSystem {
     for (let v_905 = 0; v_905 < p_344 && !(this.drops.length >= this.maxDrops); v_905++) {
       const v_906 = createPingPongFBO() * p_345
       const v_907 = createPingPongFBO() * p_345 * 1.15
-      const v_908 = p_342.x + v_899[0] * v_906 + v_901[0] * v_907
-      const v_909 = p_342.y + v_899[1] * v_906 + v_901[1] * v_907
-      const v_910 = p_342.z + v_899[2] * v_906 + v_901[2] * v_907
-      const v_911 = this.surface.closest(v_908, v_909, v_910, p_345 * 2.5 + 0.02)
+      const v_911 = this.surface.closest(
+        p_342.x + v_899[0] * v_906 + v_901[0] * v_907,
+        p_342.y + v_899[1] * v_906 + v_901[1] * v_907,
+        p_342.z + v_899[2] * v_906 + v_901[2] * v_907,
+        p_345 * 2.5 + 0.02,
+      )
       if (!v_911) {
         continue
       }
@@ -690,8 +655,8 @@ class WaterSimulationSystem {
         if (v_962 < 0 || v_961 < 0 || v_962 >= MAX_SPLASH_PARTICLES || v_961 >= MAX_SPLASH_PARTICLES) {
           continue
         }
-        const v_963 = ((v_962 - v_957) ** 2 + (v_961 - v_958) ** 2) / (v_960 * v_960)
-        this.puddle[v_961 * MAX_SPLASH_PARTICLES + v_962] += v_959 * Math.exp(-v_963)
+        this.puddle[v_961 * MAX_SPLASH_PARTICLES + v_962] +=
+          v_959 * Math.exp(-(((v_962 - v_957) ** 2 + (v_961 - v_958) ** 2) / (v_960 * v_960)))
       }
     }
     if (p_391 > 0.0007 || Math.random() < 0.25) {
@@ -737,9 +702,6 @@ class WaterSimulationSystem {
           continue
         }
         if (v_971.T !== undefined && v_971.t >= v_971.T) {
-          const v_973 = v_971.vx
-          const v_974 = v_971.vy - GRAVITY_CONSTANT * v_971.T
-          const v_975 = v_971.vz
           this._impact(
             v_971.tx ?? 0,
             v_971.ty ?? 0,
@@ -747,9 +709,9 @@ class WaterSimulationSystem {
             v_971.nx ?? 0,
             v_971.ny ?? 0,
             v_971.nz ?? 0,
-            v_973,
-            v_974,
-            v_975,
+            v_971.vx,
+            v_971.vy - GRAVITY_CONSTANT * v_971.T,
+            v_971.vz,
             v_971.r,
             true,
             v_971.leg || 0,
@@ -976,15 +938,13 @@ class WaterSimulationSystem {
       if (v_1021) {
         const v_1025 = Math.random() * 6.2832
         const v_1026 = Math.sqrt(Math.random())
-        const v_1027 = 0.11 + v_1020.w * 0.5
-        const v_1028 = 0.11 + v_1020.d * 0.5
         this.drops.push({
           kind: 3,
           t: 0,
           r: 0.0007 + Math.random() * 0.001,
-          x: v_1020.x + Math.cos(v_1025) * v_1026 * v_1027,
+          x: v_1020.x + Math.cos(v_1025) * v_1026 * (0.11 + v_1020.w * 0.5),
           y: 1.02 + Math.random() * 0.35,
-          z: v_1020.z + Math.sin(v_1025) * v_1026 * v_1028,
+          z: v_1020.z + Math.sin(v_1025) * v_1026 * (0.11 + v_1020.d * 0.5),
           vx: Math.cos(v_1025) * v_1026 * 0.22,
           vy: -4.3,
           vz: Math.sin(v_1025) * v_1026 * 0.22,
@@ -1023,9 +983,14 @@ class WaterSimulationSystem {
       for (let v_1036 = 1; v_1036 < v_1032 - 1; v_1036++) {
         const v_1037 = v_1035 * v_1032 + v_1036
         const v_1038 = v_1030[v_1037]
-        const v_1039 =
-          v_1030[v_1037 - 1] + v_1030[v_1037 + 1] + v_1030[v_1037 - v_1032] + v_1030[v_1037 + v_1032] - v_1038 * 4
-        v_1030[v_1037] = Math.max(0, v_1038 + v_1039 * v_1033 * 0.25 - v_1029 * 0.012)
+        v_1030[v_1037] = Math.max(
+          0,
+          v_1038 +
+            (v_1030[v_1037 - 1] + v_1030[v_1037 + 1] + v_1030[v_1037 - v_1032] + v_1030[v_1037 + v_1032] - v_1038 * 4) *
+              v_1033 *
+              0.25 -
+            v_1029 * 0.012,
+        )
       }
     }
     for (let v_1040 = 0; v_1040 < v_1030.length; v_1040++) {
@@ -1077,22 +1042,19 @@ class WaterSimulationSystem {
       const v_1070 = v_1069 * (1 + v_1068)
       const v_1071 = v_1069 * 0.64
       const v_1072 = v_1069 * (1 - v_1068 * 0.12)
-      const v_1073 = v_1065.x - v_1065.nx * v_1069 * 0.16 + v_1044.x * v_1069 * v_1068 * 0.2
-      const v_1074 = v_1065.y - v_1065.ny * v_1069 * 0.16 + v_1044.y * v_1069 * v_1068 * 0.2
-      const v_1075 = v_1065.z - v_1065.nz * v_1069 * 0.16 + v_1044.z * v_1069 * v_1068 * 0.2
       v_1043.set(
         v_1044.x * v_1070,
         v_1045.x * v_1071,
         v_1046.x * v_1072,
-        v_1073,
+        v_1065.x - v_1065.nx * v_1069 * 0.16 + v_1044.x * v_1069 * v_1068 * 0.2,
         v_1044.y * v_1070,
         v_1045.y * v_1071,
         v_1046.y * v_1072,
-        v_1074,
+        v_1065.y - v_1065.ny * v_1069 * 0.16 + v_1044.y * v_1069 * v_1068 * 0.2,
         v_1044.z * v_1070,
         v_1045.z * v_1071,
         v_1046.z * v_1072,
-        v_1075,
+        v_1065.z - v_1065.nz * v_1069 * 0.16 + v_1044.z * v_1069 * v_1068 * 0.2,
         0,
         0,
         0,

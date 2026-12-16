@@ -1,4 +1,3 @@
-// 雨丝 Wet Denier Lab — UI DOM 工具与 URL 分享哈希序列化 (UI Helpers & Hash Serialization)
 import {
   BACKDROP_COLORS_CONFIG,
   BACKDROP_COLORS_LIST,
@@ -33,11 +32,6 @@ export type AccordionItem =
   | readonly string[]
   | string[]
 
-export interface ColorSwatchResult {
-  box: HTMLDivElement
-  canvases: HTMLCanvasElement[]
-}
-
 export interface WardrobeUIController {
   solo(): boolean
   tabShown?: (tab: string) => void
@@ -53,23 +47,11 @@ export interface WardrobeUIController {
   preview?: (presetIndex: number | null) => void
 }
 
-export interface WardrobeUIHandle {
-  sync: () => void
-  showTab: (tab: string) => void
-  presetCanvases: HTMLCanvasElement[]
-  readonly tab: string
-}
-
 export interface SceneUIController {
   sceneName(): string
   backdropName(): string
   scene(name: string): void
   backdrop(color: string): void
-}
-
-export interface SceneUIHandle {
-  sync: () => void
-  canvases: Record<string, HTMLCanvasElement>
 }
 
 export interface LookSpecification {
@@ -150,7 +132,7 @@ const createFormRow = (label: string, content: HTMLElement): HTMLDivElement =>
     ],
   )
 
-function createColorSwatchButton(key: string, items: [string, string][]): ColorSwatchResult {
+function createColorSwatchButton(key: string, items: [string, string][]) {
   const canvases: HTMLCanvasElement[] = []
   return {
     box: createDOMElement(
@@ -201,7 +183,7 @@ const createCustomColorInput = (title: string): HTMLLabelElement =>
     ],
   )
 
-function createRangeSlider(container: HTMLElement, controller: WardrobeUIController): WardrobeUIHandle {
+function createRangeSlider(container: HTMLElement, controller: WardrobeUIController) {
   container.textContent = ''
   const tabsBar = createDOMElement(
     'div',
@@ -545,7 +527,7 @@ function createRangeSlider(container: HTMLElement, controller: WardrobeUIControl
   }
 }
 
-function createRadioPillGroup(container: HTMLElement, controller: SceneUIController): SceneUIHandle {
+function createRadioPillGroup(container: HTMLElement, controller: SceneUIController) {
   container.textContent = ''
   const hintEl = createDOMElement('p', {
     class: 'pane-hint',

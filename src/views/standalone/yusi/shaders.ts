@@ -1,4 +1,3 @@
-// 雨丝 Wet Denier Lab — GLSL 着色器程序代码集 (GLSL Shader Sources)
 import * as THREE from 'three'
 import { BONE_JOINTS_CONFIG } from './constants'
 

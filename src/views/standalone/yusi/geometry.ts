@@ -1,4 +1,3 @@
-// 雨丝 Wet Denier Lab — 网格几何算法与模型反序列化器 (Mesh Geometry & Model Decoder)
 import * as THREE from 'three'
 
 function buildVertexWeldMap(p_12: Float32Array | number[]) {
@@ -83,9 +82,7 @@ function subdivideMeshMidpoint(p_16: Float32Array, p_17: Float32Array | null, p_
     }
     const v_47 = v_40++
     for (let v_54 = 0; v_54 < 3; v_54++) {
-      const v_55 = p_16[v_45 * 3 + v_54]
-      const v_56 = p_16[v_46 * 3 + v_54]
-      v_38[v_47 * 3 + v_54] = (v_55 + v_56) / 2
+      v_38[v_47 * 3 + v_54] = (p_16[v_45 * 3 + v_54] + p_16[v_46 * 3 + v_54]) / 2
     }
     const v_48 = v_38[v_47 * 3]
     const v_49 = v_38[v_47 * 3 + 1]
@@ -501,9 +498,10 @@ function unpackGeometryIndexBuffer(p_42: THREE.BufferGeometry, p_43 = 0.105, p_4
       continue
     }
     const v_170 = Math.min(v_154 - 1, Math.floor(v_169 / v_153))
-    const v_171 = v_155[v_170] / v_157[v_170]
-    const v_172 = v_156[v_170] / v_157[v_170]
-    v_158[v_170] += Math.hypot(v_151[v_168 * 3] - v_171, v_151[v_168 * 3 + 2] - v_172)
+    v_158[v_170] += Math.hypot(
+      v_151[v_168 * 3] - v_155[v_170] / v_157[v_170],
+      v_151[v_168 * 3 + 2] - v_156[v_170] / v_157[v_170],
+    )
     v_159[v_170]++
   }
   const v_160 = new Float64Array(v_154)

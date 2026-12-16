@@ -1,4 +1,3 @@
-// 雨丝 Wet Denier Lab — 常量与预设配置 (Constants & Presets)
 import * as THREE from 'three'
 import presetsData from './presets.json'
 
@@ -23,19 +22,6 @@ export interface PresetOutfit {
   legs?: Partial<OutfitConfig>[]
 }
 
-export interface SockLengthItem {
-  label: string
-  cuffY: number
-  band: number
-  tights?: boolean
-}
-
-export interface SockCuffItem {
-  label: string
-  id: number
-  bow?: boolean
-}
-
 export interface WaterInteractionConfig {
   soak: number
   wick: number
@@ -43,29 +29,6 @@ export interface WaterInteractionConfig {
   bead: number
   slip: number
   shed?: number
-}
-
-export interface SockMaterialItem {
-  label: string
-  hint: string
-  gloss: number
-  sheen: number
-  sheenPow: number
-  wetClear: number
-  wetDark: number
-  shine: number
-  pearl: number
-  knit: number
-  knitScale: number
-  rib: number
-  minDenier: number
-  print: number
-  water: WaterInteractionConfig
-}
-
-export interface SockPatternItem {
-  label: string
-  id: number
 }
 
 export interface SockColorItem {
@@ -79,111 +42,39 @@ export interface SockColorItem {
   stripe: number
 }
 
-export interface NoiseMeshData {
-  pos: number[]
-  idx: number[]
-  seams: [number, number, number][]
-}
-
-export interface CollisionGeometryData {
-  pos: Float32Array | number[]
-  nrm: Float32Array | number[]
-}
-
-export interface ScenePresetItem {
-  label: string
-  id: number
-  rainLabel: string
-  rainOn?: boolean
-  dark?: boolean
-  light: {
-    key: string
-    rim: string
-    fillTop: number[]
-    fillBottom: number[]
-    rim2: string
-    rim2Dir: number[]
-    envLo: number[]
-    envHi: number[]
-    envA: number[]
-    envADir: number[]
-    envB: number[]
-    envBDir: number[]
-    caustic: number
-  }
-  floor: {
-    shadow: string
-    mark: string
-    markAmt: number
-    mirror: number
-    mirrorFall?: number
-    puddleLight?: number
-  }
-  water: {
-    envLo: number[]
-    envHi: number[]
-    rain: number[]
-  }
-  fade: string
-}
-
-export interface BackdropColorItem {
-  label: string
-  top: string
-  bottom: string
-  glow: string
-  floor: string
-  shadow: string
-  dark?: boolean
-}
-
-export interface PoseLegItem {
-  x?: number
-  y?: number
-  z?: number
-  yaw?: number
-  roll?: number
-  pitch?: number
-  knee?: number
-  ankle?: number
-  footPitch?: number
-  toePitch?: number
-  reach?: boolean
-  [key: string]: number | boolean | undefined
-}
-
-export interface PosePresetItem {
-  label: string
-  solo?: boolean
-  camDist?: number
-  camY?: number
-  camTargetY?: number
-  pitch?: number
-  yaw?: number
-  legs: PoseLegItem[]
-}
+type JsonDict<T> = Record<string, T[keyof T]>
 
 const BONE_JOINTS_CONFIG = presetsData.BONE_JOINTS_CONFIG
-const SOCK_LENGTHS_CONFIG = presetsData.SOCK_LENGTHS_CONFIG as Record<string, SockLengthItem>
+const SOCK_LENGTHS_CONFIG: Record<string, typeof presetsData.SOCK_LENGTHS_CONFIG.ankle & { tights?: boolean }> =
+  presetsData.SOCK_LENGTHS_CONFIG
 const SOCK_LENGTHS_LIST = presetsData.SOCK_LENGTHS_LIST
-const SOCK_CUFFS_CONFIG = presetsData.SOCK_CUFFS_CONFIG as Record<string, SockCuffItem>
+const SOCK_CUFFS_CONFIG: Record<string, typeof presetsData.SOCK_CUFFS_CONFIG.plain & { bow?: boolean }> =
+  presetsData.SOCK_CUFFS_CONFIG
 const SOCK_CUFFS_LIST = presetsData.SOCK_CUFFS_LIST
-const SOCK_MATERIALS_CONFIG = presetsData.SOCK_MATERIALS_CONFIG as Record<string, SockMaterialItem>
+const SOCK_MATERIALS_CONFIG: JsonDict<typeof presetsData.SOCK_MATERIALS_CONFIG> = presetsData.SOCK_MATERIALS_CONFIG
 const SOCK_MATERIALS_LIST = presetsData.SOCK_MATERIALS_LIST
 const SOCK_DENIERS_LIST = presetsData.SOCK_DENIERS_LIST
-const SOCK_PATTERNS_CONFIG = presetsData.SOCK_PATTERNS_CONFIG as Record<string, SockPatternItem>
+const SOCK_PATTERNS_CONFIG: JsonDict<typeof presetsData.SOCK_PATTERNS_CONFIG> = presetsData.SOCK_PATTERNS_CONFIG
 const SOCK_PATTERNS_LIST = presetsData.SOCK_PATTERNS_LIST
-const SOCK_MOTIFS_CONFIG = presetsData.SOCK_MOTIFS_CONFIG as Record<string, SockPatternItem>
+const SOCK_MOTIFS_CONFIG: JsonDict<typeof presetsData.SOCK_MOTIFS_CONFIG> = presetsData.SOCK_MOTIFS_CONFIG
 const SOCK_MOTIFS_LIST = presetsData.SOCK_MOTIFS_LIST
-const SOCK_COLORS_CONFIG = presetsData.SOCK_COLORS_CONFIG as Record<string, SockColorItem>
+const SOCK_COLORS_CONFIG: Record<string, SockColorItem> = presetsData.SOCK_COLORS_CONFIG
 const SOCK_COLORS_LIST = presetsData.SOCK_COLORS_LIST
 const DEFAULT_OUTFIT_CONFIG = presetsData.DEFAULT_OUTFIT_CONFIG as OutfitConfig
 const OUTFIT_PRESETS_LIST = presetsData.OUTFIT_PRESETS_LIST
-const SCENE_PRESETS_CONFIG = presetsData.SCENE_PRESETS_CONFIG as Record<string, ScenePresetItem>
+const SCENE_PRESETS_CONFIG: Record<
+  string,
+  Omit<typeof presetsData.SCENE_PRESETS_CONFIG.studio, 'floor'> & {
+    rainOn?: boolean
+    dark?: boolean
+    floor: typeof presetsData.SCENE_PRESETS_CONFIG.studio.floor & { mirrorFall?: number; puddleLight?: number }
+  }
+> = presetsData.SCENE_PRESETS_CONFIG
 const SCENE_NAMES_LIST = presetsData.SCENE_NAMES_LIST
-const BACKDROP_COLORS_CONFIG = presetsData.BACKDROP_COLORS_CONFIG as Record<string, BackdropColorItem>
+const BACKDROP_COLORS_CONFIG: Record<string, typeof presetsData.BACKDROP_COLORS_CONFIG.lilac & { dark?: boolean }> =
+  presetsData.BACKDROP_COLORS_CONFIG
 const BACKDROP_COLORS_LIST = presetsData.BACKDROP_COLORS_LIST
-const POSE_PRESETS_CONFIG = presetsData.POSE_PRESETS_CONFIG as Record<string, PosePresetItem>
+const POSE_PRESETS_CONFIG: JsonDict<typeof presetsData.POSE_PRESETS_CONFIG> = presetsData.POSE_PRESETS_CONFIG
 const POSE_NAMES_LIST = presetsData.POSE_NAMES_LIST
 const DEFAULT_POSE_NAME = presetsData.DEFAULT_POSE_NAME
 const NAV_TABS_CONFIG = presetsData.NAV_TABS_CONFIG
@@ -328,7 +219,7 @@ function generateOutfitThumbnailCanvas(p_135: Partial<OutfitConfig>) {
 }
 
 function createPatternTexture(
-  p_139: NoiseMeshData,
+  p_139: { pos: number[]; idx: number[]; seams: [number, number, number][] },
   p_140: number,
   p_141: number,
   p_142: (u: number, v: number) => number[],
@@ -355,7 +246,7 @@ function createPatternTexture(
   }
 }
 function createDefaultNoiseTexture(): THREE.BufferGeometry {
-  const v_349: NoiseMeshData = {
+  const v_349: { pos: number[]; idx: number[]; seams: [number, number, number][] } = {
     pos: [],
     idx: [],
     seams: [],
@@ -416,8 +307,7 @@ function createDefaultNoiseTexture(): THREE.BufferGeometry {
       const v_377 = (v_373 + v_376 * v_374) * 3
       const v_378 = (v_373 + v_376 * v_374 + v_374 - 1) * 3
       for (let v_379 = 0; v_379 < 3; v_379++) {
-        const v_380 = (v_354[v_377 + v_379] + v_354[v_378 + v_379]) / 2
-        v_354[v_377 + v_379] = v_354[v_378 + v_379] = v_380
+        v_354[v_377 + v_379] = v_354[v_378 + v_379] = (v_354[v_377 + v_379] + v_354[v_378 + v_379]) / 2
       }
     }
   }
@@ -425,7 +315,7 @@ function createDefaultNoiseTexture(): THREE.BufferGeometry {
 }
 
 function bakePatternToCanvas(
-  p_151: CollisionGeometryData,
+  p_151: { pos: Float32Array | number[]; nrm: Float32Array | number[] },
   p_152: number,
   p_153: Float64Array = new Float64Array(16),
 ): Float64Array {
@@ -493,7 +383,7 @@ function bakePatternToCanvas(
   return p_153
 }
 
-function resolveBackdropGlowColor(p_154: string): BackdropColorItem {
+function resolveBackdropGlowColor(p_154: string) {
   const v_403 = String(p_154).replace('#', '')
   const v_404 = Number.parseInt(v_403.length === 3 ? v_403.replace(/./g, '$&$&') : v_403, 16)
   const v_405 = [(v_404 >> 16) & 255, (v_404 >> 8) & 255, v_404 & 255]

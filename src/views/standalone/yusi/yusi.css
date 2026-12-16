@@ -1,5 +1,3 @@
-@import url("/assets/font.css");
-
 .yusi-page {
   --stage: rgb(var(--mdui-color-surface, 239 233 241));
   --ink: rgb(var(--mdui-color-on-surface, 58 51 70));

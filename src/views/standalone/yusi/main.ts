@@ -1,37 +1,3 @@
-export interface ActivePointerRecord {
-  x: number
-  y: number
-  x0: number
-  y0: number
-  t0: number
-  orbit: boolean
-  pan?: boolean
-}
-
-export interface PrimaryPointerRecord {
-  id: number
-  x: number
-  y: number
-  acc: number
-  pending: RayHit | null
-  age: number
-}
-
-export interface SecondaryPointerRecord {
-  d: number
-  mx: number
-  my: number
-  dist: number
-}
-
-export interface ThumbnailRenderJob {
-  kind: string
-  canvas: HTMLCanvasElement
-  legs?: (Partial<OutfitConfig> | undefined)[]
-  scene?: string
-}
-
-// 雨丝 Wet Denier Lab — 应用主入口与运行循环调度 (Application Orchestrator & Loop)
 import * as THREE from 'three'
 import { SoundSynthesizer } from './audio'
 import {
@@ -58,8 +24,6 @@ import {
   createShareUrlFromLook,
   type LookSpecification,
   parseLookFromHash,
-  type SceneUIHandle,
-  type WardrobeUIHandle,
 } from './ui'
 import { type RayHit, WaterSimulationSystem } from './water'
 import { WetmapBufferManager } from './wetmap'
@@ -74,7 +38,7 @@ export function mountYusi(rootEl: HTMLElement): () => void {
   const mainCanvas = $query('#view') as HTMLCanvasElement
   const isMobileOrCoarsePointer = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600
   const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const MODEL_BIN_URL = `${import.meta.env.BASE_URL}assets/m-60a3b5f1d5.bin`
+  const MODEL_BIN_URL = `${import.meta.env.BASE_URL}assets/yusi-model.bin`
 
   const webglRenderer = new THREE.WebGLRenderer({
     canvas: mainCanvas,
@@ -149,8 +113,14 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     if (pointerDeltaX > 0.002) {
       const v_1253 = 1 + pointerDeltaX * 0.75
       const v_1254 = v_1250 / v_1253
-      const v_1255 = v_1251 / v_1253
-      mainCamera.setViewOffset(v_1254, v_1255, -(v_1250 - v_1254) / 2, -v_1251 * 0.03 * pointerDeltaX, v_1250, v_1251)
+      mainCamera.setViewOffset(
+        v_1254,
+        v_1251 / v_1253,
+        -(v_1250 - v_1254) / 2,
+        -v_1251 * 0.03 * pointerDeltaX,
+        v_1250,
+        v_1251,
+      )
     } else if (Math.abs(pointerLastX) > 0.4) {
       mainCamera.setViewOffset(v_1250, v_1251, pointerLastX, 0, v_1250, v_1251)
     } else if (mainCamera.view?.enabled) {
@@ -176,11 +146,10 @@ export function mountYusi(rootEl: HTMLElement): () => void {
   function handleResize() {
     const v_1256 = mainCanvas.clientWidth
     const v_1257 = mainCanvas.clientHeight
-    const v_1258 = (isMobileOrCoarsePointer ? 2200000 : 4200000) * renderResolutionScale
     const v_1259 = Math.min(
       window.devicePixelRatio || 1,
       isMobileOrCoarsePointer ? 2.5 : 2,
-      Math.sqrt(v_1258 / (v_1256 * v_1257)),
+      Math.sqrt(((isMobileOrCoarsePointer ? 2200000 : 4200000) * renderResolutionScale) / (v_1256 * v_1257)),
     )
     webglRenderer.setPixelRatio(v_1259)
     webglRenderer.setSize(v_1256, v_1257, false)
@@ -438,7 +407,7 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     soundSynthesizer.setRain(active)
     $query('#rainBtn').setAttribute('aria-pressed', String(active))
   }
-  let scenePickerDrawerPanel: SceneUIHandle | null = null
+  let scenePickerDrawerPanel: ReturnType<typeof createRadioPillGroup> | null = null
   function switchLegPose(poseKey: string, options?: { instant?: boolean }) {
     if (bodyPosingController.setPose(poseKey, options)) {
       waterSimulationSystem.shakeOff()
@@ -628,9 +597,13 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     wetmapBufferManager.updateMat.uniforms.Yn.value = 3.6
     bucketPourCooldown = 0.8
   }
-  const activePointersMap = new Map<number, ActivePointerRecord>()
-  let primaryPointerId: PrimaryPointerRecord | null = null
-  let secondaryPointerId: SecondaryPointerRecord | null = null
+  const activePointersMap = new Map<
+    number,
+    { x: number; y: number; x0: number; y0: number; t0: number; orbit: boolean; pan?: boolean }
+  >()
+  let primaryPointerId: { id: number; x: number; y: number; acc: number; pending: RayHit | null; age: number } | null =
+    null
+  let secondaryPointerId: { d: number; mx: number; my: number; dist: number } | null = null
   const POINTER_ORBIT_SENSITIVITY_X = -1.3
   const POINTER_ORBIT_SENSITIVITY_Y = 1.15
   function handlePointerDown(dx: number, dy: number) {
@@ -848,7 +821,7 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     refreshActiveDrawerLayout()
     renderNextThumbnailJob()
   }
-  let wardrobeDrawerPanel: WardrobeUIHandle | null = null
+  let wardrobeDrawerPanel: ReturnType<typeof createRangeSlider> | null = null
   function updateResponsiveLayout() {
     const v_1329 = rootEl.classList
     const v_1330 = layoutState.roomy
@@ -890,7 +863,12 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     v_1334.setProperty('--inset-l', `${v_1332}px`)
     v_1334.setProperty('--stage-x', layoutState.wide ? `${v_1332 + (innerWidth - v_1333 - v_1332) / 2}px` : '50%')
   }
-  const thumbnailRenderQueue: ThumbnailRenderJob[] = []
+  const thumbnailRenderQueue: {
+    kind: string
+    canvas: HTMLCanvasElement
+    legs?: (Partial<OutfitConfig> | undefined)[]
+    scene?: string
+  }[] = []
   const thumbnailRenderCache: Record<string, string> = {
     presets: '',
     scenes: '',
@@ -948,7 +926,7 @@ export function mountYusi(rootEl: HTMLElement): () => void {
       processThumbnailQueue('presets')
     }
   }
-  function drawThumbnailToTargetElement(p_561: ThumbnailRenderJob | undefined) {
+  function drawThumbnailToTargetElement(p_561: (typeof thumbnailRenderQueue)[number] | undefined) {
     if (!p_561) {
       return
     }

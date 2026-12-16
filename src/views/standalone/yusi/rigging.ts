@@ -1,4 +1,3 @@
-// 雨丝 Wet Denier Lab — 骨骼逆向动力学与姿态控制器 (Rigging, IK & Body Posing)
 import * as THREE from 'three'
 import {
   BONE_JOINTS_CONFIG,
@@ -10,6 +9,8 @@ import {
   POSE_PRESETS_CONFIG,
   POSE_TRANSITION_DURATION,
 } from './constants'
+import type { LegGeometryData } from './geometry'
+import type { initLookMaterialManager } from './materials'
 import { calculateWaterSurfaceHeight, GLSL_COMMON_SKINNING } from './shaders'
 
 export { easeOutCubic }
@@ -94,8 +95,7 @@ function computePoseMatrices(p_71: PoseLegData): PoseMatrixResult {
   const v_254 = multiplyMatrix3(v_253, createRotXMatrix3(v_251))
   const v_255 = v_254[3]
   const v_256 = v_254[4]
-  const v_257 = v_254[5]
-  const v_258 = Math.asin(Math.max(-1, Math.min(1, v_257)))
+  const v_258 = Math.asin(Math.max(-1, Math.min(1, v_254[5])))
   const v_259 = Math.atan2(-v_255, v_256)
   const v_260 = v_258 + v_252 + (p_71.ankle || 0) * DEG_TO_RAD
   const v_261 = -v_252 + (p_71.toe || 0) * DEG_TO_RAD
@@ -711,8 +711,7 @@ class CollisionMeshGeometry {
             const v_663 = p_240 - this.triC[v_662]
             const v_664 = p_241 - this.triC[v_662 + 1]
             const v_665 = p_242 - this.triC[v_662 + 2]
-            const v_666 = this.triC[v_662 + 3]
-            const v_667 = Math.sqrt(v_648) + v_666
+            const v_667 = Math.sqrt(v_648) + this.triC[v_662 + 3]
             if (v_663 * v_663 + v_664 * v_664 + v_665 * v_665 > v_667 * v_667) {
               continue
             }
@@ -734,10 +733,10 @@ class CollisionMeshGeometry {
               v_653[v_670 + 2],
               BOUNDING_BOX_SCRATCH_BUF,
             )
-            const v_671 = BOUNDING_BOX_SCRATCH_BUF[3]
-            const v_672 = BOUNDING_BOX_SCRATCH_BUF[4]
-            const v_673 = BOUNDING_BOX_SCRATCH_BUF[5]
-            const v_674 = (p_240 - v_671) ** 2 + (p_241 - v_672) ** 2 + (p_242 - v_673) ** 2
+            const v_674 =
+              (p_240 - BOUNDING_BOX_SCRATCH_BUF[3]) ** 2 +
+              (p_241 - BOUNDING_BOX_SCRATCH_BUF[4]) ** 2 +
+              (p_242 - BOUNDING_BOX_SCRATCH_BUF[5]) ** 2
             if (v_674 < v_648) {
               v_648 = v_674
               v_649 = v_661
@@ -1029,23 +1028,9 @@ function raycastCustomCollisionMesh(
   return v_766(1 - v_781 - v_782, v_781, v_782)
 }
 
-export interface BodyRestData {
-  pos: Float32Array
-  nrm: Float32Array
-  uv: Float32Array | null
-  idx: Uint32Array
-}
-
-export interface BodyLookManager {
-  setLegPose: (leg: number, pose: PoseMatrixResult, matrix: ArrayLike<number>) => void
-  setCastPoints: (points: [number, number, number][]) => void
-  setLegOpacity: (leg: number, opacity: number) => void
-  [key: string]: unknown
-}
-
 class BodyPosingController {
-  rest: BodyRestData
-  look: BodyLookManager
+  rest: LegGeometryData['collision']
+  look: ReturnType<typeof initLookMaterialManager>
   n: number
   floorY: number
   foot: number[]
@@ -1080,7 +1065,7 @@ class BodyPosingController {
   _settled: ({ spec: PoseLegData; p: PoseMatrixResult; lift: number } | null)[]
   surface: CollisionMeshGeometry
 
-  constructor(p_281: BodyRestData, p_282: BodyLookManager) {
+  constructor(p_281: LegGeometryData['collision'], p_282: ReturnType<typeof initLookMaterialManager>) {
     this.rest = p_281
     this.look = p_282
     this.n = p_281.pos.length / 3

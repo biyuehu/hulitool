@@ -1,8 +1,6 @@
-// 雨丝 Wet Denier Lab — 材质管线与缩略图渲染器 (Material Pipeline & Look Manager)
 import * as THREE from 'three'
 import {
   BACKDROP_COLORS_CONFIG,
-  type BackdropColorItem,
   createDefaultNoiseTexture,
   DEFAULT_OUTFIT_CONFIG,
   generateOutfitThumbnailCanvas,
@@ -750,8 +748,7 @@ function initLookMaterialManager(p_178: THREE.WebGLRenderer, p_179: LegGeometryD
     if (!v_525 || !v_470.length) {
       return
     }
-    const v_526 = v_436.YM.value
-    v_454.position.set(0, 0.45, 0.05).addScaledVector(v_526, 2.5)
+    v_454.position.set(0, 0.45, 0.05).addScaledVector(v_436.YM.value, 2.5)
     v_454.up.set(0, 1, 0)
     v_454.lookAt(0, 0.45, 0.05)
     v_454.updateMatrixWorld()
@@ -906,7 +903,7 @@ function initLookMaterialManager(p_178: THREE.WebGLRenderer, p_179: LegGeometryD
     }
     return v_485.get(p_208)
   }
-  function fn_12(p_209: string | BackdropColorItem) {
+  function fn_12(p_209: string | (typeof BACKDROP_COLORS_CONFIG)[string]) {
     v_487 = typeof p_209 === 'string' ? BACKDROP_COLORS_CONFIG[p_209] || resolveBackdropGlowColor(p_209) : p_209
     if (v_486.id === 0) {
       v_435.Y5.value.set(v_487.top)

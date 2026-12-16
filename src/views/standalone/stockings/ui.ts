@@ -675,7 +675,7 @@ function serializeLookToHash(look: LookSpecification): string {
 }
 
 function parseLookFromHash(rawHash: string | null | undefined): LookSpecification | null {
-  const match = /(?:^|[#&])look=([^&]*)/.exec(String(rawHash || ''))
+  const match = /(?:^|[#&?])look=([^&]*)/.exec(String(rawHash || ''))
   if (!match) {
     return null
   }
@@ -705,8 +705,10 @@ function parseLookFromHash(rawHash: string | null | undefined): LookSpecificatio
   return look
 }
 
-const createShareUrlFromLook = (look: LookSpecification): string =>
-  `${location.origin}${location.pathname}#${serializeLookToHash(look)}`
+const createShareUrlFromLook = (look: LookSpecification): string => {
+  const baseHash = location.hash.split('?')[0] || '#/page/stockings'
+  return `${location.origin}${location.pathname}${baseHash}?${serializeLookToHash(look)}`
+}
 
 export {
   createAccordionSection,

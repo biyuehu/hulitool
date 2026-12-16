@@ -215,6 +215,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/media/WallpaperCom.vue'),
         meta: { name: '底图生成', descr: '纯色 / 渐变 / 网格 / 点阵壁纸' },
       },
+      {
+        path: 'beauty',
+        component: () => import('@/views/standalone/BeautyGalleryPage.vue'),
+        meta: { name: '图库画廊', descr: '3,614 张精选图库瀑布流与随机浏览', page: true },
+      },
     ],
   },
   {

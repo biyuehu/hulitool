@@ -14,8 +14,18 @@ export interface UserSettings {
   theme: ThemeSettings
 }
 
+export interface TomatoSettings {
+  tomatoDuration: number
+  restDuration: number
+  autoTomato: boolean
+  tomatoes: number
+}
+
 export interface MainState {
   emuyu: number
+  lifeBirthDate: string
+  tomato: TomatoSettings
+  jsCode: string
   settings: UserSettings
 }
 
@@ -32,6 +42,14 @@ const createDefaultSettings = (): UserSettings => ({
 export const useMainStore = defineStore('main', {
   state: (): MainState => ({
     emuyu: 0,
+    lifeBirthDate: '',
+    tomato: {
+      tomatoDuration: 25,
+      restDuration: 5,
+      autoTomato: true,
+      tomatoes: 0,
+    },
+    jsCode: '',
     settings: createDefaultSettings(),
   }),
   persist: {

@@ -162,16 +162,23 @@ import { Base64 } from 'js-base64'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { countLifeBlock, countLifeDate, type LifeBlockStats, type LifeDateStats } from '@/core/lifecount'
+import { useMainStore } from '@/store'
 import { copyContent, tipError } from '@/utils/browser'
 
 const todayStr = dayjs().format('YYYY-MM-DD')
 
 let timerId: number[] = []
 const route = useRoute()
-const birthDate = ref<Date | undefined>(new Date(2005, 0, 1))
+const store = useMainStore()
+const birthDate = ref<Date | undefined>(
+  store.lifeBirthDate && dayjs(store.lifeBirthDate).isValid()
+    ? dayjs(store.lifeBirthDate).toDate()
+    : new Date(2005, 0, 1),
+)
 const birthDateStr = computed(() => (birthDate.value ? dayjs(birthDate.value).format('YYYY-MM-DD') : ''))
 const onBirthInput = (val: string): void => {
   birthDate.value = val ? dayjs(val).toDate() : void 0
+  store.lifeBirthDate = val
 }
 const dateHandle = ref<LifeDateStats | null>(null)
 const results = ref<LifeBlockStats>()

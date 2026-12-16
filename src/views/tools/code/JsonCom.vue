@@ -1,33 +1,35 @@
 <template>
-  <CodemirrorCom v-model="code" lang="json" /><br>
-  <mdui-tooltip content="检查JSON格式是否正确">
-    <mdui-button variant="elevated" class="child" @click="code ? checkJson(code) : tipError(TIP_MISSING_PARAM)"
-      >校验</mdui-button
-    >
-  </mdui-tooltip>
-  <mdui-tooltip content="将值里的字符进行Unicode编码">
-    <mdui-button variant="elevated" class="child" @click="code ? encodeJson(code) : tipError(TIP_MISSING_PARAM)"
-      >编码</mdui-button
-    >
-  </mdui-tooltip>
-  <mdui-tooltip content="从Unicode解码">
-    <mdui-button variant="elevated" class="child" @click="code ? decodeJson(code) : tipError(TIP_MISSING_PARAM)"
-      >解码</mdui-button
-    >
-  </mdui-tooltip>
-  <mdui-button variant="filled" class="child" @click="code ? (code = formatJson(code)) : tipError(TIP_MISSING_PARAM)"
-    >格式化</mdui-button
-  >
-  <mdui-tooltip content="将代码压缩成一行">
-    <mdui-button variant="filled" class="child" @click="code ? (code = zipJson(code)) : tipError(TIP_MISSING_PARAM)"
-      >压缩</mdui-button
-    >
-  </mdui-tooltip>
-  <mdui-button variant="filled" class="child" @click="copyContent(code)">复制</mdui-button>
-  <mdui-card v-if="checkResult" style="width: 100%; padding: 16px; margin-top: 12px;">
-    <h4 style="margin: 0 0 8px;">校验结果</h4>
-    <span :style="{ color: checkResult.ok ? 'green' : 'red' }">{{ checkResult.message }}</span>
-  </mdui-card>
+  <div class="tool-stack">
+    <CodemirrorCom v-model="code" lang="json" />
+    <div class="flex-wrap-row-center">
+      <mdui-tooltip content="检查JSON格式是否正确">
+        <mdui-button variant="elevated" @click="code ? checkJson(code) : tipError(TIP_MISSING_PARAM)">校验</mdui-button>
+      </mdui-tooltip>
+      <mdui-tooltip content="将值里的字符进行Unicode编码">
+        <mdui-button variant="elevated" @click="code ? encodeJson(code) : tipError(TIP_MISSING_PARAM)"
+          >编码</mdui-button
+        >
+      </mdui-tooltip>
+      <mdui-tooltip content="从Unicode解码">
+        <mdui-button variant="elevated" @click="code ? decodeJson(code) : tipError(TIP_MISSING_PARAM)"
+          >解码</mdui-button
+        >
+      </mdui-tooltip>
+      <mdui-button variant="filled" @click="code ? (code = formatJson(code)) : tipError(TIP_MISSING_PARAM)"
+        >格式化</mdui-button
+      >
+      <mdui-tooltip content="将代码压缩成一行">
+        <mdui-button variant="filled" @click="code ? (code = zipJson(code)) : tipError(TIP_MISSING_PARAM)"
+          >压缩</mdui-button
+        >
+      </mdui-tooltip>
+      <mdui-button variant="filled" @click="copyContent(code)">复制</mdui-button>
+    </div>
+    <mdui-card v-if="checkResult" class="panel-card">
+      <h4 class="card-heading">校验结果</h4>
+      <span :style="{ color: checkResult.ok ? 'green' : 'red' }">{{ checkResult.message }}</span>
+    </mdui-card>
+  </div>
 </template>
 
 <script setup lang="ts">

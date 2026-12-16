@@ -129,7 +129,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, toRefs } from 'vue'
+import { useMainStore } from '@/store'
 
 enum STATE {
   STOP,
@@ -137,10 +138,8 @@ enum STATE {
   REST,
 }
 
-const tomatoDuration = ref(25)
-const restDuration = ref(5)
-const autoTomato = ref(true)
-const tomatoes = ref(0)
+const store = useMainStore()
+const { tomatoDuration, restDuration, autoTomato, tomatoes } = toRefs(store.tomato)
 const state = ref<STATE>(STATE.STOP)
 const paused = ref(false)
 const timer = ref<number | undefined>(undefined)

@@ -1,14 +1,18 @@
 <template>
-  <CodemirrorCom v-model="code" lang="css" /><br>
-  <mdui-button variant="filled" class="child" @click="code ? (code = formatCss(code)) : tipError(TIP_MISSING_PARAM)"
-    >格式化</mdui-button
-  >
-  <mdui-tooltip content="将代码压缩成一行">
-    <mdui-button variant="filled" class="child" @click="code ? (code = zipCss(code)) : tipError(TIP_MISSING_PARAM)"
-      >压缩</mdui-button
-    >
-  </mdui-tooltip>
-  <mdui-button variant="elevated" class="child" @click="copyContent(code)">复制</mdui-button>
+  <div class="tool-stack">
+    <CodemirrorCom v-model="code" lang="css" />
+    <div class="flex-wrap-row-center">
+      <mdui-button variant="filled" @click="code ? (code = formatCss(code)) : tipError(TIP_MISSING_PARAM)"
+        >格式化</mdui-button
+      >
+      <mdui-tooltip content="将代码压缩成一行">
+        <mdui-button variant="filled" @click="code ? (code = zipCss(code)) : tipError(TIP_MISSING_PARAM)"
+          >压缩</mdui-button
+        >
+      </mdui-tooltip>
+      <mdui-button variant="elevated" @click="copyContent(code)">复制</mdui-button>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">

@@ -629,7 +629,6 @@ function createRadioPillGroup(container: HTMLElement, controller: SceneUIControl
   }
 }
 
-const BASE_APP_URL = ''
 const HEX_COLOR_REGEX = /^#[0-9a-f]{6}$/i
 const SHORT_HEX_REGEX = /^x[0-9a-f]{6}$/i
 
@@ -728,7 +727,6 @@ const createShareUrlFromLook = (look: LookSpecification): string =>
   `${location.origin}${location.pathname}#${serializeLookToHash(look)}`
 
 export {
-  BASE_APP_URL,
   createAccordionSection,
   createColorSwatchButton,
   createCustomColorInput,

@@ -31,21 +31,6 @@ export interface ThumbnailRenderJob {
   scene?: string
 }
 
-export interface CapturePendingRecord {
-  name: string
-  done: (value?: unknown) => void
-}
-
-declare global {
-  interface Window {
-    __app?: object
-    __capture?: (name?: string) => Promise<unknown>
-    __advance?: (timeSeconds: number, fps?: number) => void
-    __shot?: (name?: string) => Promise<Response>
-    __YUSI_DPR__?: number
-  }
-}
-
 // 雨丝 Wet Denier Lab — 应用主入口与运行循环调度 (Application Orchestrator & Loop)
 import * as THREE from 'three'
 import { SoundSynthesizer } from './audio'
@@ -89,7 +74,6 @@ export function mountYusi(rootEl: HTMLElement): () => void {
   const mainCanvas = $query('#view') as HTMLCanvasElement
   const isMobileOrCoarsePointer = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600
   const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const IS_PRODUCTION = false
   const MODEL_BIN_URL = `${import.meta.env.BASE_URL}assets/m-60a3b5f1d5.bin`
 
   const webglRenderer = new THREE.WebGLRenderer({
@@ -193,9 +177,11 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     const v_1256 = mainCanvas.clientWidth
     const v_1257 = mainCanvas.clientHeight
     const v_1258 = (isMobileOrCoarsePointer ? 2200000 : 4200000) * renderResolutionScale
-    const v_1259 =
-      (!IS_PRODUCTION && window.__YUSI_DPR__) ||
-      Math.min(window.devicePixelRatio || 1, isMobileOrCoarsePointer ? 2.5 : 2, Math.sqrt(v_1258 / (v_1256 * v_1257)))
+    const v_1259 = Math.min(
+      window.devicePixelRatio || 1,
+      isMobileOrCoarsePointer ? 2.5 : 2,
+      Math.sqrt(v_1258 / (v_1256 * v_1257)),
+    )
     webglRenderer.setPixelRatio(v_1259)
     webglRenderer.setSize(v_1256, v_1257, false)
     mainCamera.aspect = v_1256 / v_1257
@@ -217,14 +203,12 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     backdrop: 'lilac',
   }
   async function bootstrapApplication() {
-    const v_1261 = performance.now()
     legGeometryData = await fetchAndProcessModel(MODEL_BIN_URL, {
       levels: 2,
     })
     if (disposed) {
       return
     }
-    const v_1262 = performance.now() - v_1261
     lookMaterialManager = initLookMaterialManager(webglRenderer, legGeometryData)
     bodyPosingController = new BodyPosingController(legGeometryData.collision, lookMaterialManager)
     surfaceCollisionMesh = bodyPosingController.surface
@@ -265,49 +249,6 @@ export function mountYusi(rootEl: HTMLElement): () => void {
       },
       { signal },
     )
-    if (!IS_PRODUCTION) {
-      window.__app = {
-        THREE: THREE,
-        renderer: webglRenderer,
-        camera: mainCamera,
-        view: cameraViewController,
-        look: lookMaterialManager,
-        leg: legGeometryData,
-        body: bodyPosingController,
-        surface: surfaceCollisionMesh,
-        wetmap: wetmapBufferManager,
-        water: waterSimulationSystem,
-        state: appGlobalState,
-        pick: raycastSurfacePick,
-        splashAt: pourWaterSplashAt,
-        setPose: switchLegPose,
-        wear: wearOutfitOption,
-        wearPreset: applyOutfitPreset,
-        wearRandom: applyRandomOutfit,
-        setScene: switchScene,
-        setBackdrop: switchBackdropColor,
-        setRain: toggleRainFlow,
-        setPanel: toggleDrawerPanel,
-        applyLayout: updateResponsiveLayout,
-        currentLook: serializeCurrentLook,
-        applyLook: deserializeAndApplyLook,
-        lookUrl: createShareUrlFromLook,
-        unpackLook: parseLookFromHash,
-        layout: layoutState,
-        SCENES: SCENE_PRESETS_CONFIG,
-        outfit: currentOutfitState,
-        PRESETS: OUTFIT_PRESETS_LIST,
-        audio: soundSynthesizer,
-        legMs: v_1262,
-        thumbJobs: thumbnailRenderQueue,
-        get wardrobe() {
-          return wardrobeDrawerPanel
-        },
-        get scenePicker() {
-          return scenePickerDrawerPanel
-        },
-      }
-    }
     rafId = requestAnimationFrame(animationRenderLoop)
     setTimeout(() => {
       if (!disposed) {
@@ -1203,13 +1144,10 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     const v_1373 = v_1368.toDataURL('image/jpeg', 0.93)
     ;($query('#photoImg') as HTMLImageElement).src = v_1373
     ;($query('#photoSave') as HTMLAnchorElement).href = v_1373
-    const v_1374 = typeof (window as unknown as { claude?: unknown }).claude !== 'undefined'
-    $query('#photoSave').hidden = v_1374
+    $query('#photoSave').hidden = false
     $query('#photoTip').textContent = isMobileOrCoarsePointer
       ? '长按图片可以保存'
-      : v_1374
-        ? '在图片上点右键，选「图片另存为」'
-        : '点「保存图片」下载，或在图片上点右键另存为'
+      : '点「保存图片」下载，或在图片上点右键另存为'
     showToastNotification(true)
     triggerSplashCircle(12)
   }
@@ -1621,36 +1559,6 @@ export function mountYusi(rootEl: HTMLElement): () => void {
       pendingScreenshotFlag = false
       hideToastNotification()
     }
-    if (capturePendingPromise) {
-      const { name: v_1395, done: v_1396 } = capturePendingPromise
-      capturePendingPromise = null
-      fetch(`/__capture?name=${v_1395}`, {
-        method: 'POST',
-        body: mainCanvas.toDataURL('image/png'),
-      }).then(v_1396, v_1396)
-    }
-  }
-  let capturePendingPromise: CapturePendingRecord | null = null
-  if (!IS_PRODUCTION) {
-    window.__capture = (p_577 = 'cap') =>
-      new Promise((p_578) => {
-        capturePendingPromise = {
-          name: p_577,
-          done: p_578,
-        }
-      })
-    window.__advance = (p_579: number, p_580 = 60) => {
-      for (let v_1397 = 0, v_1398 = Math.round(p_579 * p_580); v_1397 < v_1398; v_1397++) {
-        stepSimulation(performance.now(), 1 / p_580)
-      }
-    }
-    window.__shot = (p_581 = 'cap') => {
-      stepSimulation(performance.now(), 1 / 60)
-      return fetch(`/__capture?name=${p_581}`, {
-        method: 'POST',
-        body: mainCanvas.toDataURL('image/png'),
-      })
-    }
   }
   bootstrapApplication().catch((p_582: unknown) => {
     if (disposed) {
@@ -1669,9 +1577,5 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     soundSynthesizer.ctx?.close().catch(() => {})
     mainRenderTarget.dispose()
     webglRenderer.dispose()
-    delete window.__app
-    delete window.__capture
-    delete window.__advance
-    delete window.__shot
   }
 }

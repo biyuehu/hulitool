@@ -2,6 +2,13 @@ import { type Outcome, tryOutcome } from './outcome'
 
 export type RadixBase = 2 | 8 | 10 | 16 | number
 
+export interface BitRepresentationResult {
+  bitWidth: number
+  signMagnitude: Outcome<string, string>
+  onesComplement: Outcome<string, string>
+  twosComplement: Outcome<string, string>
+}
+
 export interface RadixConversionResult {
   sign: '-' | ''
   normalizedValue: string
@@ -145,5 +152,60 @@ export const convertRadix = (
       customValue: customOut.value,
       bitLength,
     },
+  }
+}
+
+export const resolveAutoBitWidth = (value: bigint): number => {
+  for (const width of [8, 16, 32, 64]) {
+    const half = 1n << BigInt(width - 1)
+    if (value >= -half && value < half) return width
+  }
+  const bits = (value < 0n ? -value - 1n : value).toString(2).length + 1
+  return Math.ceil(bits / 8) * 8
+}
+
+export const computeBitRepresentations = (
+  value: bigint,
+  bitWidth: number,
+  grouped: boolean,
+): BitRepresentationResult => {
+  const formatBits = (raw: string): string => (grouped ? groupEvery(raw, 4) : raw)
+  const half = 1n << BigInt(bitWidth - 1)
+  const maxSigned = half - 1n
+  const minSigned = -half
+  const mask = (1n << BigInt(bitWidth)) - 1n
+  const absVal = value < 0n ? -value : value
+
+  const signMagnitude: Outcome<string, string> =
+    absVal > maxSigned
+      ? { ok: false, error: `超出 ${bitWidth} 位原码范围 [-${maxSigned}, ${maxSigned}]` }
+      : {
+          ok: true,
+          value: formatBits((value < 0n ? half + absVal : absVal).toString(2).padStart(bitWidth, '0')),
+        }
+
+  const onesComplement: Outcome<string, string> =
+    absVal > maxSigned
+      ? { ok: false, error: `超出 ${bitWidth} 位反码范围 [-${maxSigned}, ${maxSigned}]` }
+      : {
+          ok: true,
+          value: formatBits((value < 0n ? mask - absVal : absVal).toString(2).padStart(bitWidth, '0')),
+        }
+
+  const twosComplement: Outcome<string, string> =
+    value < minSigned || value > maxSigned
+      ? { ok: false, error: `超出 ${bitWidth} 位补码范围 [${minSigned}, ${maxSigned}]` }
+      : {
+          ok: true,
+          value: formatBits(
+            (value < 0n ? (1n << BigInt(bitWidth)) + value : value).toString(2).padStart(bitWidth, '0'),
+          ),
+        }
+
+  return {
+    bitWidth,
+    signMagnitude,
+    onesComplement,
+    twosComplement,
   }
 }

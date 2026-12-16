@@ -103,12 +103,75 @@
         </div>
       </div>
     </mdui-card>
+
+    <mdui-card v-if="conversion.ok && bitReps" class="panel-card">
+      <div class="meta-bar">
+        <span>有符号编码（原码 / 反码 / 补码 · {{ bitReps.bitWidth }} 位）</span>
+        <mdui-select label="编码位宽" :value="bitWidthMode" @change="onBitWidthChange">
+          <mdui-menu-item value="auto">自动（最小 8/16/32/64 位）</mdui-menu-item>
+          <mdui-menu-item value="8">8 位</mdui-menu-item>
+          <mdui-menu-item value="16">16 位</mdui-menu-item>
+          <mdui-menu-item value="32">32 位</mdui-menu-item>
+          <mdui-menu-item value="64">64 位</mdui-menu-item>
+        </mdui-select>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-item wide-item">
+          <div class="result-head">
+            <span>原码 (Sign-Magnitude)</span>
+            <mdui-button
+              v-if="bitReps.signMagnitude.ok"
+              size="small"
+              variant="text"
+              icon="content_copy"
+              @click="copyContent(bitReps.signMagnitude.value)"
+              >复制</mdui-button
+            >
+          </div>
+          <code v-if="bitReps.signMagnitude.ok" class="result-val">{{ bitReps.signMagnitude.value }}</code>
+          <span v-else class="error-text">{{ bitReps.signMagnitude.error }}</span>
+        </div>
+
+        <div class="result-item wide-item">
+          <div class="result-head">
+            <span>反码 (One's Complement)</span>
+            <mdui-button
+              v-if="bitReps.onesComplement.ok"
+              size="small"
+              variant="text"
+              icon="content_copy"
+              @click="copyContent(bitReps.onesComplement.value)"
+              >复制</mdui-button
+            >
+          </div>
+          <code v-if="bitReps.onesComplement.ok" class="result-val">{{ bitReps.onesComplement.value }}</code>
+          <span v-else class="error-text">{{ bitReps.onesComplement.error }}</span>
+        </div>
+
+        <div class="result-item wide-item">
+          <div class="result-head">
+            <span>补码 (Two's Complement)</span>
+            <mdui-button
+              v-if="bitReps.twosComplement.ok"
+              size="small"
+              variant="text"
+              icon="content_copy"
+              @click="copyContent(bitReps.twosComplement.value)"
+              >复制</mdui-button
+            >
+          </div>
+          <code v-if="bitReps.twosComplement.ok" class="result-val">{{ bitReps.twosComplement.value }}</code>
+          <span v-else class="error-text">{{ bitReps.twosComplement.error }}</span>
+        </div>
+      </div>
+    </mdui-card>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { convertRadix } from '@/core/radix'
+import { computeBitRepresentations, convertRadix, parseRadixToBigInt, resolveAutoBitWidth } from '@/core/radix'
 import { copyContent } from '@/utils/browser'
 
 const rawInput = ref('255')
@@ -116,6 +179,7 @@ const fromBase = ref<number>(10)
 const customBase = ref<number>(36)
 const grouped = ref<boolean>(true)
 const uppercaseHex = ref<boolean>(true)
+const bitWidthMode = ref<string>('auto')
 
 const conversion = computed(() =>
   convertRadix(rawInput.value, fromBase.value, customBase.value, {
@@ -123,6 +187,17 @@ const conversion = computed(() =>
     uppercaseHex: uppercaseHex.value,
   }),
 )
+
+const bitReps = computed(() => {
+  const parsed = parseRadixToBigInt(rawInput.value, fromBase.value)
+  if (!parsed.ok) return null
+  const width = bitWidthMode.value === 'auto' ? resolveAutoBitWidth(parsed.value) : Number(bitWidthMode.value)
+  return computeBitRepresentations(parsed.value, width, grouped.value)
+})
+
+const onBitWidthChange = (e: Event): void => {
+  bitWidthMode.value = (e.target as HTMLSelectElement).value || 'auto'
+}
 
 const onFromBaseChange = (e: Event): void => {
   const next = Number((e.target as HTMLSelectElement).value)

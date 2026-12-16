@@ -307,6 +307,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/lab/LightExamCom.vue'),
         meta: { name: '科目三灯光模拟', descr: '场景灯光组合模拟与判定解析' },
       },
+      {
+        path: 'yusi',
+        component: () => import('@/views/standalone/YusiPage.vue'),
+        meta: { name: '雨丝', descr: 'Three.js 3D 交互实验', page: true },
+      },
     ],
   },
 ]

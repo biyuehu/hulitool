@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { mountYusi } from './yusi/main'
-import './yusi/yusi.css'
+import { mountStockings } from './stockings/main'
+import './stockings/stockings.css'
 
 const router = useRouter()
 const rootRef = ref<HTMLElement | null>(null)
@@ -10,7 +10,7 @@ let cleanup: (() => void) | null = null
 
 onMounted(() => {
   if (rootRef.value) {
-    cleanup = mountYusi(rootRef.value)
+    cleanup = mountStockings(rootRef.value)
   }
 })
 
@@ -23,11 +23,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="rootRef" class="yusi-page">
+  <div ref="rootRef" class="stockings-page">
     <canvas id="view" aria-label="三维丝袜泼水"></canvas>
     <header class="brand">
-      <div class="logo">雨丝</div>
-      <div class="sub">WET&nbsp;DENIER&nbsp;LAB</div>
+      <div class="logo">丝袜泼水实验</div>
     </header>
     <div class="corner">
       <button type="button" class="round" aria-label="返回主页" title="返回主页" @click="router.push('/')">
@@ -96,8 +95,7 @@ onBeforeUnmount(() => {
         </svg>
       </button>
       <div class="about-head">
-        <div class="about-logo">雨丝</div>
-        <div class="about-name">Wet Denier Lab · 丝袜泼水实验</div>
+        <div class="about-logo">丝袜</div>
       </div>
       <p class="lead">
         点丝袜泼水，看水花炸开、湿处透出皮肤、水珠挂住滑落。底栏切换泼水和视角；「场景」里换地方，「衣橱」里换姿势、款式、材质和花纹，每种料子遇水的样子都不一样。
@@ -253,11 +251,11 @@ onBeforeUnmount(() => {
     </nav>
     <div id="photo" class="photo" role="dialog" aria-label="照片" aria-hidden="true">
       <figure>
-        <img id="photoImg" alt="雨丝截图">
+        <img id="photoImg" alt="丝袜截图">
         <figcaption id="photoTip">长按图片可以保存</figcaption>
       </figure>
       <div class="photo-actions">
-        <a id="photoSave" href="#photoSave" class="pill solid" download="yusi.jpg">保存图片</a>
+        <a id="photoSave" href="#photoSave" class="pill solid" download="stockings.jpg">保存图片</a>
         <button id="photoShare" type="button" class="pill">复制这一双的链接</button>
         <button id="photoClose" type="button" class="pill">关闭</button>
       </div>

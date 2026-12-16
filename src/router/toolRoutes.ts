@@ -308,9 +308,9 @@ export const toolGroups: ToolGroup[] = [
         meta: { name: '科目三灯光模拟', descr: '场景灯光组合模拟与判定解析' },
       },
       {
-        path: 'yusi',
-        component: () => import('@/views/standalone/YusiPage.vue'),
-        meta: { name: '雨丝', descr: 'Three.js 3D 交互实验', page: true },
+        path: 'stockings',
+        component: () => import('@/views/standalone/StockingsPage.vue'),
+        meta: { name: '丝袜泼水实验室', descr: 'Three.js 3D 交互实验', page: true },
       },
     ],
   },

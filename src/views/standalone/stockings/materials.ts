@@ -80,7 +80,7 @@ function createShaderMaterialInstance(p_169: THREE.WebGLRenderer) {
     v_419.font = `700 ${Math.round(p_176 * 0.82)}px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`
     v_419.textAlign = 'center'
     v_419.textBaseline = 'middle'
-    v_419.fillText('雨丝', 0, p_176 * 0.04)
+    v_419.fillText('丝袜', 0, p_176 * 0.04)
   })
   const v_421 = new THREE.CanvasTexture(v_418)
   v_421.minFilter = THREE.LinearMipmapLinearFilter
@@ -101,7 +101,7 @@ function updateMaterialUniforms(p_177: THREE.WebGLRenderer) {
   if ('letterSpacing' in v_429) {
     v_429.letterSpacing = '12px'
   }
-  v_429.fillText('雨丝  ·  WET DENIER LAB', 512, 66)
+  v_429.fillText('丝袜实验室', 512, 66)
   const v_430 = new THREE.CanvasTexture(v_428)
   v_430.minFilter = THREE.LinearMipmapLinearFilter
   v_430.anisotropy = Math.min(8, p_177.capabilities.getMaxAnisotropy())

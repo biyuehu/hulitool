@@ -28,7 +28,7 @@ import {
 import { type RayHit, WaterSimulationSystem } from './water'
 import { WetmapBufferManager } from './wetmap'
 
-export function mountYusi(rootEl: HTMLElement): () => void {
+export function mountStockings(rootEl: HTMLElement): () => void {
   let disposed = false
   let rafId = 0
   let resizeObserver: ResizeObserver | null = null
@@ -38,7 +38,7 @@ export function mountYusi(rootEl: HTMLElement): () => void {
   const mainCanvas = $query('#view') as HTMLCanvasElement
   const isMobileOrCoarsePointer = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600
   const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const MODEL_BIN_URL = `${import.meta.env.BASE_URL}assets/yusi-model.bin`
+  const MODEL_BIN_URL = `${import.meta.env.BASE_URL}assets/stockings-model.bin`
 
   const webglRenderer = new THREE.WebGLRenderer({
     canvas: mainCanvas,
@@ -1115,10 +1115,8 @@ export function mountYusi(rootEl: HTMLElement): () => void {
     v_1369.textBaseline = 'alphabetic'
     v_1369.fillStyle = v_1372 ? 'rgba(255, 255, 255, 0.92)' : 'rgba(47, 40, 56, 0.86)'
     v_1369.font = `${Math.round(v_1370 * 34)}px "ZCOOL XiaoWei", "Songti SC", "STSong", "SimSun", serif`
-    v_1369.fillText('雨丝', v_1371, v_1367 - v_1371 - Math.round(v_1370 * 20))
+    v_1369.fillText('丝袜泼水实验室', v_1371, v_1367 - v_1371 - Math.round(v_1370 * 20))
     v_1369.fillStyle = v_1372 ? 'rgba(255, 255, 255, 0.74)' : 'rgba(92, 82, 108, 0.82)'
-    v_1369.font = `${Math.round(v_1370 * 13)}px system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`
-    v_1369.fillText('WET DENIER LAB  ·  HULITOOL', v_1371, v_1367 - v_1371)
     const v_1373 = v_1368.toDataURL('image/jpeg', 0.93)
     ;($query('#photoImg') as HTMLImageElement).src = v_1373
     ;($query('#photoSave') as HTMLAnchorElement).href = v_1373

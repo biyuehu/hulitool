@@ -179,6 +179,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/security/CipherCom.vue'),
         meta: { name: '经典密码', descr: '莫尔斯电码 / 盲文 / 凯撒' },
       },
+      {
+        path: 'radix',
+        component: () => import('@/views/tools/security/RadixCom.vue'),
+        meta: { name: '进制转换', descr: '2–62 进制互转与位宽检视' },
+      },
     ],
   },
   {
@@ -275,11 +280,6 @@ export const toolGroups: ToolGroup[] = [
         path: 'random',
         component: () => import('@/views/tools/life/RandomCom.vue'),
         meta: { name: '随机数生成', descr: '区间整数与随机字符串' },
-      },
-      {
-        path: 'radix',
-        component: () => import('@/views/tools/life/RadixCom.vue'),
-        meta: { name: '进制转换', descr: '2–62 进制互转与位宽检视' },
       },
       {
         path: 'symbols',

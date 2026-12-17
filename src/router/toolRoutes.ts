@@ -187,11 +187,8 @@ export const toolGroups: ToolGroup[] = [
           name: '盘古之白',
           descr: '中英文与数字自动空格排版',
           guide: {
-            text: '「盘古之白」指在中日韩全角文字与半角英文、数字、符号之间自动插入一个半角空格的排版习惯（遵循 W3C 中文排版需求），同时避免在括号、引号内部或全角标点旁误插空格，从而显著提升混排文本的可读性。',
-            links: [
-              { label: 'W3C 中文排版需求', url: 'https://www.w3.org/TR/clreq/' },
-              { label: 'pangu.js', url: 'https://github.com/vinta/pangu.js' },
-            ],
+            text: '有研究显示，打字的时候不喜欢在中文和英文之间加空格的人，感情路都走得很辛苦，有七成的比例会在 34 岁的时候跟自己不爱的人结婚，而其余三成的人最后只能把遗产留给自己的猫。毕竟爱情跟书写都需要适时地留白。',
+            links: [{ label: 'pangu.js', url: 'https://github.com/vinta/pangu.js' }],
           },
         },
       },
@@ -225,7 +222,7 @@ export const toolGroups: ToolGroup[] = [
           name: 'Base64',
           descr: 'Base64()',
           guide: {
-            text: 'Base64 将每 3 个字节（24 bit）拆分为 4 组 6 bit，映射到 64 个可见 ASCII 字符，末尾不足 3 字节时以 = 补齐。注意 Base64 只是编码而非加密，任何人都可以直接解码，不能用于隐藏敏感信息。',
+            text: 'Base64 将每 3 个字节（24 bit）拆分为 4 组 6 bit，映射到 64 个可见 ASCII 字符，末尾不足 3 字节时以 = 补齐。',
             links: [{ label: 'RFC 4648', url: 'https://www.rfc-editor.org/rfc/rfc4648.html' }],
           },
         },
@@ -291,7 +288,7 @@ export const toolGroups: ToolGroup[] = [
           name: 'JWT 解析',
           descr: '过期检查 / HS256 验签',
           guide: {
-            text: 'JWT（JSON Web Token）由 Header（算法与类型）、Payload（声明数据）和 Signature（防篡改签名）三段 Base64Url 字符串以点号连接而成。注意前两段仅做编码未加密，任何持有 Token 者均可解码查看内容，不可存放密码等机密信息。',
+            text: 'JWT（JSON Web Token）由 Header（算法与类型）、Payload（声明数据）和 Signature（防篡改签名）三段 Base64Url 字符串以点号连接而成。',
             links: [
               { label: 'RFC 7519 (JWT)', url: 'https://www.rfc-editor.org/rfc/rfc7519.html' },
               { label: 'jwt.io', url: 'https://jwt.io/' },
@@ -305,9 +302,6 @@ export const toolGroups: ToolGroup[] = [
         meta: {
           name: '经典密码',
           descr: '莫尔斯电码 / 盲文 / 凯撒',
-          guide: {
-            text: '收录三种经典古典编码/加密：莫尔斯电码用短点（.）与长划（-）组合表示字母数字；盲文点字使用 Unicode 2×3 六点阵列；凯撒密码将字母表循环移位固定偏移量（现代视角下仅作教学与趣味演示）。',
-          },
         },
       },
       {
@@ -317,7 +311,7 @@ export const toolGroups: ToolGroup[] = [
           name: '进制转换',
           descr: '2–62 进制互转与位宽检视',
           guide: {
-            text: '支持 2–62 进制之间的 BigInt 任意精度整数互转。在计算机固定位宽（8/16/32/64 位）表示中，正数原码/反码/补码相同；负数最高位为符号位 1，反码对数值位逐位取反，补码再加 1（从而消除 +0/-0 歧义并统一加减法电路）。',
+            text: '在计算机固定位宽（8/16/32/64 位）表示中，正数原码/反码/补码相同；负数最高位为符号位 1，反码对数值位逐位取反，补码再加 1（从而消除 +0/-0 歧义并统一加减法电路）。',
           },
         },
       },
@@ -366,7 +360,7 @@ export const toolGroups: ToolGroup[] = [
           name: '节拍器与噪音',
           descr: 'Web Audio 本地合成',
           guide: {
-            text: '全部音频由浏览器 Web Audio API 实时合成，无音频文件下载。白噪音各频率能量密度相等，听感较锐；粉红噪音每升高一个倍频程功率衰减 3dB，更接近自然风声；布朗噪音（红噪音）低频能量集中，类似瀑布、海浪与雷雨声。',
+            text: '白噪音各频率能量密度相等，听感较锐；粉红噪音每升高一个倍频程功率衰减 3dB，更接近自然风声；布朗噪音（红噪音）低频能量集中，类似瀑布、海浪与雷雨声。',
           },
         },
       },
@@ -407,12 +401,6 @@ export const toolGroups: ToolGroup[] = [
         meta: {
           name: 'UA标识解析',
           descr: '浏览器与设备 User-Agent 解析',
-          guide: {
-            text: 'User-Agent 请求头用于向服务端声明客户端的浏览器内核、版本号、操作系统与设备型号。由于历史兼容原因字符串常包含大量伪装字段（如 Mozilla/5.0），且现代浏览器正推进 UA 冻结（UA Reduction）以减少指纹追踪。',
-            links: [
-              { label: 'MDN User-Agent', url: 'https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Headers/User-Agent' },
-            ],
-          },
         },
       },
       {
@@ -421,10 +409,6 @@ export const toolGroups: ToolGroup[] = [
         meta: {
           name: '颜色工坊',
           descr: 'HEX / RGB / HSL / 对比度 / 调色板',
-          guide: {
-            text: 'WCAG 2.1 通过前景色与背景色的相对亮度比衡量可读性：普通正文文本需达到 4.5:1（AA 级）或 7:1（AAA 级），大号粗体文本需达到 3:1；支持通过上传/拖拽/粘贴图片量化提取主色并实时联动配色。',
-            links: [{ label: 'W3C WCAG 2.1', url: 'https://www.w3.org/TR/WCAG21/#contrast-minimum' }],
-          },
         },
       },
       {
@@ -479,9 +463,6 @@ export const toolGroups: ToolGroup[] = [
         meta: {
           name: '历法生肖与日期计算',
           descr: '星座 / 生肖 / 天干地支 / 日期差值',
-          guide: {
-            text: '十二星座按太阳在黄道上的公历日期区间划分；十二生肖依据中国农历新年（春节）交界切换，因此每年公历 1–2 月春节前后出生者需对照农历年判定；日柱通过 1900 年基准偏移计算六十甲子周期。',
-          },
         },
       },
       {
@@ -490,9 +471,6 @@ export const toolGroups: ToolGroup[] = [
         meta: {
           name: '单位换算与 BMI',
           descr: '长度 / 质量 / 温度 / 存储 / BMI 体征',
-          guide: {
-            text: '注意存储容量两套标准：硬盘厂商与 SI 国际单位制使用十进制（1 KB = 1000 B，1 GB = 10⁹ B），而操作系统内存常用二进制前缀（1 KiB = 1024 B，1 GiB = 2³⁰ B）；BMI（体重÷身高²）不区分体脂与肌肉含量，仅作健康体征初筛参考。',
-          },
         },
       },
       {
@@ -502,7 +480,7 @@ export const toolGroups: ToolGroup[] = [
           name: '随机决策器',
           descr: '自定义问题集合、权重与本地持久化抽签',
           guide: {
-            text: '支持创建不同决策问题（如吃什么、去哪儿、玩什么、先做什么）并按各选项权重占总有效权重的比例进行加权随机抽取，所有集合与权重配置自动持久化保存到本地。',
+            text: '支持创建不同决策问题并按各选项权重占总有效权重的比例进行加权随机抽取。',
           },
         },
       },
@@ -534,9 +512,6 @@ export const toolGroups: ToolGroup[] = [
         meta: {
           name: '命题逻辑实验室',
           descr: '真值表 / 主范式 / 等价与蕴含反例',
-          guide: {
-            text: '命题逻辑中各联结词默认优先级从高到低为：否定(¬) > 合取(∧) > 析取(∨) > 蕴含(→) > 等价(↔)。通过枚举全部真值指派生成真值表、主析取范式（极小项和）与主合取范式（极大项积），并检验两式是否逻辑等价或给出反例指派。',
-          },
         },
       },
       {

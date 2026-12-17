@@ -1,5 +1,13 @@
 import { describe, expect, test } from 'bun:test'
-import { contrastRatio, generatePalettes, hexToRgb, hslToRgb, rgbToHex, rgbToHsl } from '@/core/color'
+import {
+  contrastRatio,
+  extractDominantColors,
+  generatePalettes,
+  hexToRgb,
+  hslToRgb,
+  rgbToHex,
+  rgbToHsl,
+} from '@/core/color'
 
 describe('color', () => {
   test('hexToRgb and rgbToHex roundtrip valid hex colors', () => {
@@ -24,5 +32,17 @@ describe('color', () => {
     expect(p.complement).toBe('#00ffff')
     expect(p.analogous).toHaveLength(3)
     expect(p.triad).toHaveLength(3)
+  })
+
+  test('extractDominantColors quantifies dominant colors sorted by pixel ratio', () => {
+    const pixels: number[] = []
+    for (let i = 0; i < 60; i++) pixels.push(255, 0, 0, 255)
+    for (let i = 0; i < 30; i++) pixels.push(0, 128, 255, 255)
+    for (let i = 0; i < 10; i++) pixels.push(0, 0, 0, 0)
+    const palette = extractDominantColors(new Uint8ClampedArray(pixels), 4)
+    expect(palette.length).toBeGreaterThanOrEqual(2)
+    expect(palette[0].hex).toBe('#ff0000')
+    expect(palette[0].ratio).toBeCloseTo(0.667, 2)
+    expect(palette[1].hex).toBe('#0080ff')
   })
 })

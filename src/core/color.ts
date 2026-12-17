@@ -16,6 +16,12 @@ export interface ColorPalettes {
   triad: string[]
 }
 
+export interface ExtractedColor {
+  hex: string
+  rgb: RgbColor
+  ratio: number
+}
+
 const clampByte = (n: number): number => Math.min(255, Math.max(0, Math.round(n)))
 
 export const rgbToHex = (r: number, g: number, b: number): string =>
@@ -96,4 +102,113 @@ export const generatePalettes = (r: number, g: number, b: number): ColorPalettes
     analogous: [shiftHueHex(hsl, -30), rgbToHex(r, g, b), shiftHueHex(hsl, 30)],
     triad: [rgbToHex(r, g, b), shiftHueHex(hsl, 120), shiftHueHex(hsl, 240)],
   }
+}
+
+interface ColorSample {
+  r: number
+  g: number
+  b: number
+  count: number
+}
+
+const channelRange = (pixels: ColorSample[]): { channel: 'r' | 'g' | 'b'; span: number } => {
+  let minR = 255
+  let maxR = 0
+  let minG = 255
+  let maxG = 0
+  let minB = 255
+  let maxB = 0
+  for (const p of pixels) {
+    if (p.r < minR) minR = p.r
+    if (p.r > maxR) maxR = p.r
+    if (p.g < minG) minG = p.g
+    if (p.g > maxG) maxG = p.g
+    if (p.b < minB) minB = p.b
+    if (p.b > maxB) maxB = p.b
+  }
+  const sr = maxR - minR
+  const sg = maxG - minG
+  const sb = maxB - minB
+  if (sr >= sg && sr >= sb) return { channel: 'r', span: sr }
+  if (sg >= sr && sg >= sb) return { channel: 'g', span: sg }
+  return { channel: 'b', span: sb }
+}
+
+const averageBucket = (pixels: ColorSample[]): { rgb: RgbColor; count: number } => {
+  let sr = 0
+  let sg = 0
+  let sb = 0
+  let total = 0
+  for (const p of pixels) {
+    sr += p.r * p.count
+    sg += p.g * p.count
+    sb += p.b * p.count
+    total += p.count
+  }
+  return { rgb: { r: Math.round(sr / total), g: Math.round(sg / total), b: Math.round(sb / total) }, count: total }
+}
+
+const splitWeightedBucket = (bucket: ColorSample[], channel: 'r' | 'g' | 'b'): [ColorSample[], ColorSample[]] => {
+  bucket.sort((a, b) => a[channel] - b[channel])
+  let total = 0
+  for (const p of bucket) total += p.count
+  const half = total / 2
+  let acc = 0
+  let splitIdx = 1
+  for (let i = 0; i < bucket.length - 1; i++) {
+    acc += bucket[i].count
+    splitIdx = i + 1
+    if (acc >= half) break
+  }
+  return [bucket.slice(0, splitIdx), bucket.slice(splitIdx)]
+}
+
+export const extractDominantColors = (rgba: Uint8ClampedArray, maxColors = 8): ExtractedColor[] => {
+  const pixelCount = Math.floor(rgba.length / 4)
+  if (pixelCount === 0 || maxColors <= 0) return []
+  const stride = Math.max(1, Math.floor(pixelCount / 10000))
+  const histogram = new Map<number, ColorSample>()
+  let total = 0
+  for (let i = 0; i < pixelCount; i += stride) {
+    const offset = i * 4
+    if (rgba[offset + 3] < 128) continue
+    const r = rgba[offset]
+    const g = rgba[offset + 1]
+    const b = rgba[offset + 2]
+    const key = (r << 16) | (g << 8) | b
+    const prev = histogram.get(key)
+    if (prev) prev.count += 1
+    else histogram.set(key, { r, g, b, count: 1 })
+    total += 1
+  }
+  if (total === 0) return []
+  const buckets: ColorSample[][] = [Array.from(histogram.values())]
+  while (buckets.length < maxColors) {
+    let targetIdx = -1
+    let bestSpan = 0
+    let bestChannel: 'r' | 'g' | 'b' = 'r'
+    for (let i = 0; i < buckets.length; i++) {
+      if (buckets[i].length < 2) continue
+      const { channel, span } = channelRange(buckets[i])
+      if (span > bestSpan) {
+        bestSpan = span
+        bestChannel = channel
+        targetIdx = i
+      }
+    }
+    if (targetIdx === -1) break
+    const bucket = buckets.splice(targetIdx, 1)[0]
+    const [left, right] = splitWeightedBucket(bucket, bestChannel)
+    buckets.push(left, right)
+  }
+  const merged = new Map<string, { rgb: RgbColor; count: number }>()
+  for (const bucket of buckets) {
+    const avg = averageBucket(bucket)
+    const hex = rgbToHex(avg.rgb.r, avg.rgb.g, avg.rgb.b)
+    const prev = merged.get(hex)
+    merged.set(hex, prev ? { rgb: avg.rgb, count: prev.count + avg.count } : avg)
+  }
+  return Array.from(merged.entries())
+    .sort((a, b) => b[1].count - a[1].count)
+    .map(([hex, info]) => ({ hex, rgb: info.rgb, ratio: Math.round((info.count / total) * 1000) / 1000 }))
 }

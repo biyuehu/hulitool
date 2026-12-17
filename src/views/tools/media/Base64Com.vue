@@ -1,27 +1,31 @@
 <template>
-  <mdui-tooltip content="支持拖拽图片">
-    <mdui-button
-      variant="filled"
-      icon="file_upload"
-      class="child"
-      @click="($refs.fileInput as HTMLInputElement).click()"
-    >
-      上传图片
-    </mdui-button>
-  </mdui-tooltip>
-  <input ref="fileInput" accept="image/*" type="file" style="display: none;" @change="onFileChange">
-  <mdui-tooltip content="将URI图片下载到本地">
-    <mdui-button variant="filled" icon="file_download" class="child" @click="download">下载图片</mdui-button>
-  </mdui-tooltip>
-  <div v-if="imageData" style="margin: 12px 0;">
-    <img :src="imageData" alt="Base64 转换图片">
+  <div class="tool-stack">
+    <div class="flex-wrap-row">
+      <mdui-tooltip content="支持拖拽图片">
+        <mdui-button
+          variant="filled"
+          icon="file_upload"
+          class="child"
+          @click="($refs.fileInput as HTMLInputElement).click()"
+        >
+          上传图片
+        </mdui-button>
+      </mdui-tooltip>
+      <input ref="fileInput" accept="image/*" type="file" style="display: none;" @change="onFileChange">
+      <mdui-tooltip content="将URI图片下载到本地">
+        <mdui-button variant="filled" icon="file_download" class="child" @click="download">下载图片</mdui-button>
+      </mdui-tooltip>
+    </div>
+    <div v-if="imageData">
+      <img :src="imageData" alt="Base64 转换图片">
+    </div>
+    <mdui-text-field
+      label="Base64"
+      rows="12"
+      :value="String(imageData ?? '')"
+      @input="imageData = ($event.target as HTMLInputElement).value"
+    ></mdui-text-field>
   </div>
-  <mdui-text-field
-    label="Base64"
-    rows="12"
-    :value="String(imageData ?? '')"
-    @input="imageData = ($event.target as HTMLInputElement).value"
-  ></mdui-text-field>
 </template>
 
 <script setup lang="ts">

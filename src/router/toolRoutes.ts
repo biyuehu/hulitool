@@ -138,6 +138,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/code/PanguCom.vue'),
         meta: { name: '盘古之白', descr: '中英文与数字自动空格排版' },
       },
+      {
+        path: 'haskell',
+        component: () => import('@/views/standalone/HaskellManualPage.vue'),
+        meta: { name: 'Haskell 查询手册', descr: 'Hoogle 函数与类型签名反查及 Haddock 文档', page: true },
+      },
     ],
   },
   {

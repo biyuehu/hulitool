@@ -19,4 +19,12 @@ describe('symbols', () => {
     const arrowOnly = filterSymbols('', 'arrows')
     expect(arrowOnly.every((i) => i.char !== 'λ')).toBe(true)
   })
+
+  test('has no duplicate characters and includes expanded symbols and tags', () => {
+    const all = filterSymbols('', 'ALL')
+    const chars = all.map((i) => i.char)
+    expect(new Set(chars).size).toBe(chars.length)
+    for (const expected of ['⁰', '₁', '㎡', '❶', '㈠', '✿', '⇄', '½', '∠', '｜']) expect(chars).toContain(expected)
+    expect(filterSymbols('化学式', 'scripts').some((i) => i.char === '₂')).toBe(true)
+  })
 })

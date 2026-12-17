@@ -123,6 +123,11 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/code/SubtitleCom.vue'),
         meta: { name: '字幕歌词互转', descr: 'SRT / VTT / ASS / LRC' },
       },
+      {
+        path: 'pangu',
+        component: () => import('@/views/tools/code/PanguCom.vue'),
+        meta: { name: '盘古之白', descr: '中英文与数字自动空格排版' },
+      },
     ],
   },
   {
@@ -280,6 +285,11 @@ export const toolGroups: ToolGroup[] = [
         path: 'symbols',
         component: () => import('@/views/tools/life/SymbolsCom.vue'),
         meta: { name: '特殊符号一揽', descr: '分类符号检索与一键复制' },
+      },
+      {
+        path: 'linuxman',
+        component: () => import('@/views/tools/life/LinuxManCom.vue'),
+        meta: { name: 'Linux 命令手册', descr: '614 个常用 Linux 命令检索与手册查阅' },
       },
     ],
   },

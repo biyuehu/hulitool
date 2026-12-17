@@ -1,5 +1,5 @@
-import cnRaw from '@/assets/colors/cn-color.json'
-import jpRaw from '@/assets/colors/jp-color.json'
+import cnRaw from '@/assets/color-cn.json'
+import jpRaw from '@/assets/color-jp.json'
 import { rgbToHsl } from '@/core/color'
 
 export type ColorDatasetKey = 'cn' | 'jp'

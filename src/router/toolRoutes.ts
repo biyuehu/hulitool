@@ -333,6 +333,11 @@ export const toolGroups: ToolGroup[] = [
         meta: { name: '类型结构探索器', descr: 'ADT 和积分解 / 模式函子 / 变型与同构检验' },
       },
       {
+        path: 'bnf',
+        component: () => import('@/views/tools/lab/BnfCom.vue'),
+        meta: { name: 'BNF / EBNF 实验室', descr: 'Earley 文法解析、派生树与随机生成' },
+      },
+      {
         path: 'piano',
         component: () => import('@/views/tools/lab/PianoCom.vue'),
         meta: { name: '模拟钢琴', descr: '多八度琴键 / 键盘弹奏 / 音阶高亮' },

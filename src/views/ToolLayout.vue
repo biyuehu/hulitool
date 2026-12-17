@@ -30,6 +30,23 @@
           <p v-if="route.meta.descr" class="tool-descr">{{ route.meta.descr }}</p>
         </div>
       </div>
+
+      <div v-if="guide" class="tool-guide-bar">
+        <span class="guide-text">{{ guide.text }}</span>
+        <div v-if="guideLinks.length > 0" class="guide-links">
+          <a
+            v-for="link in guideLinks"
+            :key="link.url"
+            :href="link.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="guide-link-pill"
+          >
+            <span>{{ link.label }}</span>
+            <mdui-icon name="open_in_new" class="guide-link-icon"></mdui-icon>
+          </a>
+        </div>
+      </div>
     </header>
 
     <router-view />
@@ -57,6 +74,11 @@ const currentGroup = computed(() =>
 const currentIcon = computed(() => route.meta.icon || currentGroup.value?.icon || 'build')
 
 const isSvgIcon = (icon?: string): boolean => Boolean(icon?.trim().startsWith('<svg'))
+const guide = computed(() => route.meta.guide ?? null)
+const guideLinks = computed(() => {
+  const g = guide.value
+  return g ? (g.links ?? []) : []
+})
 </script>
 
 <style scoped>
@@ -157,6 +179,51 @@ const isSvgIcon = (icon?: string): boolean => Boolean(icon?.trim().startsWith('<
   font-size: 0.88rem;
   line-height: 1.45;
   color: rgb(var(--mdui-color-on-surface-variant));
+}
+
+.tool-guide-bar {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(var(--mdui-color-outline-variant), 0.4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+
+.guide-text {
+  flex: 1 1 320px;
+}
+
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.guide-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--mdui-color-primary), 0.35);
+  color: rgb(var(--mdui-color-primary));
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.guide-link-pill:hover {
+  background: rgba(var(--mdui-color-primary), 0.1);
+}
+
+.guide-link-icon {
+  font-size: 14px;
 }
 
 @media (max-width: 640px) {

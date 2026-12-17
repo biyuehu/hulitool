@@ -306,6 +306,16 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/tools/life/LinuxManCom.vue'),
         meta: { name: 'Linux 命令手册', descr: '614 个常用 Linux 命令检索与手册查阅' },
       },
+      {
+        path: 'zodiac-calendar',
+        component: () => import('@/views/tools/life/ZodiacCalendarCom.vue'),
+        meta: { name: '历法生肖与日期计算', descr: '星座 / 生肖 / 天干地支 / 日期差值' },
+      },
+      {
+        path: 'unit-convert',
+        component: () => import('@/views/tools/life/UnitConvertCom.vue'),
+        meta: { name: '单位换算与 BMI', descr: '长度 / 质量 / 温度 / 存储 / BMI 体征' },
+      },
     ],
   },
   {

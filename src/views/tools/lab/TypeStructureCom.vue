@@ -27,6 +27,7 @@
       <template v-else-if="adtAnalysis">
         <div class="flex-wrap-row meta-chips">
           <mdui-chip>类型构造子：{{ adtAnalysis.definition.name }}</mdui-chip>
+          <mdui-chip :title="adtAnalysis.modernKindSignature">Kind：{{ adtAnalysis.kindSignature }}</mdui-chip>
           <mdui-chip>
             种类：{{ adtAnalysis.isRecursive ? '递归归纳类型 (μ-type)' : '非递归代数类型 (Polynomial)' }}
           </mdui-chip>

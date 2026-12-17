@@ -38,6 +38,8 @@ export type CardinalityResult = { kind: 'finite'; count: bigint } | { kind: 'cou
 
 export interface AdtAnalysis {
   definition: AdtDefinition
+  kindSignature: string
+  modernKindSignature: string
   isRecursive: boolean
   constructors: ConstructorBreakdown[]
   algebraFormula: string
@@ -762,8 +764,13 @@ export const analyzeAdt = (
   }
 
   const truncated = pool.length > maxInhabitants
+  const formatKind = (paramCount: number, star: string): string =>
+    paramCount === 0 ? star : `${Array.from({ length: paramCount }, () => star).join(' -> ')} -> ${star}`
+
   return {
     definition: def,
+    kindSignature: formatKind(def.params.length, '*'),
+    modernKindSignature: formatKind(def.params.length, 'Type'),
     isRecursive,
     constructors,
     algebraFormula,

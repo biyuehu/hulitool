@@ -8,6 +8,8 @@ describe('typeStructure', () => {
     if (!parsed.ok) return
 
     const analysis = analyzeAdt(parsed.def, { paramSizes: { a: 2 } })
+    expect(analysis.kindSignature).toBe('* -> *')
+    expect(analysis.modernKindSignature).toBe('Type -> Type')
     expect(analysis.isRecursive).toBe(false)
     expect(analysis.algebraFormula).toBe('1 + a')
     expect(analysis.cardinality).toEqual({ kind: 'finite', count: 3n })

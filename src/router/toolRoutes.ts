@@ -495,6 +495,17 @@ export const toolGroups: ToolGroup[] = [
           },
         },
       },
+      {
+        path: 'decision',
+        component: () => import('@/views/tools/life/DecisionCom.vue'),
+        meta: {
+          name: '随机决策器',
+          descr: '自定义问题集合、权重与本地持久化抽签',
+          guide: {
+            text: '支持创建不同决策问题（如吃什么、去哪儿、玩什么、先做什么）并按各选项权重占总有效权重的比例进行加权随机抽取，所有集合与权重配置自动持久化保存到本地。',
+          },
+        },
+      },
     ],
   },
   {

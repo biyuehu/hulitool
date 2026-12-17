@@ -62,6 +62,16 @@ export const toolGroups: ToolGroup[] = [
         component: () => import('@/views/standalone/ToolPixivPage.vue'),
         meta: { name: 'Pixiv搜图', icon: 'travel_explore', page: true },
       },
+      {
+        path: 'bili-cover',
+        component: () => import('@/views/tools/api/BiliCoverCom.vue'),
+        meta: { name: 'B站封面获取', descr: 'BV/AV 号与链接提取高清封面', icon: 'smart_display' },
+      },
+      {
+        path: 'netease-music',
+        component: () => import('@/views/tools/api/NeteaseMusicCom.vue'),
+        meta: { name: '网易云音乐', descr: '单曲与歌单封面及音频解析', icon: 'music_note' },
+      },
     ],
   },
   {

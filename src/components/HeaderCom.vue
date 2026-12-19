@@ -13,7 +13,12 @@
       </router-link>
     </mdui-tooltip>
     <mdui-tooltip content="前往路美小窝">
-      <mdui-button-icon icon="favorite" :href="SITE_URLS.portal" target="_blank" style="color: red;"></mdui-button-icon>
+      <mdui-button-icon
+        icon="favorite"
+        :href="SITE_URLS.portal"
+        target="_blank"
+        style="color: var(--fox-brand);"
+      ></mdui-button-icon>
     </mdui-tooltip>
   </mdui-top-app-bar>
 
@@ -27,7 +32,7 @@
   >
     <mdui-list class="drawer-list">
       <mdui-list-item @click="go('/')">
-        <mdui-icon slot="icon" name="home" style="color: #2196f3;"></mdui-icon>
+        <mdui-icon slot="icon" name="home" style="color: rgb(var(--mdui-color-primary));"></mdui-icon>
         主页
       </mdui-list-item>
       <mdui-collapse>

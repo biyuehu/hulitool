@@ -1,11 +1,11 @@
 import { defineStore } from 'pinia'
+import { DEFAULT_THEME_PALETTE, type ThemePaletteId } from '@/core/theme'
 
 export type ThemeLayout = 'auto' | 'light' | 'dark'
 
 export interface ThemeSettings {
   layout: ThemeLayout
-  primary: string
-  accent: string
+  palette: ThemePaletteId
 }
 
 export interface UserSettings {
@@ -34,8 +34,7 @@ const createDefaultSettings = (): UserSettings => ({
   background: '',
   theme: {
     layout: 'auto',
-    primary: 'cyan',
-    accent: 'blue',
+    palette: DEFAULT_THEME_PALETTE,
   },
 })
 

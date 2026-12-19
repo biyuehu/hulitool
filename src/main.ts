@@ -1,5 +1,6 @@
 import 'mdui/mdui.css'
 import 'mdui'
+import '@/themes.css'
 import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { createApp } from 'vue'

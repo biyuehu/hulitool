@@ -39,7 +39,7 @@ mdui-select::part(menu) {
 }
 
 a {
-  color: rgb(66, 165, 245);
+  color: rgb(var(--mdui-color-primary));
   text-decoration: none;
 }
 

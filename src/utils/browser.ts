@@ -1,5 +1,6 @@
 import { setTheme } from 'mdui/functions/setTheme.js'
 import { snackbar } from 'mdui/functions/snackbar.js'
+import type { ThemePaletteId } from '@/core/theme'
 import type { ThemeLayout } from '@/store'
 
 export const TIP_MISSING_PARAM = '缺少必要参数'
@@ -39,3 +40,7 @@ export const downloadImg = (imageBase64: string, filename: string): void => {
 }
 
 export const setThemeLayout = (layout: ThemeLayout): void => setTheme(layout)
+
+export const setThemePalette = (palette: ThemePaletteId): void => {
+  document.documentElement.dataset.theme = palette
+}

@@ -165,8 +165,8 @@ const overviewStats = [
 }
 
 .about-title span {
-  color: aquamarine;
-  text-shadow: 0 1px 12px color-mix(in srgb, aquamarine 35%, transparent);
+  color: var(--fox-brand);
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--fox-brand) 38%, transparent);
 }
 
 .about-lead {

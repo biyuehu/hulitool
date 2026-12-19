@@ -1,0 +1,160 @@
+/* Arimura Romi (default) — reference brand #d87cb6 / accent #9573a2 */
+:root,
+:root[data-theme="romi"] {
+  --fox-brand: #d87cb6;
+  --fox-accent: #9573a2;
+  --fox-brand-rgb: 216, 124, 182;
+  --fox-accent-rgb: 149, 115, 162;
+  --fox-hero-gradient: linear-gradient(120deg, #d87cb6 0%, #9573a2 100%);
+  --fox-bg-glow: rgba(216, 124, 182, 0.14);
+
+  --mdui-color-primary-light: 168, 74, 135;
+  --mdui-color-primary-container-light: 255, 216, 238;
+  --mdui-color-on-primary-light: 255, 255, 255;
+  --mdui-color-on-primary-container-light: 60, 0, 41;
+  --mdui-color-inverse-primary-light: 245, 169, 215;
+
+  --mdui-color-secondary-light: 123, 91, 136;
+  --mdui-color-secondary-container-light: 242, 220, 248;
+  --mdui-color-on-secondary-light: 255, 255, 255;
+  --mdui-color-on-secondary-container-light: 46, 23, 56;
+
+  --mdui-color-tertiary-light: 155, 93, 122;
+  --mdui-color-tertiary-container-light: 255, 216, 230;
+  --mdui-color-on-tertiary-light: 255, 255, 255;
+  --mdui-color-on-tertiary-container-light: 60, 7, 35;
+
+  --mdui-color-surface-light: 255, 247, 251;
+  --mdui-color-surface-dim-light: 228, 215, 223;
+  --mdui-color-surface-bright-light: 255, 248, 252;
+  --mdui-color-surface-container-lowest-light: 255, 255, 255;
+  --mdui-color-surface-container-low-light: 250, 241, 247;
+  --mdui-color-surface-container-light: 244, 234, 241;
+  --mdui-color-surface-container-high-light: 239, 227, 235;
+  --mdui-color-surface-container-highest-light: 233, 221, 230;
+  --mdui-color-surface-variant-light: 235, 221, 231;
+  --mdui-color-on-surface-light: 34, 24, 31;
+  --mdui-color-on-surface-variant-light: 82, 66, 77;
+  --mdui-color-inverse-surface-light: 54, 42, 50;
+  --mdui-color-inverse-on-surface-light: 248, 236, 244;
+  --mdui-color-background-light: 255, 247, 251;
+  --mdui-color-on-background-light: 34, 24, 31;
+  --mdui-color-outline-light: 132, 114, 127;
+  --mdui-color-outline-variant-light: 214, 194, 208;
+  --mdui-color-surface-tint-color-light: 168, 74, 135;
+
+  --mdui-color-primary-dark: 232, 154, 203;
+  --mdui-color-primary-container-dark: 125, 47, 99;
+  --mdui-color-on-primary-dark: 90, 17, 67;
+  --mdui-color-on-primary-container-dark: 255, 216, 238;
+  --mdui-color-inverse-primary-dark: 168, 74, 135;
+
+  --mdui-color-secondary-dark: 210, 182, 222;
+  --mdui-color-secondary-container-dark: 86, 61, 98;
+  --mdui-color-on-secondary-dark: 60, 35, 71;
+  --mdui-color-on-secondary-container-dark: 242, 220, 248;
+
+  --mdui-color-tertiary-dark: 239, 180, 207;
+  --mdui-color-tertiary-container-dark: 105, 52, 78;
+  --mdui-color-on-tertiary-dark: 78, 29, 54;
+  --mdui-color-on-tertiary-container-dark: 255, 216, 230;
+
+  --mdui-color-surface-dark: 25, 18, 24;
+  --mdui-color-surface-dim-dark: 25, 18, 24;
+  --mdui-color-surface-bright-dark: 65, 54, 62;
+  --mdui-color-surface-container-lowest-dark: 19, 13, 18;
+  --mdui-color-surface-container-low-dark: 33, 25, 31;
+  --mdui-color-surface-container-dark: 38, 29, 36;
+  --mdui-color-surface-container-high-dark: 49, 39, 46;
+  --mdui-color-surface-container-highest-dark: 60, 49, 57;
+  --mdui-color-surface-variant-dark: 82, 66, 77;
+  --mdui-color-on-surface-dark: 240, 224, 234;
+  --mdui-color-on-surface-variant-dark: 214, 194, 208;
+  --mdui-color-inverse-surface-dark: 240, 224, 234;
+  --mdui-color-inverse-on-surface-dark: 54, 42, 50;
+  --mdui-color-background-dark: 25, 18, 24;
+  --mdui-color-on-background-dark: 240, 224, 234;
+  --mdui-color-outline-dark: 158, 140, 153;
+  --mdui-color-outline-variant-dark: 82, 66, 77;
+  --mdui-color-surface-tint-color-dark: 232, 154, 203;
+}
+
+/* Himeno Sena — reference brand #E3AD88 / accent #e8ac96 */
+:root[data-theme="sena"] {
+  --fox-brand: #e3ad88;
+  --fox-accent: #e8ac96;
+  --fox-brand-rgb: 227, 173, 136;
+  --fox-accent-rgb: 232, 172, 150;
+  --fox-hero-gradient: linear-gradient(120deg, #e3ad88 0%, #e8ac96 100%);
+  --fox-bg-glow: rgba(227, 173, 136, 0.16);
+
+  --mdui-color-primary-light: 164, 91, 47;
+  --mdui-color-primary-container-light: 255, 219, 196;
+  --mdui-color-on-primary-light: 255, 255, 255;
+  --mdui-color-on-primary-container-light: 55, 22, 0;
+  --mdui-color-inverse-primary-light: 240, 184, 146;
+
+  --mdui-color-secondary-light: 153, 92, 72;
+  --mdui-color-secondary-container-light: 255, 219, 208;
+  --mdui-color-on-secondary-light: 255, 255, 255;
+  --mdui-color-on-secondary-container-light: 58, 20, 9;
+
+  --mdui-color-tertiary-light: 124, 99, 59;
+  --mdui-color-tertiary-container-light: 255, 223, 168;
+  --mdui-color-on-tertiary-light: 255, 255, 255;
+  --mdui-color-on-tertiary-container-light: 42, 27, 0;
+
+  --mdui-color-surface-light: 255, 248, 243;
+  --mdui-color-surface-dim-light: 230, 217, 208;
+  --mdui-color-surface-bright-light: 255, 249, 245;
+  --mdui-color-surface-container-lowest-light: 255, 255, 255;
+  --mdui-color-surface-container-low-light: 252, 242, 235;
+  --mdui-color-surface-container-light: 246, 235, 226;
+  --mdui-color-surface-container-high-light: 240, 229, 219;
+  --mdui-color-surface-container-highest-light: 234, 222, 212;
+  --mdui-color-surface-variant-light: 240, 224, 213;
+  --mdui-color-on-surface-light: 35, 26, 20;
+  --mdui-color-on-surface-variant-light: 85, 69, 59;
+  --mdui-color-inverse-surface-light: 54, 44, 38;
+  --mdui-color-inverse-on-surface-light: 250, 238, 230;
+  --mdui-color-background-light: 255, 248, 243;
+  --mdui-color-on-background-light: 35, 26, 20;
+  --mdui-color-outline-light: 136, 117, 105;
+  --mdui-color-outline-variant-light: 217, 196, 182;
+  --mdui-color-surface-tint-color-light: 164, 91, 47;
+
+  --mdui-color-primary-dark: 232, 180, 144;
+  --mdui-color-primary-container-dark: 116, 61, 25;
+  --mdui-color-on-primary-dark: 82, 39, 8;
+  --mdui-color-on-primary-container-dark: 255, 219, 196;
+  --mdui-color-inverse-primary-dark: 164, 91, 47;
+
+  --mdui-color-secondary-dark: 237, 179, 159;
+  --mdui-color-secondary-container-dark: 107, 57, 40;
+  --mdui-color-on-secondary-dark: 76, 33, 19;
+  --mdui-color-on-secondary-container-dark: 255, 219, 208;
+
+  --mdui-color-tertiary-dark: 224, 195, 140;
+  --mdui-color-tertiary-container-dark: 90, 68, 30;
+  --mdui-color-on-tertiary-dark: 64, 46, 12;
+  --mdui-color-on-tertiary-container-dark: 255, 223, 168;
+
+  --mdui-color-surface-dark: 25, 19, 15;
+  --mdui-color-surface-dim-dark: 25, 19, 15;
+  --mdui-color-surface-bright-dark: 65, 55, 48;
+  --mdui-color-surface-container-lowest-dark: 19, 14, 10;
+  --mdui-color-surface-container-low-dark: 33, 26, 21;
+  --mdui-color-surface-container-dark: 38, 30, 24;
+  --mdui-color-surface-container-high-dark: 49, 40, 33;
+  --mdui-color-surface-container-highest-dark: 60, 50, 42;
+  --mdui-color-surface-variant-dark: 85, 69, 59;
+  --mdui-color-on-surface-dark: 242, 226, 215;
+  --mdui-color-on-surface-variant-dark: 217, 196, 182;
+  --mdui-color-inverse-surface-dark: 242, 226, 215;
+  --mdui-color-inverse-on-surface-dark: 54, 44, 38;
+  --mdui-color-background-dark: 25, 19, 15;
+  --mdui-color-on-background-dark: 242, 226, 215;
+  --mdui-color-outline-dark: 161, 142, 129;
+  --mdui-color-outline-variant-dark: 85, 69, 59;
+  --mdui-color-surface-tint-color-dark: 232, 180, 144;
+}

@@ -10,14 +10,14 @@ import {
 
 describe('cipherStats', () => {
   test('encodeMorse and decodeMorse roundtrip words', () => {
-    const morse = encodeMorse('SOS FOX')
-    expect(morse).toBe('... --- ... / ..-. --- -..-')
-    expect(decodeMorse(morse)).toBe('SOS FOX')
+    const morse = encodeMorse('SOS ROMI')
+    expect(morse).toBe('... --- ... / .-. --- -- ..')
+    expect(decodeMorse(morse)).toBe('SOS ROMI')
   })
 
   test('encodeBraille and decodeBraille roundtrip lowercase text', () => {
-    const b = encodeBraille('fox')
-    expect(decodeBraille(b)).toBe('fox')
+    const b = encodeBraille('romi')
+    expect(decodeBraille(b)).toBe('romi')
   })
 
   test('caesarShift handles alpha and ascii modes', () => {

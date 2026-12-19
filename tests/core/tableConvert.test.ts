@@ -31,11 +31,11 @@ describe('tableConvert', () => {
   test('rowsToJsonObjects and jsonObjectsToRows roundtrip tabular data', () => {
     const rows = [
       ['name', 'age'],
-      ['fox', '3'],
+      ['romi', '3'],
     ]
     const json = rowsToJsonObjects(rows)
-    expect(json).toEqual([{ name: 'fox', age: '3' }])
+    expect(json).toEqual([{ name: 'romi', age: '3' }])
     expect(jsonObjectsToRows(json)).toEqual(rows)
-    expect(rowsToDelimited(rows, '\t')).toBe('name\tage\nfox\t3')
+    expect(rowsToDelimited(rows, '\t')).toBe('name\tage\nromi\t3')
   })
 })

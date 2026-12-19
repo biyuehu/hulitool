@@ -1,12 +1,12 @@
 /* Arimura Romi (default) — reference brand #d87cb6 / accent #9573a2 */
 :root,
 :root[data-theme="romi"] {
-  --fox-brand: #d87cb6;
-  --fox-accent: #9573a2;
-  --fox-brand-rgb: 216, 124, 182;
-  --fox-accent-rgb: 149, 115, 162;
-  --fox-hero-gradient: linear-gradient(120deg, #d87cb6 0%, #9573a2 100%);
-  --fox-bg-glow: rgba(216, 124, 182, 0.14);
+  --romi-brand: #d87cb6;
+  --romi-accent: #9573a2;
+  --romi-brand-rgb: 216, 124, 182;
+  --romi-accent-rgb: 149, 115, 162;
+  --romi-hero-gradient: linear-gradient(120deg, #d87cb6 0%, #9573a2 100%);
+  --romi-bg-glow: rgba(216, 124, 182, 0.14);
 
   --mdui-color-primary-light: 168, 74, 135;
   --mdui-color-primary-container-light: 255, 216, 238;
@@ -81,12 +81,12 @@
 
 /* Himeno Sena — reference brand #E3AD88 / accent #e8ac96 */
 :root[data-theme="sena"] {
-  --fox-brand: #e3ad88;
-  --fox-accent: #e8ac96;
-  --fox-brand-rgb: 227, 173, 136;
-  --fox-accent-rgb: 232, 172, 150;
-  --fox-hero-gradient: linear-gradient(120deg, #e3ad88 0%, #e8ac96 100%);
-  --fox-bg-glow: rgba(227, 173, 136, 0.16);
+  --romi-brand: #e3ad88;
+  --romi-accent: #e8ac96;
+  --romi-brand-rgb: 227, 173, 136;
+  --romi-accent-rgb: 232, 172, 150;
+  --romi-hero-gradient: linear-gradient(120deg, #e3ad88 0%, #e8ac96 100%);
+  --romi-bg-glow: rgba(227, 173, 136, 0.16);
 
   --mdui-color-primary-light: 164, 91, 47;
   --mdui-color-primary-container-light: 255, 219, 196;

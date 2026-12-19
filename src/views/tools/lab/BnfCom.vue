@@ -110,7 +110,7 @@ interface FlatTreeRow {
   text: string
 }
 
-const STORAGE_KEY = 'foxtool_bnf_state_v1'
+const STORAGE_KEY = 'romitool_bnf_state_v1'
 const route = useRoute()
 
 const activePresetId = ref(BNF_PRESETS[0].id)

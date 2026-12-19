@@ -187,8 +187,8 @@ const filteredGroups = computed(() => {
 }
 
 .hero-title span {
-  color: var(--fox-brand);
-  text-shadow: 0 1px 12px color-mix(in srgb, var(--fox-brand) 38%, transparent);
+  color: var(--romi-brand);
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--romi-brand) 38%, transparent);
 }
 
 .hero-subtitle {

@@ -1,4 +1,4 @@
-# FoxTool
+# Romi Tool
 
 <div align="center">
 
@@ -6,7 +6,7 @@
 
 `Vue 3` · `TypeScript` · `Vite` · `MDUI 2` · `CodeMirror 6` · `Bun` · `Biome`
 
-[Live Site](https://foxtool.vercel.app) · [Blog](https://i.arimuraromi.com)
+[Live Site](https://t.arimuraromi.com) · [Blog](https://i.arimuraromi.com)
 
 </div>
 

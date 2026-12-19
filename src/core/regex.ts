@@ -13,7 +13,7 @@ export const REGEX_PRESETS: RegexPreset[] = [
     label: '邮箱',
     pattern: '[\\w.+-]+@[\\w-]+\\.[\\w.-]+',
     flags: ['g'],
-    sample: '联系邮箱：test@example.com 或 dev-team@foxtool.icu',
+    sample: '联系邮箱：test@example.com 或 dev-team@romitool.icu',
   },
   {
     label: 'URL',

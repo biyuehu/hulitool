@@ -74,11 +74,11 @@ describe('codeFormat', () => {
   })
 
   test('obfuscateJs hides source literal and executes identically', () => {
-    const out = obfuscateJs('globalThis.__foxtoolObfTest = "你好foxtool"')
-    expect(out).not.toContain('你好foxtool')
+    const out = obfuscateJs('globalThis.__romitoolObfTest = "你好romitool"')
+    expect(out).not.toContain('你好romitool')
     new Function(out)()
-    expect((globalThis as Record<string, unknown>).__foxtoolObfTest).toBe('你好foxtool')
-    delete (globalThis as Record<string, unknown>).__foxtoolObfTest
+    expect((globalThis as Record<string, unknown>).__romitoolObfTest).toBe('你好romitool')
+    delete (globalThis as Record<string, unknown>).__romitoolObfTest
   })
 
   test('encodeJsonUnicode escapes non-ASCII chars including surrogate pairs in keys and values', () => {

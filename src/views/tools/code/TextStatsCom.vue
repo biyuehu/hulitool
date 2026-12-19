@@ -28,6 +28,6 @@
 import { computed, ref } from 'vue'
 import { analyzeTextStats } from '@/core/cipherStats'
 
-const text = ref('FoxTool 是一个纯前端工具箱，FoxTool uses Vue 3 and Bun.')
+const text = ref('Romi Tool 是一个纯前端工具箱，Romi Tool uses Vue 3 and Bun.')
 const stats = computed(() => analyzeTextStats(text.value))
 </script>

@@ -75,7 +75,7 @@ import {
   searchLinuxCommands,
 } from '@/core/linuxman'
 
-const STORAGE_KEY = 'foxtool_linuxman_index_v1'
+const STORAGE_KEY = 'romitool_linuxman_index_v1'
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000
 const MAX_RESULTS = 80
 

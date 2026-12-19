@@ -18,15 +18,15 @@ describe('crypto', () => {
 
   test('encryptText and decryptText roundtrip for all LOCK_TYPES', () => {
     for (const type of LOCK_TYPES) {
-      const cipher = encryptText('foxtool', type, 'k123')
-      expect(decryptText(cipher, type, 'k123')).toBe('foxtool')
+      const cipher = encryptText('romitool', type, 'k123')
+      expect(decryptText(cipher, type, 'k123')).toBe('romitool')
     }
   })
 
   test('decryptText does not recover plaintext with wrong key across all LOCK_TYPES', () => {
     for (const type of LOCK_TYPES) {
-      const cipher = encryptText('foxtool', type, 'right-key')
-      expect(decryptText(cipher, type, 'wrong-key')).not.toBe('foxtool')
+      const cipher = encryptText('romitool', type, 'right-key')
+      expect(decryptText(cipher, type, 'wrong-key')).not.toBe('romitool')
     }
   })
 

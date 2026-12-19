@@ -46,7 +46,7 @@ const pathExpr = ref('$.items[?(@.price < 50)].name')
 const jsonInput = ref(
   JSON.stringify(
     {
-      store: 'FoxTool',
+      store: 'Romi Tool',
       items: [
         { id: 1, name: 'Book', price: 29 },
         { id: 2, name: 'Keyboard', price: 199 },

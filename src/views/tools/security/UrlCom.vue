@@ -6,7 +6,7 @@
       encode-text="编码"
       decode-text="解码"
       :rows="6"
-      initial-before="https://foxtool.vercel.app/#/tool/url?name=fox&tag=工具"
+      initial-before="https://t.arimuraromi.com/#/tool/url?name=romi&tag=工具"
       :encode="encodeURIComponent"
       :decode="decodeURIComponent"
     />
@@ -54,7 +54,7 @@ import CodecPanel from '@/components/CodecPanel.vue'
 import { buildUrlQuery, parseUrlQuery, type QueryParam } from '@/core/url'
 import { copyContent } from '@/utils/browser'
 
-const rawUrl = ref('https://foxtool.vercel.app/search?q=foxtool&lang=zh-CN#top')
+const rawUrl = ref('https://t.arimuraromi.com/search?q=romitool&lang=zh-CN#top')
 const initial = parseUrlQuery(rawUrl.value)
 const baseUrl = ref(initial.base)
 const hashPart = ref(initial.hash)

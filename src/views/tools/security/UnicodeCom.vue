@@ -81,7 +81,7 @@ const initialBefore = `The universe said I love you,and because you are love\n�
 const type = ref<0 | 1>(0)
 const decimal = ref(false)
 const allcode = ref(false)
-const inspectText = ref('Fox工具')
+const inspectText = ref('Romi工具')
 const inspected = computed(() => inspectUnicodeChars(inspectText.value, 60))
 </script>
 

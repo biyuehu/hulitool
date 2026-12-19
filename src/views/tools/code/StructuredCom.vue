@@ -80,7 +80,7 @@ import { convertStructured, type StructuredFormat } from '@/core/structured'
 import { copyContent } from '@/utils/browser'
 
 const SAMPLE_JSON =
-  '{\n  "name": "foxtool",\n  "version": "2.0.0",\n  "tools": [\n    { "id": "regex", "group": "code" },\n    { "id": "jwt", "group": "security" }\n  ]\n}'
+  '{\n  "name": "romitool",\n  "version": "2.0.0",\n  "tools": [\n    { "id": "regex", "group": "code" },\n    { "id": "jwt", "group": "security" }\n  ]\n}'
 
 const fromFormat = ref<StructuredFormat>('json')
 const toFormat = ref<StructuredFormat>('yaml')

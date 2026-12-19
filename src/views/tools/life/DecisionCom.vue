@@ -148,7 +148,7 @@ import {
 } from '@/core/decision'
 import { tipError } from '@/utils/browser'
 
-const STORAGE_KEY = 'foxtool_decision_v1'
+const STORAGE_KEY = 'romitool_decision_v1'
 
 const readInitialState = () => {
   try {

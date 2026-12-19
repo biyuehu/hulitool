@@ -108,10 +108,11 @@ import { copyContent } from '@/utils/browser'
 type TableFormat = 'csv' | 'tsv' | 'markdown' | 'json'
 
 const SAMPLES: Record<TableFormat, string> = {
-  csv: 'name,role,lang\nFoxTool,Toolbox,TypeScript\nBun,Runtime,Zig',
-  tsv: 'name\trole\tlang\nFoxTool\tToolbox\tTypeScript\nBun\tRuntime\tZig',
-  markdown: '| name | role | lang |\n| --- | --- | --- |\n| FoxTool | Toolbox | TypeScript |\n| Bun | Runtime | Zig |',
-  json: '[\n  { "name": "FoxTool", "role": "Toolbox", "lang": "TypeScript" },\n  { "name": "Bun", "role": "Runtime", "lang": "Zig" }\n]',
+  csv: 'name,role,lang\nRomi Tool,Toolbox,TypeScript\nBun,Runtime,Zig',
+  tsv: 'name\trole\tlang\nRomi Tool\tToolbox\tTypeScript\nBun\tRuntime\tZig',
+  markdown:
+    '| name | role | lang |\n| --- | --- | --- |\n| Romi Tool | Toolbox | TypeScript |\n| Bun | Runtime | Zig |',
+  json: '[\n  { "name": "Romi Tool", "role": "Toolbox", "lang": "TypeScript" },\n  { "name": "Bun", "role": "Runtime", "lang": "Zig" }\n]',
 }
 
 const fromFormat = ref<TableFormat>('csv')

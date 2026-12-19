@@ -41,8 +41,8 @@ import { computed, ref } from 'vue'
 import CodemirrorCom from '@/components/CodemirrorCom.vue'
 import { diffLines, summarizeDiff } from '@/core/diff'
 
-const leftText = ref('name: foxtool\nversion: 1.0.0\nlicense: MIT')
-const rightText = ref('name: foxtool\nversion: 2.0.0\nlicense: GPL-3.0\nruntime: bun')
+const leftText = ref('name: romitool\nversion: 1.0.0\nlicense: MIT')
+const rightText = ref('name: romitool\nversion: 2.0.0\nlicense: GPL-3.0\nruntime: bun')
 const ignoreWhitespace = ref(false)
 
 const lines = computed(() => diffLines(leftText.value, rightText.value, ignoreWhitespace.value))

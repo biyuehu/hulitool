@@ -3,13 +3,13 @@ import { buildUrlQuery, parseUrlQuery } from '@/core/url'
 
 describe('url', () => {
   test('parseUrlQuery extracts base, hash, and params from full URL', () => {
-    const parsed = parseUrlQuery('https://i.arimuraromi.com/search?q=fox&tag=dev#top')
+    const parsed = parseUrlQuery('https://i.arimuraromi.com/search?q=romi&tag=dev#top')
     expect(parsed).toEqual({
       ok: true,
       base: 'https://i.arimuraromi.com/search',
       hash: '#top',
       params: [
-        { key: 'q', value: 'fox' },
+        { key: 'q', value: 'romi' },
         { key: 'tag', value: 'dev' },
       ],
     })

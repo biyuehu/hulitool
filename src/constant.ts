@@ -1,8 +1,8 @@
 import pkg from '../package.json'
 
 export const APP_INFO = {
-  name: 'FoxTool',
-  displayName: 'FoxTool*',
+  name: 'Romi Tool',
+  displayName: 'Romi Tool',
   version: pkg.version,
   license: pkg.license,
   author: 'Himeno Sena',
@@ -13,5 +13,5 @@ export const SITE_URLS = {
   apiBase: 'https://i.arimuraromi.com/api/',
   donate: 'https://biyuehu.github.io',
   githubProfile: 'https://github.com/biyuehu',
-  githubRepo: 'https://github.com/biyuehu/foxtool',
+  githubRepo: 'https://github.com/biyuehu/romitool',
 } as const

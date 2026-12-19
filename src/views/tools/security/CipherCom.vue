@@ -90,18 +90,18 @@ import {
   encodeMorse,
 } from '@/core/cipherStats'
 
-const morsePlain = ref('SOS FOXTOOL')
-const morseCode = ref(encodeMorse('SOS FOXTOOL'))
+const morsePlain = ref('SOS ROMITOOL')
+const morseCode = ref(encodeMorse('SOS ROMITOOL'))
 const morsePlaying = ref(false)
 let audioCtx: AudioContext | null = null
 let stopAudioFlag = false
 
-const braillePlain = ref('foxtool')
-const brailleCode = ref(encodeBraille('foxtool'))
+const braillePlain = ref('romitool')
+const brailleCode = ref(encodeBraille('romitool'))
 
 const shift = ref(13)
 const caesarMode = ref<CaesarMode>('alpha')
-const caesarInput = ref('Hello FoxTool!')
+const caesarInput = ref('Hello Romi Tool!')
 const caesarOutput = computed(() => caesarShift(caesarInput.value, shift.value, caesarMode.value))
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))

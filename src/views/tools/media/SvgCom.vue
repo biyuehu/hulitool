@@ -47,7 +47,7 @@ import { optimizeSvg } from '@/core/svg'
 import { copyContent } from '@/utils/browser'
 
 const rawSvg = ref(
-  `<!-- sample icon -->\n<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">\n  <metadata>foxtool</metadata>\n  <circle cx="60" cy="60" r="48" fill="#00bcd4" />\n  <path d="M40 62 L54 76 L82 46" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" />\n</svg>`,
+  `<!-- sample icon -->\n<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">\n  <metadata>romitool</metadata>\n  <circle cx="60" cy="60" r="48" fill="#00bcd4" />\n  <path d="M40 62 L54 76 L82 46" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" />\n</svg>`,
 )
 const previewUrl = ref('')
 

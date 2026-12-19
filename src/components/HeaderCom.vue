@@ -17,7 +17,7 @@
         icon="favorite"
         :href="SITE_URLS.portal"
         target="_blank"
-        style="color: var(--fox-brand);"
+        style="color: var(--romi-brand);"
       ></mdui-button-icon>
     </mdui-tooltip>
   </mdui-top-app-bar>

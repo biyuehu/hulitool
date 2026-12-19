@@ -57,7 +57,7 @@
           <a
             v-for="item in [
               {
-                title: 'GitHub 仓库 · biyuehu/foxtool',
+                title: 'GitHub 仓库 · biyuehu/romitool',
                 desc: '查看源码、提交记录与 Issue 反馈',
                 href: SITE_URLS.githubRepo,
               },
@@ -165,8 +165,8 @@ const overviewStats = [
 }
 
 .about-title span {
-  color: var(--fox-brand);
-  text-shadow: 0 1px 12px color-mix(in srgb, var(--fox-brand) 38%, transparent);
+  color: var(--romi-brand);
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--romi-brand) 38%, transparent);
 }
 
 .about-lead {

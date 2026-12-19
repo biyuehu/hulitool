@@ -77,11 +77,11 @@ import CodecPanel from '@/components/CodecPanel.vue'
 import { decodeUnicode, encodeUnicode, inspectUnicodeChars } from '@/core/codec'
 import { copyContent } from '@/utils/browser'
 
-const initialBefore = `The universe said I love you,and because you are love\n宇宙说我爱你，因为你就是爱`
+const initialBefore = `The universe said I love you,and because you are love.\n宇宙说我爱你，因为你就是爱。`
 const type = ref<0 | 1>(0)
 const decimal = ref(false)
 const allcode = ref(false)
-const inspectText = ref('Romi工具')
+const inspectText = ref('Romi 工具')
 const inspected = computed(() => inspectUnicodeChars(inspectText.value, 60))
 </script>
 

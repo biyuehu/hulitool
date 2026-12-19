@@ -78,7 +78,6 @@
         <mdui-text-field
           class="new-item-field"
           label="新增选项名称"
-          placeholder="例如 看电影"
           :value="newItemName"
           @input="newItemName = ($event.target as HTMLInputElement).value"
           @keyup.enter="addSingleItem"

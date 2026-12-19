@@ -108,11 +108,11 @@ import { copyContent } from '@/utils/browser'
 type TableFormat = 'csv' | 'tsv' | 'markdown' | 'json'
 
 const SAMPLES: Record<TableFormat, string> = {
-  csv: 'name,role,lang\nRomi Tool,Toolbox,TypeScript\nBun,Runtime,Zig',
-  tsv: 'name\trole\tlang\nRomi Tool\tToolbox\tTypeScript\nBun\tRuntime\tZig',
+  csv: 'name,birthday,moe\nArimura Romi,09-11,My oshi!!\nHimeno Sena,06-12,My oshi!',
+  tsv: 'name\tbirthday\tmoe\nArimura Romi\t09-11\tMy oshi!!\nHimeno Sena\t06-12\tMy oshi!',
   markdown:
-    '| name | role | lang |\n| --- | --- | --- |\n| Romi Tool | Toolbox | TypeScript |\n| Bun | Runtime | Zig |',
-  json: '[\n  { "name": "Romi Tool", "role": "Toolbox", "lang": "TypeScript" },\n  { "name": "Bun", "role": "Runtime", "lang": "Zig" }\n]',
+    '| name | birthday | moe |\n| --- | --- | --- |\n| Arimura Romi | 09-11 | My oshi!! |\n| Himeno Sena | 06-12 | My oshi! |',
+  json: '[\n  { "name": "Arimura Romi", "birthday": "09-11", "moe": "My oshi!!" },\n  { "name": "Himeno Sena", "birthday": "06-12", "moe": "My oshi!" }\n]',
 }
 
 const fromFormat = ref<TableFormat>('csv')

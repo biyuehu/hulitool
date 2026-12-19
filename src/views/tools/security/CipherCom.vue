@@ -90,18 +90,18 @@ import {
   encodeMorse,
 } from '@/core/cipherStats'
 
-const morsePlain = ref('SOS ROMITOOL')
-const morseCode = ref(encodeMorse('SOS ROMITOOL'))
+const morsePlain = ref('Arimura Romi is peak')
+const morseCode = ref(encodeMorse('Arimura Romi is peak'))
 const morsePlaying = ref(false)
 let audioCtx: AudioContext | null = null
 let stopAudioFlag = false
 
-const braillePlain = ref('romitool')
-const brailleCode = ref(encodeBraille('romitool'))
+const braillePlain = ref('all hail arimura romi')
+const brailleCode = ref(encodeBraille('all hail arimura romi'))
 
 const shift = ref(13)
 const caesarMode = ref<CaesarMode>('alpha')
-const caesarInput = ref('Hello Romi Tool!')
+const caesarInput = ref('I love Arimura Romi and Himeno Sena')
 const caesarOutput = computed(() => caesarShift(caesarInput.value, shift.value, caesarMode.value))
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))

@@ -27,12 +27,7 @@
     <section class="filter-bar">
       <label class="search-box">
         <mdui-icon name="search" class="search-icon"></mdui-icon>
-        <input
-          v-model.trim="keyword"
-          type="search"
-          class="search-input"
-          placeholder="搜索工具名称或功能描述（如 JSON、Base64、正则、假名、乐理）..."
-        >
+        <input v-model.trim="keyword" type="search" class="search-input" placeholder="搜索工具名称或功能描述">
         <button v-if="keyword" type="button" class="clear-btn" aria-label="清空搜索" @click="keyword = ''">
           <mdui-icon name="close"></mdui-icon>
         </button>

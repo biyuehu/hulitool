@@ -5,7 +5,7 @@
         <mdui-text-field
           class="search-input"
           label="搜索 Linux 命令"
-          placeholder="输入命令名或说明关键词，如 ls / chmod / 压缩"
+          placeholder="输入命令名或说明关键词"
           :value="query"
           @input="query = ($event.target as HTMLInputElement).value"
         ></mdui-text-field>

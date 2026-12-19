@@ -67,7 +67,7 @@ import {
   toKatakana,
 } from '@/core/kana'
 
-const inputText = ref('こんにちは shinkansen')
+const inputText = ref('ありむらろみとひめのせなすきです')
 
 const hiraganaOut = computed(() => {
   const hasLatin = /[a-zA-Z]/.test(inputText.value)

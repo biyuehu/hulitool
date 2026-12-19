@@ -24,9 +24,7 @@ import { snackbar } from 'mdui'
 import { computed, ref } from 'vue'
 import { formatPangu } from '@/core/pangu'
 
-const inputText = ref(
-  '为什么你们就是不能加个空格呢？使用Vue3和TypeScript开发Romi Tool，花了$100元买了100%纯棉T恤，请参考(README)文件。',
-)
+const inputText = ref('为什么你们就是不加个空格？传言CJK与全角字符之间不加1个space的内容素质修养都很低。')
 const result = computed(() => formatPangu(inputText.value))
 
 const copyOutput = async (): Promise<void> => {

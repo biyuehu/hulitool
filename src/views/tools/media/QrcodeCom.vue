@@ -61,7 +61,7 @@ import QrcodeVue from 'qrcode.vue'
 import { ref } from 'vue'
 import { generateRandomString } from '@/core/random'
 
-const content = ref<string>('解封、自由、人命'),
+const content = ref<string>('我们会在没有黑暗的地方相见。\nWe shall meet in the place where there is no darkness.'),
   size = ref<number>(200),
   margin = ref<number>(0),
   level = ref<'L' | 'M' | 'Q' | 'H'>('H'),

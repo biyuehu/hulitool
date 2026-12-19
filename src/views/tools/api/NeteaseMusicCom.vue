@@ -8,7 +8,6 @@
       <div class="search-row">
         <mdui-text-field
           label="歌名 / 歌曲 ID / 单曲链接"
-          placeholder="例如 晴天、186016 或 https://music.163.com/#/song?id=186016"
           icon="music_note"
           :value="input"
           class="query-field"
@@ -113,7 +112,7 @@ import {
 import { copyContent, tipError } from '@/utils/browser'
 
 const { loading, run } = useAsyncTask()
-const input = ref('晴天')
+const input = ref('one night 加賀谷玲')
 const searchResults = ref<NeteaseTrack[]>([])
 const selectedTrack = ref<NeteaseTrack | null>(null)
 const showLyric = ref(false)

@@ -4,6 +4,7 @@
   "version": "2.0.0",
   "license": "GPL-3.0",
   "type": "module",
+  "author": "HimenoSena <i@himeno-sena.com>",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",

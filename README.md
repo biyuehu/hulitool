@@ -24,7 +24,7 @@
 
 ## Stacks
 
-- **Framework & UI**：Vue 3 (`<script setup>`)、Vue Router、Pinia、MDUI 2
+- **Framework & UI**：Vue 3、Vue Router、Pinia、MDUI 2
 - **Editor & Core**：CodeMirror 6、Zod、js-yaml、smol-toml、jsonpath-plus、croner、dayjs
 - **Toolchain**：TypeScript、Vite、Bun、Biome
 

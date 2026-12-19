@@ -5,7 +5,7 @@
     encode-text="加密"
     decode-text="解密"
     :rows="8"
-    initial-before="曾经沧海难为水，除却巫山不是云"
+    initial-before="曾经沧海难为水，除却巫山不是云。"
     :encode="(val) => encryptText(val, type, key)"
     :decode="handleDecrypt"
   >

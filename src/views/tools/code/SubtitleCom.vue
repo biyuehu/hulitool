@@ -102,7 +102,7 @@ const lastDurationMs = ref(3000)
 const fileInput = ref<HTMLInputElement | null>(null)
 
 const input = ref(
-  '[00:01.20][00:15.50]夜空に咲く光\n[00:01.20][00:15.50]绽放在夜空中的光芒\n[00:05.80]静かに風が吹く\n[00:05.80]微风静静吹拂',
+  '[00:52.01]ひらひらと舞う桜が  この町をまた彩る\n[00:52.010]hi ra hi ra to ma u sa ku ra ga  ko no ma chi wo ma ta i ro do ru\n[01:02.95]日が暮れるとまだ寒く\n[01:02.950]hi ga ku re ru to ma da sa mu ku\n[01:08.74]夜の帳（とばり）が僕らを包み込んだ\n[01:08.740]yo ru no to ba ri ga bo ku ra wo tsu tsu mi ko n da',
 )
 
 const converted = computed<{ ok: true; output: string; count: number } | { ok: false; error: string }>(() => {

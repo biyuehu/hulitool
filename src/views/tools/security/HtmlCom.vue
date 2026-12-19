@@ -5,7 +5,7 @@
     encode-text="转义"
     decode-text="去转义"
     :rows="8"
-    initial-before='<body><a href="https://链接地址.com">点我跳转</a></body>'
+    initial-before='<body><a href="https://example.com">点我跳转</a></body>'
     :encode="encodeHtml"
     :decode="decodeHtml"
   />

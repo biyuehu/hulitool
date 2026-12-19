@@ -15,5 +15,5 @@
 import { Base64 } from 'js-base64'
 import CodecPanel from '@/components/CodecPanel.vue'
 
-const initialBefore = `"Going to march! To Tiananmen Square!"\n"WHY?"\n"Why? It's my duty!"`
+const initialBefore = `Si mundus vos odit, scitote quia me priorem vobis odio habuit.`
 </script>

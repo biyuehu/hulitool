@@ -15,11 +15,9 @@
 import CodecPanel from '@/components/CodecPanel.vue'
 import { decodeText, encodeText } from '@/core/codec'
 
-const initialBefore = `[
-    {
-        "path": "/doc/bilicomponent",
-        "icon": "<svg class="icon" style="width: 1em;" fill="#EB5480" p-id="1511"></svg>",
-        "name": "B站查成分"
-    }
-]`
+const initialBefore = `{
+  path: 'text',
+  component: () => import('@/views/tools/security/TextCom.vue'),
+  meta: { name: '文本转义', descr: '经典的反斜杠' },
+}`
 </script>

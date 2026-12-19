@@ -8,7 +8,6 @@
       <div class="search-row">
         <mdui-text-field
           label="BV 号 / AV 号 / 视频链接"
-          placeholder="例如 BV17x411w7KC 或 https://www.bilibili.com/video/BV17x411w7KC"
           icon="smart_display"
           :value="input"
           class="query-field"
@@ -51,7 +50,7 @@ import { type BiliCoverInfo, fetchBiliCover, parseBiliVideoId } from '@/core/med
 import { copyContent, tipError } from '@/utils/browser'
 
 const { loading, run } = useAsyncTask()
-const input = ref('BV17x411w7KC')
+const input = ref('BV1Di4y1x77o')
 const data = ref<BiliCoverInfo | null>(null)
 
 const submitQuery = async (): Promise<void> => {

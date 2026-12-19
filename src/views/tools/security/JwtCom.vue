@@ -82,7 +82,7 @@ import { parseJwt, verifyJwtHs256 } from '@/core/jwt'
 import { copyContent } from '@/utils/browser'
 
 const token = ref(
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkZveFRvb2wiLCJpYXQiOjE3MDAwMDAwMDB9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlJvbWkgVG9vbCIsImlhdCI6MTcwMDAwMDAwMH0.dXXg9HgE1_5tO1FzSW1-d-BDFWVix-x7WHI6vQ1911U',
 )
 const secret = ref('')
 const nowSeconds = ref(Math.floor(Date.now() / 1000))

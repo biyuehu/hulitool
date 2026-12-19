@@ -4,6 +4,38 @@ body {
   padding: 0;
 }
 
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--mdui-color-primary), 0.42) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--mdui-color-primary), 0.36);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(var(--mdui-color-primary), 0.62);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: rgb(var(--mdui-color-primary));
+}
+
 mdui-select::part(menu) {
   max-height: min(320px, 50vh);
   overflow-y: auto;

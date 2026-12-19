@@ -13,14 +13,14 @@ export const DEFAULT_THEME_PALETTE: ThemePaletteId = 'romi'
 export const THEME_PALETTES: readonly ThemePalette[] = [
   {
     id: 'romi',
-    name: '有村ロミ - Arimura Romi',
+    name: '有村ロミ',
     brand: '#d87cb6',
     accent: '#9573a2',
     background: '/images/romi-background.png',
   },
   {
     id: 'sena',
-    name: '姬野星奏 - Himeno Sena',
+    name: '姬野星奏',
     brand: '#E3AD88',
     accent: '#e8ac96',
     background: '/images/sena-background.png',

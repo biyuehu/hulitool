@@ -131,8 +131,6 @@ const go = (path: string): void => {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(var(--mdui-color-on-surface), 0.22) transparent;
 }
 
 .drawer-list {

@@ -11,8 +11,8 @@ describe('theme', () => {
   })
 
   test('resolves known palette ids and falls back to default for unknown values', () => {
-    expect(resolveThemePalette('sena').name).toBe('姬野星奏 - Himeno Sena')
-    expect(resolveThemePalette('romi').name).toBe('有村ロミ - Arimura Romi')
+    expect(resolveThemePalette('sena').name).toBe('姬野星奏')
+    expect(resolveThemePalette('romi').name).toBe('有村ロミ')
     expect(resolveThemePalette('unknown').id).toBe('romi')
     expect(resolveThemePalette().id).toBe('romi')
   })

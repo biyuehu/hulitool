@@ -1,2 +1,3 @@
 *.css linguist-language=CSS linguist-vendored
 src/views/standalone/stockings/** linguist-vendored
+tests/** linguist-vendored

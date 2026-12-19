@@ -1,46 +1,67 @@
 <div align="center">
 
-<img src="./public/images/logo.png" width="88" height="88" alt="Romi Tool">
+<img src="./public/images/logo.png" width="96" height="96" alt="Romi Tool">
 
 # Romi Tool
 
 **纯前端离线优先与轻量在线接口结合的工具集合站点，聚焦单页体验与本地计算。**
 
-`Vue 3` · `TypeScript` · `Vite` · `MDUI 2` · `CodeMirror 6` · `Bun` · `Biome`
-
-[Live Site](https://t.arimuraromi.com) · [Blog](https://i.arimuraromi.com)
+[在线访问](https://t.arimuraromi.com) · [GitHub](https://github.com/biyuehu/romitool)
 
 </div>
 
-## Features
+<p align="center">
+  <img src="./screenshots/image.png" alt="Romi Tool Screenshot" width="100%">
+</p>
 
-- **本地优先计算**：文本、编码、安全、媒体、时间与逻辑实验等核心工具均在浏览器本地完成，无需上传数据。
-- **在线接口集成**：随机色图、随机一言、MCMOTD、MC皮肤查询、Pixiv搜图、B站封面获取与网易云音乐接入 `https://i.arimuraromi.com/api/` 或直连公共接口。
-- **双主题配色**：内置 **有村ロミ**（默认）与 **姬野星奏** 两套完整 MD3 Light/Dark 色板，联动默认背景图、高亮强调色与全局滚动条，支持 Auto / Light / Dark 模式及自定义背景图。
-- **6 大分类共 60 项工具**：
-  - **在线接口**（7）：随机色图、随机一言、MCMOTD、MC皮肤查询、Pixiv搜图、B站封面获取、网易云音乐
-  - **代码与文本**（13）：HTML&XML、CSS、JS、JSON、正则测试、文本对比、表格互转、YAML/TOML 互转、JSONPath 提取、文本词频统计、字幕歌词互转、盘古之白、Haskell 查询手册
-  - **编码与安全**（10）：Unicode、Base64、HTML实体、URL 与 Query、文本转义、哈希、加密、JWT 解析、经典密码、进制转换
-  - **图片与媒体**（8）：ICO、Base64&Img、QR Code、图片处理、SVG 精简、节拍器与噪音、底图生成、图库画廊
-  - **生活与效率**（14）：人生小格、电子木鱼、番茄时钟、UA标识解析、颜色工坊、传统色图鉴、时间检视、Cron 预览、随机数生成、特殊符号一揽、Linux 命令手册、历法生肖与日期计算、单位换算与 BMI、随机决策器
-  - **兴趣实验室**（8）：日语假名实验室、乐理小工具、命题逻辑实验室、类型结构探索器、BNF / EBNF 实验室、模拟钢琴、科目三灯光模拟、丝袜泼水实验室
+## 特性
 
-## Stacks
+- **本地优先计算**：文本处理、编码解码、加解密、格式转换、图像处理与形式化/交互实验均在浏览器本地执行，默认无需上传数据。
+- **双主题配色系统**：基于 MD3 色彩规范构建完整的 Light / Dark 双模式色板，联动默认背景图、高亮强调色、链接与全局滚动条；支持 `Auto` / `Light` / `Dark` 及自定义背景图 URL。
+- **轻量在线接口**：少量联网查询与媒体获取功能接入 `https://i.arimuraromi.com/api/` 或公共接口，并与本地核心逻辑解耦。
+- **状态持久化**：主题偏好、部分工具配置与工作内容通过 Pinia / `localStorage` 本地保存，支持 URL 参数分享的场景可开箱复现。
+- **统一路由与说明**：通过单一份路由清单驱动侧边栏导航、首页检索与面包屑头部，核心规范类工具内置简要说明与权威参考链接。
+- **模块化六大分类**：涵盖 **在线接口**、**代码与文本**、**编码与安全**、**图片与媒体**、**生活与效率** 与 **兴趣实验室**（具体工具以应用内导航与首页检索为准）。
 
-- **Framework & UI**：Vue 3、Vue Router、Pinia、MDUI 2
-- **Editor & Core**：CodeMirror 6、Zod、js-yaml、smol-toml、jsonpath-plus、croner、dayjs
-- **Toolchain**：TypeScript、Vite、Bun、Biome
+## 技术栈
 
-## Development
+| 类别 | 依赖 |
+| --- | --- |
+| 框架与 UI | Vue 3、Vue Router 5、Pinia 4（`pinia-plugin-persistedstate`）、MDUI 2 |
+| 编辑器与渲染 | CodeMirror 6（HTML/CSS/JS/JSON/One Dark）、Three.js、`qrcode.vue` |
+| 解析与计算 | Zod、js-yaml、smol-toml、jsonpath-plus、js-beautify、crypto-js、js-base64、croner、dayjs、ua-parser-js、png2icons |
+| 工具链与质量 | TypeScript 5.9、Vite 8、Vue TSC、Bun、Biome 2、Lefthook |
+
+## 开发与验证
+
+需要本地安装 [Bun](https://bun.sh/)。
 
 ```bash
+# 安装依赖
 bun install
+
+# 启动开发服务器
 bun run dev
+
+# 类型检查与 Biome 校验/格式化
 bun run check
-bun run build
+
+# 单独执行 lint / 格式化
+bun run lint
+bun run format
+
+# 运行单元测试
 bun run test
+
+# 类型检查并构建生产产物
+bun run build
+
+# 预览生产构建
+bun run preview
 ```
 
-## License
+仓库配置了 `lefthook` pre-commit 钩子，提交时会自动执行 `biome`、`bun test` 与 `vue-tsc`。
 
-基于 GPL-3.0 协议分发。
+## 协议
+
+基于 **GPL-3.0** 协议分发，详见仓库内 [LICENSE](LICENSE) 文件。

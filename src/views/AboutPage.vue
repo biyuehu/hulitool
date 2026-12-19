@@ -2,11 +2,14 @@
   <div id="main" class="about-shell">
     <section class="about-hero">
       <div class="about-hero-main">
-        <span class="about-badge">V{{ pkg.version }} · {{ pkg.license }}</span>
-        <h1 class="about-title">关于 <span>{{ APP_INFO.displayName }}</span></h1>
-        <p class="about-lead">
-          纯前端离线优先与轻量在线接口结合的工具集合站点，围绕代码处理、编码安全、图片媒体、生活效率与兴趣实验室展开，聚焦单页体验与本地计算。
-        </p>
+        <img src="/images/logo.png" :alt="APP_INFO.name" class="about-logo">
+        <div class="about-hero-copy">
+          <span class="about-badge">V{{ pkg.version }} · {{ pkg.license }}</span>
+          <h1 class="about-title">关于 <span>{{ APP_INFO.displayName }}</span></h1>
+          <p class="about-lead">
+            纯前端离线优先与轻量在线接口结合的工具集合站点，围绕代码处理、编码安全、图片媒体、生活效率与兴趣实验室展开，聚焦单页体验与本地计算。
+          </p>
+        </div>
       </div>
 
       <div class="about-hero-actions">
@@ -144,7 +147,23 @@ const overviewStats = [
 }
 
 .about-hero-main {
-  max-width: 640px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 680px;
+}
+
+.about-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--romi-brand) 28%, transparent);
+}
+
+.about-hero-copy {
+  min-width: 0;
 }
 
 .about-badge {

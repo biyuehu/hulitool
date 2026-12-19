@@ -11,7 +11,7 @@
 </div>
 
 <p align="center">
-  <img src="./screenshots/image.png" alt="Romi Tool Screenshot" height="310">
+  <img src="./screenshots/image.png" alt="Romi Tool Screenshot" height="450">
 </p>
 
 ## 特性
